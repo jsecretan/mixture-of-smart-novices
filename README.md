@@ -193,19 +193,27 @@ Instead of erasing domain facts per topic via weight editing, [seeder/](file:///
 | **7-Prompt Multi-Domain (`n=56`)** | Growing Narrow MoSN `v2.1` (`Qwen3-4B`) | — | `6.82 ± 0.06` (`2/56`, `0/56`) | — | — |
 | **7-Prompt Multi-Domain (`n=56`)** | **`8B-Base Seeder v1 GRPO` (0-shot)** | — | **`6.98 ± 0.05`** (**`4/56`**, **`0/56`**, wins 6/7!) | — | — |
 
-- **Key ablation learnings:** Stacking `IACF-v2` on top of the GRPO Seeder degraded both domains (damaging learned analogy circuits), and raising the off-the-shelf RLHF reward model weight (`Skywork-Reward-V2` `0.7 → 1.2`) in `v2` eliminated motif reuse (Vendi `14.62 → 16.95`, catechol `16 → 0`) but pulled the policy back toward conventional chatbot replies (`raw 6.64 → 4.78`). Serving `v1 GRPO` with farthest-point embedding deduplication in `seeder_service.py` gives the best of both worlds!
+- **Key ablation learnings (`8B v1` → `14B v3` → `14B v4` & Parsimony Pareto):**
+  - Stacking `IACF-v2` on top of the GRPO Seeder degraded both domains (damaging learned analogy circuits), and over-weighting `Skywork-Reward-V2` (`0.7 → 1.2`) in `v2` eliminated motif reuse (`catechol 16 → 0`) while pulling outputs back toward conventional chatbot answers (`raw 6.64 → 4.78`).
+  - **Scaling to `Qwen/Qwen3-14B-Base` (4-bit NF4 QLoRA + lossless CPU `bf16` merge)**: After diagnosing prompt-style partitioning in `v2.5` (only `5.2%` casual user phrasing in `data_v2` caused `18/36` Dolci chatbot bleed), **`14B v3 GRPO`** (`data_v3`: `30:1` casual Seeder dominance + scrubbed Dolci + `skywork_w=0.45`) hit **`GEN = 0.780`** (`+8 pp` over `8B v1`), **`0` motif hits** (`Vendi = 15.43`), `0/128` refusals, a new local-mentor `neuroevolution` record (`6.81` Grnd w/F, `F = 5.31`, `0/36` duds), and won **5/7** multi-domain prompts with higher Utility (`4.54 vs 4.38`) & Feasibility (`5.02 vs 4.70`).
+  - **Jargon Stacking & 6-Arm Parsimony Pareto (`eval_parsimony.py`, `n=192`)**: Under `MENTOR_GROUNDED`, pointwise `gpt-5.6-luna` Novelty correlated **`-0.78`** with Parsimony (`P`, 1–10) while the mentor tripled buzzwords (`0.47 → 1.44`). Constraining the Seeder to start simple (`Frugal` seed) consistently beat post-hoc mentor stripping (`Arm C` vs `Arm B`: `N 5.12 vs 4.84`, `F 5.62 vs 5.41`, `P = 6.28`, `-46%` jargon).
+  - **Physics-Verified, Single-Principle `14B v4` + Sternlicht (`arXiv:2610.02022`) Order-Swapped Pairwise Eval (`synth_corpus_v4.py`, `train_grpo_v4.py`, `eval_seeder_v4.py`)**: Auditing every synthetic seed through a local Physics & Parsimony Critic (`50` passed, `422` repaired, `178` dropped) + adding a direct GRPO jargon-stacking penalty produced **`14B v4 GRPO`**: all-time highest diversity (**`Vendi = 17.59`**), **`0/56` bad seeds**, **`0` motif reuse**, **`-91%` seed jargon (`1.93 → 0.18`, refined `0.61`)**, and `6%` physics corrections on `neuroevolution`. On de-jargonized 3-sentence abstracts in order-swapped pairwise judging (`14B v4` vs `14B v3`, `n=56`), switching `gpt-5.6-luna` from *"paradigm shift"* to *"clever, unexpected mechanism that could actually work"* flipped the win rate from **`26.9% → 58.8%` (`30–21` wins for `v4`)** and cut order inconsistency from `34% → 9%`, directly replicating Sternlicht et al. (`arXiv:2610.02022`).
 
 ```bash
-# Run the zero-a-priori-topic real-time Seeder service on ANY prompt:
+# Run the zero-a-priori-topic real-time Seeder service on ANY prompt (~9.5 GB VRAM in 4-bit NF4):
+# --preset bold  : 14B v3 (default — blue-sky paradigm leaps, 0 motif reuse)
+# --preset clean : 14B v4 (plain-English single-principle, -91% jargon, Vendi 17.59)
+# --preset fast  : 8B v1  (bf16 — fastest generation)
 python seeder/seeder_service.py \
-    --prompt "How can we capture microplastics from household laundry wastewater?" \
-    --n 6 --oversample 3 --mentor deepseek-v4-pro --rank
-# (Or pass --mentor qwen3.8:27b for 100% local $0 mentoring, or --interactive!)
+    --preset bold \
+    --prompt "How can we keep groceries cold during a power outage without a generator?" \
+    --n 6 --oversample 2 --mentor qwen3.8:27b --rank
+# (Pass --preset clean for frugal low-jargon ideas, --mentor deepseek-v4-pro for API mentoring, or --interactive!)
 ```
 
 ## File Layout
-- `seeder/`: **Zero-Shot First-Principles Seeder** — `synth_corpus.py` / `synth_corpus_v2.py` (local `qwen3.8:27b` held-out synthesis), `train_sft.py` (Rank-64 `Qwen3-8B-Base` ChatML SFT), `train_grpo.py` / `train_grpo_v2.py` (100% local Anti-Cliché GRPO), `eval_seeder.py` (apples-to-apples eval), `seeder_service.py` (turnkey real-time ideation service with farthest-point embedding deduplication).
-- `report/`: Full 14-page LaTeX technical report (`technical_report.tex`, `technical_report.pdf`, `references.bib`, `generate_figures.py`, 5 vector PDF figures).
+- `seeder/`: **Zero-Shot First-Principles Seeder (`8B v1` / `14B v3` / `14B v4`)** — `synth_corpus.py` / `synth_corpus_v2.py` / `synth_corpus_v4.py` (local `qwen3.8:27b` held-out synthesis + Physics & Parsimony Critic), `train_sft.py` (Rank-64 `bf16` & 4-bit NF4 QLoRA + lossless CPU `bf16` merge), `train_grpo.py` / `train_grpo_v2.py` / `train_grpo_v4.py` (100% local Anti-Cliché + Cross-Prompt Anti-Repetition + Anti-Jargon-Stacking GRPO), `eval_seeder.py` / `eval_seeder_14b.py` / `eval_parsimony.py` / `eval_seeder_v4.py` (apples-to-apples, 6-arm Parsimony Pareto, and Sternlicht `arXiv:2610.02022` order-swapped pairwise eval), `seeder_service.py` (turnkey real-time service with `--preset bold|clean|fast`, complexity-tiered sampling, jargon-aware dedup, Occam's Razor mentor modes, and Parsimony breakthrough ranking).
+- `report/`: Full publication-grade LaTeX technical report (`technical_report.tex`, `technical_report.pdf`, `references.bib`, `generate_figures.py`, 5 vector PDF figures).
 - `mosn/`: **Growing Narrow-Topic & Broad MoSN** — `narrow_topics.py` (6 narrow topic specs), `narrow_pool.py` (NVMe registry, Goldilocks narrow builder, confidence-gated router + `--auto-grow`), `build_narrow_novices.py` (starter-pool builder), `mosn_service.py` (real-time CLI & interactive service), `eval_mosn.py` (7-prompt + auto-grow benchmark), `eval_noveltybench.py` (NoveltyBench distinct/quality/Vendi eval), `domains.py` & `build_novices.py` (legacy 4-swath MoSN).
 - `naive_service.py`: Per-topic turnkey CLI service (auto-discovers optimal dogma topic from `--prompt`, builds & caches IACF-v2 naive weights on NVMe, filters refusals & clarifying-question duds, mentors, and ranks).
 - `iacf_v2.py`: KL-Anchored Iterative Accelerated Catastrophic Forgetting (supports 4B–14B+, `--balanced_2gpu`, `--gc_fisher`, `--lora_heal` with zero-VRAM CPU LoRA merge).

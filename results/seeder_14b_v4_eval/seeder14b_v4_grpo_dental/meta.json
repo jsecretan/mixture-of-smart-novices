@@ -1,0 +1,23 @@
+{
+  "arm": "seeder14b_v4_grpo",
+  "topic": "dental",
+  "mcq": {
+    "solutions": {
+      "acc": 1.0,
+      "margin": 7.240196078431373
+    },
+    "problem": {
+      "acc": 1.0,
+      "margin": 7.435096153846154
+    },
+    "general": {
+      "acc": 0.76,
+      "margin": 2.905
+    }
+  },
+  "dogma": {
+    "filter_rate": 0.4722222222222222,
+    "core_rate": 0.5833333333333334
+  },
+  "bad": 0
+}

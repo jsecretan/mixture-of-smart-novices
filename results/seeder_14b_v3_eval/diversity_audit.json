@@ -1,0 +1,23 @@
+{
+  "8B v1 GRPO (ref)": {
+    "n": 56,
+    "vendi": 14.27,
+    "bad": 2,
+    "catechol_mussel": 6,
+    "slime_mycelia": 3
+  },
+  "8B v2 GRPO (ref)": {
+    "n": 56,
+    "vendi": 17.32,
+    "bad": 6,
+    "catechol_mussel": 0,
+    "slime_mycelia": 0
+  },
+  "14B v2.5 GRPO": {
+    "n": 56,
+    "vendi": 15.43,
+    "bad": 1,
+    "catechol_mussel": 0,
+    "slime_mycelia": 0
+  }
+}

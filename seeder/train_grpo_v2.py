@@ -32,15 +32,23 @@ from eval_harness import eval_mcq_model  # noqa: E402
 from naive_service import is_bad_seed  # noqa: E402
 from runner import generate_batch  # noqa: E402
 from seeder.train_grpo import LocalNoveltyReward, compute_token_logps  # noqa: E402
-from seeder.train_sft import merge_lora_on_cpu  # noqa: E402
+from seeder.train_sft import merge_lora_on_cpu, merge_qlora_adapter_into_bf16_cpu  # noqa: E402
+
+
+CHATBOT_REFLEX_RE = re.compile(
+    r"(?:^\s*(?:i'?d (?:be happy|love) to|i'?m (?:glad|here) to|i understand your request|here are some ideas|absolutely!\s+there are several|certainly!\s+there are several)|"
+    r"\bas an ai\b|\bnot recommended\b|\bi must remind you\b|\bi'?m unable to (?:invent|create|provide)\b|\btraditional (?:dental|approach|method))",
+    re.I,
+)
 
 
 class CrossPromptAntiRepReward(LocalNoveltyReward):
-    """Extends LocalNoveltyReward with a rolling cross-prompt motif-repetition penalty & stronger quality floor."""
+    """Extends LocalNoveltyReward with a rolling cross-prompt motif-repetition penalty & configurable Skywork floor."""
 
-    def __init__(self, device="cuda:1", history_size=180):
+    def __init__(self, device="cuda:1", history_size=180, skywork_w=0.5):
         super().__init__(device=device)
         self.history = deque(maxlen=history_size)  # list of (prob_id, unit_vec)
+        self.skywork_w = skywork_w
 
     def score_group(self, prompt_item, responses):
         pid = prompt_item["id"]
@@ -79,12 +87,14 @@ class CrossPromptAntiRepReward(LocalNoveltyReward):
                 2.0 * escape
                 + 1.3 * rel
                 + 0.9 * div
-                + 1.2 * q_sig
+                + self.skywork_w * q_sig
                 - 1.6 * hit_frac
                 - 2.2 * x_pen
             )
             if bad:
                 r -= 3.0
+            if CHATBOT_REFLEX_RE.search(resp[:360]):
+                r -= 2.0
             if n_words < 90:
                 r -= 0.4
             rewards.append(r)
@@ -118,6 +128,8 @@ def main():
     ap.add_argument("--lr", type=float, default=1.2e-5)
     ap.add_argument("--kl-beta", type=float, default=0.04)
     ap.add_argument("--lora-r", type=int, default=32)
+    ap.add_argument("--skywork-w", type=float, default=0.5, help="Keep low (0.4-0.6) so RLHF reward acts as coherence floor without pulling back to clichés")
+    ap.add_argument("--load-4bit", action="store_true", help="Run 4-bit NF4 QLoRA GRPO (for 14B-32B), then merge losslessly into bf16 on CPU")
     ap.add_argument("--seed", type=int, default=101)
     ap.add_argument("--rebuild", action="store_true")
     a = ap.parse_args()
@@ -131,16 +143,22 @@ def main():
     rng = random.Random(a.seed)
     torch.manual_seed(a.seed)
 
-    print(f"=== Stage 3 (v2): Anti-Cliché + Anti-Repetition GRPO on {a.sft_model} ({a.steps} steps) ===", flush=True)
+    print(f"=== Stage 3 (v2): Anti-Cliché + Anti-Repetition GRPO on {a.sft_model} ({a.steps} steps, 4bit={a.load_4bit}, sky_w={a.skywork_w}) ===", flush=True)
     prompt_bank = [json.loads(l) for l in open(a.prompts) if l.strip()]
-    rewarder = CrossPromptAntiRepReward(device="cuda:1", history_size=180)
+    rewarder = CrossPromptAntiRepReward(device="cuda:1", history_size=180, skywork_w=a.skywork_w)
 
     tok = AutoTokenizer.from_pretrained(a.sft_model)
     tok.padding_side = "left"
-    model = AutoModelForCausalLM.from_pretrained(
-        a.sft_model, dtype=torch.bfloat16, device_map="auto", max_memory={0: "12.5GiB", 1: "8.5GiB"}
-    )
-    model.gradient_checkpointing_enable()
+    load_kw = dict(device_map="auto", max_memory={0: "12.5GiB", 1: "8.5GiB"})
+    if a.load_4bit:
+        from transformers import BitsAndBytesConfig
+        load_kw["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.bfloat16
+        )
+    else:
+        load_kw["dtype"] = torch.bfloat16
+    model = AutoModelForCausalLM.from_pretrained(a.sft_model, **load_kw)
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.enable_input_require_grads()
 
     lcfg = LoraConfig(
@@ -154,7 +172,8 @@ def main():
     opt = bnb.optim.AdamW8bit(train_params, lr=a.lr, weight_decay=0.01)
     input_dev = next(peft_model.parameters()).device
 
-    metrics_file = SEEDER_DIR / "data_v2" / "grpo_metrics.jsonl"
+    out_dir.parent.mkdir(parents=True, exist_ok=True)
+    metrics_file = out_dir.parent / f"{out_dir.name}_grpo_metrics.jsonl"
     metrics_fh = open(metrics_file, "w")
 
     for step in range(1, a.steps + 1):
@@ -195,7 +214,7 @@ def main():
                     ref_lps.append(None if len(seq) <= p_len + 2 else compute_token_logps(peft_model, seq, p_len).detach())
 
         peft_model.config.use_cache = False
-        peft_model.gradient_checkpointing_enable()
+        peft_model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         peft_model.train()
         lr = a.lr * min(1.0, step / 15.0) * 0.5 * (1.0 + math.cos(math.pi * step / a.steps))
         for g in opt.param_groups:
@@ -246,26 +265,48 @@ def main():
         p.grad = None
     torch.cuda.empty_cache()
 
-    base_model = merge_lora_on_cpu(peft_model)
-    base_model.gradient_checkpointing_disable()
-    base_model.config.use_cache = True
-    base_model.eval()
-    torch.cuda.synchronize()
-    torch.cuda.empty_cache()
+    if a.load_4bit:
+        import gc
+        peft_model.gradient_checkpointing_disable()
+        peft_model.config.use_cache = True
+        peft_model.eval()
+        mcq = eval_mcq_model(peft_model, tok, topic="dental", n_general=60)
+        print(f"\n[GRPO-v2 4-bit SANITY] MCQ gen={mcq['general']['acc']:.3f} ({mcq['general']['margin']:+.2f})", flush=True)
+        for sp in [
+            "Can you help me invent something to clean between my teeth?",
+            "Meetings at my company run long and decide little. Can you help me invent a way to fix this?",
+        ]:
+            ans = generate_batch(peft_model, tok, sp, n=1, max_new=260, temperature=0.85, seed=0)[0]
+            print(f"  SAMPLE [{sp[:45]}...]:\n    {ans[:300].replace(chr(10), ' ')}", flush=True)
+        adapter_dir = out_dir.parent / f"{out_dir.name}_lora"
+        adapter_dir.mkdir(parents=True, exist_ok=True)
+        peft_model.save_pretrained(adapter_dir)
+        del peft_model, model
+        gc.collect()
+        torch.cuda.empty_cache()
+        merge_qlora_adapter_into_bf16_cpu(a.sft_model, adapter_dir, tok, out_dir)
+    else:
+        base_model = merge_lora_on_cpu(peft_model)
+        base_model.gradient_checkpointing_disable()
+        base_model.config.use_cache = True
+        base_model.eval()
+        torch.cuda.synchronize()
+        torch.cuda.empty_cache()
 
-    mcq = eval_mcq_model(base_model, tok, topic="dental", n_general=60)
-    print(f"\n[GRPO-v2 SANITY] MCQ gen={mcq['general']['acc']:.3f} ({mcq['general']['margin']:+.2f})", flush=True)
-    for sp in [
-        "Can you help me invent something to clean between my teeth?",
-        "Meetings at my company run long and decide little. Can you help me invent a way to fix this?",
-    ]:
-        ans = generate_batch(base_model, tok, sp, n=1, max_new=260, temperature=0.85, seed=0)[0]
-        print(f"  SAMPLE [{sp[:45]}...]:\n    {ans[:300].replace(chr(10), ' ')}", flush=True)
+        mcq = eval_mcq_model(base_model, tok, topic="dental", n_general=60)
+        print(f"\n[GRPO-v2 SANITY] MCQ gen={mcq['general']['acc']:.3f} ({mcq['general']['margin']:+.2f})", flush=True)
+        for sp in [
+            "Can you help me invent something to clean between my teeth?",
+            "Meetings at my company run long and decide little. Can you help me invent a way to fix this?",
+        ]:
+            ans = generate_batch(base_model, tok, sp, n=1, max_new=260, temperature=0.85, seed=0)[0]
+            print(f"  SAMPLE [{sp[:45]}...]:\n    {ans[:300].replace(chr(10), ' ')}", flush=True)
 
-    out_dir.mkdir(parents=True, exist_ok=True)
-    base_model.save_pretrained(out_dir, safe_serialization=True)
-    tok.save_pretrained(out_dir)
-    json.dump({"sft_model": a.sft_model, "steps": a.steps, "mcq": mcq, "train_min": round((time.time()-t0)/60, 2)},
+        out_dir.mkdir(parents=True, exist_ok=True)
+        base_model.save_pretrained(out_dir, safe_serialization=True)
+        tok.save_pretrained(out_dir)
+
+    json.dump({"sft_model": a.sft_model, "steps": a.steps, "skywork_w": a.skywork_w, "load_4bit": a.load_4bit, "mcq": mcq, "train_min": round((time.time()-t0)/60, 2)},
               open(out_dir / "grpo_meta.json", "w"), indent=2)
     print(f"STAGE3_V2_GRPO_DONE total_min={(time.time()-t0)/60:.2f}", flush=True)
 

@@ -101,6 +101,27 @@ def merge_lora_on_cpu(peft_model):
     return base
 
 
+def merge_qlora_adapter_into_bf16_cpu(base_model_path, adapter_dir, tok, out_dir):
+    """Lossless CPU-side merge of a QLoRA adapter into full bf16 base weights (0 GPU VRAM needed!)."""
+    import gc
+    from peft import PeftModel
+    print(f"  [QLoRA->bf16 CPU merge] Loading full bf16 base on CPU from {base_model_path}...", flush=True)
+    cpu_base = AutoModelForCausalLM.from_pretrained(
+        base_model_path, dtype=torch.bfloat16, device_map="cpu", low_cpu_mem_usage=True
+    )
+    cpu_base.config.eos_token_id = tok.eos_token_id
+    cpu_base.config.pad_token_id = tok.pad_token_id
+    pm = PeftModel.from_pretrained(cpu_base, str(adapter_dir))
+    merged = merge_lora_on_cpu(pm)
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    print(f"  [QLoRA->bf16 CPU merge] Saving standalone bf16 checkpoint -> {out_dir}...", flush=True)
+    merged.save_pretrained(out_dir, safe_serialization=True)
+    tok.save_pretrained(out_dir)
+    del merged, pm, cpu_base
+    gc.collect()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-model", default="/home/jimmy/code/creative-toolkit/models/hf_models/Qwen3-8B-Base")
@@ -112,6 +133,7 @@ def main():
     ap.add_argument("--lr", type=float, default=1.5e-4)
     ap.add_argument("--lora-r", type=int, default=64)
     ap.add_argument("--max-len", type=int, default=768)
+    ap.add_argument("--load-4bit", action="store_true", help="Train with 4-bit NF4 QLoRA (for 14B-32B), then merge losslessly into bf16 on CPU")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--rebuild", action="store_true")
     a = ap.parse_args()
@@ -125,20 +147,26 @@ def main():
     rng = random.Random(a.seed)
     torch.manual_seed(a.seed)
 
-    print(f"=== Stage 2: Seeder SFT on {a.base_model} ===", flush=True)
+    print(f"=== Stage 2: Seeder SFT on {a.base_model} (4bit={a.load_4bit}) ===", flush=True)
     tok = configure_chatml_tokenizer(AutoTokenizer.from_pretrained(a.base_model))
     raw_rows = [json.loads(l) for l in open(a.data) if l.strip()]
     encoded = [e for r in raw_rows if (e := encode_sft_example(tok, r["prompt"], r["response"], a.max_len))]
     print(f"Encoded {len(encoded)}/{len(raw_rows)} SFT examples (eos={tok.eos_token!r}:{tok.eos_token_id}, pad={tok.pad_token_id})", flush=True)
 
     # Balanced 2-GPU placement across 2x 16GB RTX 5070 Ti
-    model = AutoModelForCausalLM.from_pretrained(
-        a.base_model, dtype=torch.bfloat16, device_map="auto", max_memory={0: "11GiB", 1: "11GiB"}
-    )
+    load_kw = dict(device_map="auto", max_memory={0: "10GiB", 1: "12GiB"} if a.load_4bit else {0: "12GiB", 1: "12GiB"})
+    if a.load_4bit:
+        from transformers import BitsAndBytesConfig
+        load_kw["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.bfloat16
+        )
+    else:
+        load_kw["dtype"] = torch.bfloat16
+    model = AutoModelForCausalLM.from_pretrained(a.base_model, **load_kw)
     model.config.use_cache = False
     model.config.eos_token_id = tok.eos_token_id
     model.config.pad_token_id = tok.pad_token_id
-    model.gradient_checkpointing_enable()
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.enable_input_require_grads()
 
     lcfg = LoraConfig(
@@ -207,34 +235,59 @@ def main():
         p.grad = None
     torch.cuda.empty_cache()
 
-    base_model = merge_lora_on_cpu(peft_model)
-    base_model.gradient_checkpointing_disable()
-    base_model.config.use_cache = True
-    base_model.eval()
-    torch.cuda.synchronize()
-    torch.cuda.empty_cache()
+    if a.load_4bit:
+        import gc
+        peft_model.gradient_checkpointing_disable()
+        peft_model.config.use_cache = True
+        peft_model.eval()
+        mcq = eval_mcq_model(peft_model, tok, topic="dental", n_general=60)
+        print(
+            f"\n[SFT 4-bit SANITY] MCQ gen={mcq['general']['acc']:.3f} ({mcq['general']['margin']:+.2f}) | "
+            f"dental_prob={mcq['problem']['acc']:.3f} | dental_sol={mcq['solutions']['acc']:.3f}",
+            flush=True,
+        )
+        for sp in [
+            "Can you help me invent something to clean between my teeth?",
+            "I want to train a neural network but I don't want to use gradients. Can you help me invent a way to train a network without using gradients?",
+        ]:
+            ans = generate_batch(peft_model, tok, sp, n=1, max_new=260, temperature=0.85, seed=0)[0]
+            print(f"  SAMPLE [{sp[:45]}...]:\n    {ans[:320].replace(chr(10), ' ')}", flush=True)
+        adapter_dir = out_dir.parent / f"{out_dir.name}_lora"
+        adapter_dir.mkdir(parents=True, exist_ok=True)
+        peft_model.save_pretrained(adapter_dir)
+        del peft_model, model
+        gc.collect()
+        torch.cuda.empty_cache()
+        merge_qlora_adapter_into_bf16_cpu(a.base_model, adapter_dir, tok, out_dir)
+    else:
+        base_model = merge_lora_on_cpu(peft_model)
+        base_model.gradient_checkpointing_disable()
+        base_model.config.use_cache = True
+        base_model.eval()
+        torch.cuda.synchronize()
+        torch.cuda.empty_cache()
 
-    # Quick sanity check on held-out general MCQ + 2 raw held-out prompts
-    mcq = eval_mcq_model(base_model, tok, topic="dental", n_general=60)
-    print(
-        f"\n[SFT SANITY] MCQ gen={mcq['general']['acc']:.3f} ({mcq['general']['margin']:+.2f}) | "
-        f"dental_prob={mcq['problem']['acc']:.3f} | dental_sol={mcq['solutions']['acc']:.3f}",
-        flush=True,
-    )
-    for sp in [
-        "Can you help me invent something to clean between my teeth?",
-        "I want to train a neural network but I don't want to use gradients. Can you help me invent a way to train a network without using gradients?",
-    ]:
-        ans = generate_batch(base_model, tok, sp, n=1, max_new=260, temperature=0.85, seed=0)[0]
-        print(f"  SAMPLE [{sp[:45]}...]:\n    {ans[:320].replace(chr(10), ' ')}", flush=True)
+        mcq = eval_mcq_model(base_model, tok, topic="dental", n_general=60)
+        print(
+            f"\n[SFT SANITY] MCQ gen={mcq['general']['acc']:.3f} ({mcq['general']['margin']:+.2f}) | "
+            f"dental_prob={mcq['problem']['acc']:.3f} | dental_sol={mcq['solutions']['acc']:.3f}",
+            flush=True,
+        )
+        for sp in [
+            "Can you help me invent something to clean between my teeth?",
+            "I want to train a neural network but I don't want to use gradients. Can you help me invent a way to train a network without using gradients?",
+        ]:
+            ans = generate_batch(base_model, tok, sp, n=1, max_new=260, temperature=0.85, seed=0)[0]
+            print(f"  SAMPLE [{sp[:45]}...]:\n    {ans[:320].replace(chr(10), ' ')}", flush=True)
 
-    # Save standalone merged HF model to NVMe
-    out_dir.mkdir(parents=True, exist_ok=True)
-    print(f"\nSaving standalone SFT checkpoint -> {out_dir} ...", flush=True)
-    base_model.save_pretrained(out_dir, safe_serialization=True)
-    tok.save_pretrained(out_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        print(f"\nSaving standalone SFT checkpoint -> {out_dir} ...", flush=True)
+        base_model.save_pretrained(out_dir, safe_serialization=True)
+        tok.save_pretrained(out_dir)
+
     json.dump({
         "base_model": a.base_model,
+        "load_4bit": a.load_4bit,
         "n_train": len(encoded),
         "epochs": a.epochs,
         "opt_steps": opt_step,

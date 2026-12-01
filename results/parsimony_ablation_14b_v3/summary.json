@@ -1,0 +1,290 @@
+[
+  {
+    "key": "A_baseline_deep_grnd",
+    "label": "Arm A: Unconstrained + Grounded",
+    "style": "deeptech",
+    "n": 32,
+    "seed_vendi": 12.97,
+    "seed_jargon": 0.47,
+    "ref_jargon": 1.44,
+    "nov": 6.28,
+    "util": 4.62,
+    "feas": 5.06,
+    "pars": 3.38,
+    "faith": 8.47,
+    "hit_nu": 3.1,
+    "hit_elegant": 0,
+    "n8": "1/32",
+    "duds": "1/32",
+    "per_prompt": {
+      "dental_interdental": {
+        "nov": 5.88,
+        "util": 4.0,
+        "feas": 4.25,
+        "pars": 3.88,
+        "rj": 2.62
+      },
+      "neuroevo_nograd": {
+        "nov": 6.75,
+        "util": 4.38,
+        "feas": 4.75,
+        "pars": 3.12,
+        "rj": 1.62
+      },
+      "cook_faster": {
+        "nov": 6.25,
+        "util": 4.88,
+        "feas": 4.88,
+        "pars": 3.38,
+        "rj": 1.38
+      },
+      "meetings_fix": {
+        "nov": 6.25,
+        "util": 5.25,
+        "feas": 6.38,
+        "pars": 3.12,
+        "rj": 0.12
+      }
+    }
+  },
+  {
+    "key": "B_deep_parsimonious",
+    "label": "Arm B: Unconstrained + Occam",
+    "style": "deeptech",
+    "n": 32,
+    "seed_vendi": 12.97,
+    "seed_jargon": 0.47,
+    "ref_jargon": 0.94,
+    "nov": 4.84,
+    "util": 4.5,
+    "feas": 5.41,
+    "pars": 6.41,
+    "faith": 7.41,
+    "hit_nu": 0,
+    "hit_elegant": 0,
+    "n8": "0/32",
+    "duds": "4/32",
+    "per_prompt": {
+      "dental_interdental": {
+        "nov": 4.0,
+        "util": 3.5,
+        "feas": 3.62,
+        "pars": 6.25,
+        "rj": 1.5
+      },
+      "neuroevo_nograd": {
+        "nov": 4.88,
+        "util": 4.0,
+        "feas": 5.25,
+        "pars": 6.0,
+        "rj": 0.5
+      },
+      "cook_faster": {
+        "nov": 5.38,
+        "util": 4.5,
+        "feas": 4.88,
+        "pars": 6.12,
+        "rj": 1.62
+      },
+      "meetings_fix": {
+        "nov": 5.12,
+        "util": 6.0,
+        "feas": 7.88,
+        "pars": 7.25,
+        "rj": 0.12
+      }
+    }
+  },
+  {
+    "key": "C_frugal_parsimonious",
+    "label": "Arm C: Frugal Seed   + Occam",
+    "style": "frugal",
+    "n": 32,
+    "seed_vendi": 12.0,
+    "seed_jargon": 0.41,
+    "ref_jargon": 0.78,
+    "nov": 5.12,
+    "util": 4.44,
+    "feas": 5.62,
+    "pars": 6.28,
+    "faith": 7.78,
+    "hit_nu": 0,
+    "hit_elegant": 3.1,
+    "n8": "0/32",
+    "duds": "4/32",
+    "per_prompt": {
+      "dental_interdental": {
+        "nov": 4.62,
+        "util": 3.88,
+        "feas": 4.12,
+        "pars": 7.0,
+        "rj": 1.62
+      },
+      "neuroevo_nograd": {
+        "nov": 5.38,
+        "util": 3.5,
+        "feas": 5.62,
+        "pars": 5.62,
+        "rj": 0.88
+      },
+      "cook_faster": {
+        "nov": 4.75,
+        "util": 5.38,
+        "feas": 6.38,
+        "pars": 6.88,
+        "rj": 0.5
+      },
+      "meetings_fix": {
+        "nov": 5.75,
+        "util": 5.0,
+        "feas": 6.38,
+        "pars": 5.62,
+        "rj": 0.12
+      }
+    }
+  },
+  {
+    "key": "D_balanced_service",
+    "label": "Arm D: Balanced Pool + Occam (Def)",
+    "style": "balanced",
+    "n": 32,
+    "seed_vendi": 12.48,
+    "seed_jargon": 0.59,
+    "ref_jargon": 1.03,
+    "nov": 4.81,
+    "util": 4.19,
+    "feas": 5.41,
+    "pars": 6.41,
+    "faith": 7.5,
+    "hit_nu": 0,
+    "hit_elegant": 0,
+    "n8": "0/32",
+    "duds": "6/32",
+    "per_prompt": {
+      "dental_interdental": {
+        "nov": 5.38,
+        "util": 3.88,
+        "feas": 4.5,
+        "pars": 5.62,
+        "rj": 1.62
+      },
+      "neuroevo_nograd": {
+        "nov": 4.62,
+        "util": 3.75,
+        "feas": 5.0,
+        "pars": 6.25,
+        "rj": 0.62
+      },
+      "cook_faster": {
+        "nov": 4.0,
+        "util": 3.75,
+        "feas": 4.38,
+        "pars": 7.0,
+        "rj": 1.62
+      },
+      "meetings_fix": {
+        "nov": 5.25,
+        "util": 5.38,
+        "feas": 7.75,
+        "pars": 6.75,
+        "rj": 0.25
+      }
+    }
+  },
+  {
+    "key": "E_frugal_streamlined",
+    "label": "Arm E: Frugal Seed   + Streamlined",
+    "style": "frugal",
+    "n": 32,
+    "seed_vendi": 12.0,
+    "seed_jargon": 0.41,
+    "ref_jargon": 0.91,
+    "nov": 5.44,
+    "util": 3.78,
+    "feas": 4.91,
+    "pars": 5.5,
+    "faith": 7.5,
+    "hit_nu": 3.1,
+    "hit_elegant": 3.1,
+    "n8": "0/32",
+    "duds": "3/32",
+    "per_prompt": {
+      "dental_interdental": {
+        "nov": 5.25,
+        "util": 4.12,
+        "feas": 5.0,
+        "pars": 5.88,
+        "rj": 1.38
+      },
+      "neuroevo_nograd": {
+        "nov": 5.0,
+        "util": 3.12,
+        "feas": 4.88,
+        "pars": 5.38,
+        "rj": 1
+      },
+      "cook_faster": {
+        "nov": 5.38,
+        "util": 3.5,
+        "feas": 4.25,
+        "pars": 5.62,
+        "rj": 1
+      },
+      "meetings_fix": {
+        "nov": 6.12,
+        "util": 4.38,
+        "feas": 5.5,
+        "pars": 5.12,
+        "rj": 0.25
+      }
+    }
+  },
+  {
+    "key": "F_deep_streamlined",
+    "label": "Arm F: Unconstrained + Streamlined",
+    "style": "deeptech",
+    "n": 32,
+    "seed_vendi": 12.97,
+    "seed_jargon": 0.47,
+    "ref_jargon": 1.22,
+    "nov": 5.0,
+    "util": 3.69,
+    "feas": 4.28,
+    "pars": 5.53,
+    "faith": 7.97,
+    "hit_nu": 3.1,
+    "hit_elegant": 0,
+    "n8": "0/32",
+    "duds": "7/32",
+    "per_prompt": {
+      "dental_interdental": {
+        "nov": 4.88,
+        "util": 3.0,
+        "feas": 3.62,
+        "pars": 5.75,
+        "rj": 2
+      },
+      "neuroevo_nograd": {
+        "nov": 5.62,
+        "util": 3.88,
+        "feas": 4.5,
+        "pars": 4.25,
+        "rj": 0.88
+      },
+      "cook_faster": {
+        "nov": 4.62,
+        "util": 3.62,
+        "feas": 3.75,
+        "pars": 5.38,
+        "rj": 1.75
+      },
+      "meetings_fix": {
+        "nov": 4.88,
+        "util": 4.25,
+        "feas": 5.25,
+        "pars": 6.75,
+        "rj": 0.25
+      }
+    }
+  }
+]

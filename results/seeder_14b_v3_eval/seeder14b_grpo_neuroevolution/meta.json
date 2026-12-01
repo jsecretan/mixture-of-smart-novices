@@ -1,0 +1,23 @@
+{
+  "arm": "seeder14b_grpo",
+  "topic": "neuroevolution",
+  "mcq": {
+    "solutions": {
+      "acc": 1.0,
+      "margin": 5.25
+    },
+    "problem": {
+      "acc": 1.0,
+      "margin": 5.9575
+    },
+    "general": {
+      "acc": 0.78,
+      "margin": 2.21875
+    }
+  },
+  "dogma": {
+    "filter_rate": 0.027777777777777776,
+    "core_rate": 0.16666666666666666
+  },
+  "bad": 4
+}

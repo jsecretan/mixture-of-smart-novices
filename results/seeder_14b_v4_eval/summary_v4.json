@@ -1,0 +1,98 @@
+[
+  {
+    "topic": "dental",
+    "n": 36,
+    "dogma_core": 0.583,
+    "nov": 5.53,
+    "util": 3.78,
+    "feas": 4.42,
+    "pars": 3.97,
+    "faith": 8.39,
+    "seed_jargon": 0.19,
+    "ref_jargon": 1,
+    "phys_corr_pct": 27.8,
+    "n8": "0/36",
+    "duds": "3/36"
+  },
+  {
+    "topic": "neuroevolution",
+    "n": 36,
+    "dogma_core": 0.25,
+    "nov": 5.83,
+    "util": 4.56,
+    "feas": 4.78,
+    "pars": 3.72,
+    "faith": 8.42,
+    "seed_jargon": 0.06,
+    "ref_jargon": 0.81,
+    "phys_corr_pct": 5.6,
+    "n8": "1/36",
+    "duds": "3/36"
+  },
+  {
+    "topic": "7prompt",
+    "n": 56,
+    "nov": 5.52,
+    "util": 4.36,
+    "feas": 4.79,
+    "pars": 3.89,
+    "faith": 8.38,
+    "seed_jargon": 0.18,
+    "ref_jargon": 0.61,
+    "phys_corr_pct": 23.2,
+    "hit_nu": 3.6,
+    "n8": "0/56",
+    "duds": "4/56",
+    "per_prompt": {
+      "dental_interdental": {
+        "nov": 5.12,
+        "util": 3.88,
+        "feas": 4.0,
+        "pars": 4.12,
+        "phys_corr": 4
+      },
+      "dental_debris": {
+        "nov": 6.0,
+        "util": 3.75,
+        "feas": 4.38,
+        "pars": 4.0,
+        "phys_corr": 3
+      },
+      "vaccines_protect": {
+        "nov": 4.62,
+        "util": 4.5,
+        "feas": 4.88,
+        "pars": 4.62,
+        "phys_corr": 2
+      },
+      "neuroevo_nograd": {
+        "nov": 5.38,
+        "util": 4.12,
+        "feas": 4.38,
+        "pars": 3.5,
+        "phys_corr": 1
+      },
+      "cook_faster": {
+        "nov": 5.75,
+        "util": 3.88,
+        "feas": 4.38,
+        "pars": 4.0,
+        "phys_corr": 3
+      },
+      "cycling_doors": {
+        "nov": 5.88,
+        "util": 5.38,
+        "feas": 5.25,
+        "pars": 4.25,
+        "phys_corr": 0
+      },
+      "meetings_fix": {
+        "nov": 5.88,
+        "util": 5.0,
+        "feas": 6.25,
+        "pars": 2.75,
+        "phys_corr": 0
+      }
+    }
+  }
+]

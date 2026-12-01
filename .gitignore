@@ -17,4 +17,5 @@ __pycache__/
 **/adapter_naive/
 service_cache/
 data/
+seeder/data_v*/
 *.log

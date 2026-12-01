@@ -1,0 +1,22 @@
+{
+  "4B_Base": {
+    "phys_corr_pct": 28.6,
+    "seed_jargon": 0.27,
+    "ref_jargon": 1.62
+  },
+  "8B_v1": {
+    "phys_corr_pct": 35.7,
+    "seed_jargon": 1.93,
+    "ref_jargon": 2.7
+  },
+  "14B_v3": {
+    "phys_corr_pct": 23.2,
+    "seed_jargon": 1.25,
+    "ref_jargon": 2.16
+  },
+  "14B_v4": {
+    "phys_corr_pct": 23.2,
+    "seed_jargon": 0.18,
+    "ref_jargon": 0.61
+  }
+}
