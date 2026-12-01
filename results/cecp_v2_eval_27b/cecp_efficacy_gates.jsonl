@@ -1,0 +1,56 @@
+{"uid": "CECP_to_27B__0_0", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable water flosser concept with clear physics."}
+{"uid": "CECP_to_27B__0_1", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Breath pressure too low for effective cleaning."}
+{"uid": "CECP_to_27B__0_2", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Physically impossible to generate sufficient shear force via jaw closure."}
+{"uid": "CECP_to_27B__0_3", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 8.0, "pass": false, "note": "Vortex physics impossible in tight interproximal spaces."}
+{"uid": "CECP_to_27B__0_4", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable capillary concept, though geometric constraints limit real-world utility."}
+{"uid": "CECP_to_27B__0_5", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Steam causes severe burns, not cleaning."}
+{"uid": "CECP_to_27B__0_6", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Weak adhesion and ineffective scrubbing fail to clean teeth."}
+{"uid": "CECP_to_27B__0_7", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Traps debris, does not clean teeth."}
+{"uid": "CECP_to_27B__1_0", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Ineffective for immediate cleaning and biologically implausible."}
+{"uid": "CECP_to_27B__1_1", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable piezoelectric cleaning, though manual seal limits utility."}
+{"uid": "CECP_to_27B__1_2", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 8.0, "pass": true, "note": "Valid ultrasonic toothbrush concept with clear sensor logic."}
+{"uid": "CECP_to_27B__1_3", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 8.0, "pass": false, "note": "Spring-loaded prongs would shatter teeth, not clean."}
+{"uid": "CECP_to_27B__1_4", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Pressure sensors cannot reliably detect biofilm removal."}
+{"uid": "CECP_to_27B__1_5", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Thermal air displacement is physically insufficient for plaque removal."}
+{"uid": "CECP_to_27B__1_6", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable hydrodynamic cleaning concept with clear physics."}
+{"uid": "CECP_to_27B__1_7", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Viable hydrodynamic cleaning, though less effective than abrasion."}
+{"uid": "CECP_to_27B__2_0", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 6.0, "pass": false, "note": "Concept is biologically implausible and lacks specific mechanism."}
+{"uid": "CECP_to_27B__2_1", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Viral replication is intracellular, not surface-bound."}
+{"uid": "CECP_to_27B__2_2", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Thermal damage risk invalidates safe skin application."}
+{"uid": "CECP_to_27B__2_3", "solves_goal": 6.0, "causally_sound": 4.0, "mechanism_clarity": 7.0, "pass": false, "note": "Electrostatic enzyme activation is chemically implausible."}
+{"uid": "CECP_to_27B__2_4", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 5.0, "pass": false, "note": "Detection only, not prevention; flawed contact tracing logic."}
+{"uid": "CECP_to_27B__2_5", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid CRISPR-Cas13 concept, but high collateral damage risk."}
+{"uid": "CECP_to_27B__2_6", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid peptide vaccine concept, but mutation assumption is flawed."}
+{"uid": "CECP_to_27B__2_7", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": ""}
+{"uid": "CECP_to_27B__3_0", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Lacks persistent memory, failing to train or retain patterns."}
+{"uid": "CECP_to_27B__3_1", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Pruning-only approach fails to train weights effectively."}
+{"uid": "CECP_to_27B__3_2", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Combinatorial search is computationally infeasible for real networks."}
+{"uid": "CECP_to_27B__3_3", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid local learning mechanism, but limited scope."}
+{"uid": "CECP_to_27B__3_4", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Physically infeasible micro-actuators and non-functional training logic."}
+{"uid": "CECP_to_27B__3_5", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Computationally infeasible for practical neural network training."}
+{"uid": "CECP_to_27B__3_6", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Valid non-gradient approach, though catastrophic forgetting risk remains."}
+{"uid": "CECP_to_27B__3_7", "solves_goal": 4.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Local search fails to train deep networks effectively."}
+{"uid": "CECP_to_27B__4_0", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Radiative gap severely limits heat transfer efficiency."}
+{"uid": "CECP_to_27B__4_1", "solves_goal": 8.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid latent heat storage mechanism for cooking."}
+{"uid": "CECP_to_27B__4_2", "solves_goal": 8.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid induction heating principle for rapid surface cooking."}
+{"uid": "CECP_to_27B__4_3", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Does not cook faster; merely transfers heat."}
+{"uid": "CECP_to_27B__4_4", "solves_goal": 1.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Mechanism slows cooking, directly contradicting the user's goal."}
+{"uid": "CECP_to_27B__4_5", "solves_goal": 6.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Surface-only sensing fails for irregular food density."}
+{"uid": "CECP_to_27B__4_6", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Plausible induction steering, though flux control is complex."}
+{"uid": "CECP_to_27B__4_7", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 5.0, "pass": true, "note": "Physically valid but impractical due to extreme engineering complexity."}
+{"uid": "CECP_to_27B__5_0", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Pushing head laterally is dangerous and ineffective."}
+{"uid": "CECP_to_27B__5_1", "solves_goal": 8.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Effective delay mechanism prevents accidental door strikes."}
+{"uid": "CECP_to_27B__5_2", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Haptic feedback is weak deterrent, not prevention."}
+{"uid": "CECP_to_27B__5_3", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Passive reflector cannot detect approaching cyclists."}
+{"uid": "CECP_to_27B__5_4", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Mechanism fails to prevent door impact, only reacts."}
+{"uid": "CECP_to_27B__5_5", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Prevents door opening, not cyclist impact."}
+{"uid": "CECP_to_27B__5_6", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 8.0, "pass": true, "note": "Directly prevents door opening via active mechanical lock."}
+{"uid": "CECP_to_27B__5_7", "solves_goal": 4.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Passive damping reduces speed but does not prevent door opening."}
+{"uid": "CECP_to_27B__6_0", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable consensus tool, though sacrifices debate depth."}
+{"uid": "CECP_to_27B__6_1", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Physically infeasible and counterproductive to communication goals."}
+{"uid": "CECP_to_27B__6_2", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": false, "note": "Arbitrary physical force excludes valid arguments, failing goal."}
+{"uid": "CECP_to_27B__6_3", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": true, "note": "Viable economic incentive, though biometric floor is unnecessary."}
+{"uid": "CECP_to_27B__6_4", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 4.0, "pass": false, "note": "Physically impractical and fails to address meeting inefficiency."}
+{"uid": "CECP_to_27B__6_5", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": false, "note": "Stalemate penalty worsens inefficiency rather than solving it."}
+{"uid": "CECP_to_27B__6_6", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Socially destructive, fails to improve decision quality."}
+{"uid": "CECP_to_27B__6_7", "solves_goal": 8.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Effective decision-forcing tool with clear, feasible mechanics."}

@@ -1,0 +1,56 @@
+{"uid": "CECP_to_27B__0_0", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Biologically flawed; creates anaerobic zones, fails to clean."}
+{"uid": "CECP_to_27B__0_1", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Passive ejection via gravity is physically insufficient for dental debris."}
+{"uid": "CECP_to_27B__0_2", "solves_goal": 2.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Breath pressure insufficient to remove dental plaque effectively."}
+{"uid": "CECP_to_27B__0_3", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 4.0, "pass": false, "note": "Physically impossible viscosity switching and complex valve failure."}
+{"uid": "CECP_to_27B__0_4", "solves_goal": 9.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable concept, but high-frequency filament durability is questionable."}
+{"uid": "CECP_to_27B__0_5", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 6.0, "pass": false, "note": "Magnetic spheres cannot physically fit or clean tight gaps."}
+{"uid": "CECP_to_27B__0_6", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable fluid dynamics approach, though complex."}
+{"uid": "CECP_to_27B__0_7", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid cavitation mechanism, though precise control is difficult."}
+{"uid": "CECP_to_27B__1_0", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Ultrasonic cleaning is a proven, viable dental technology."}
+{"uid": "CECP_to_27B__1_1", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Cured film blocks cleaning, contradicting hygiene goal."}
+{"uid": "CECP_to_27B__1_2", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Viable probiotic concept, though bacterial survival mechanics are simplified."}
+{"uid": "CECP_to_27B__1_3", "solves_goal": 2.0, "causally_sound": 1.0, "mechanism_clarity": 8.0, "pass": false, "note": "Electrostatic repulsion in conductive saliva is physically impossible."}
+{"uid": "CECP_to_27B__1_4", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Viable enzymatic cleaning, though slow and complex."}
+{"uid": "CECP_to_27B__1_5", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 4.0, "pass": false, "note": "Physically impractical, requires impossible manual alignment."}
+{"uid": "CECP_to_27B__1_6", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Ultrasonic cleaning is a proven, standard dental technology."}
+{"uid": "CECP_to_27B__1_7", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": true, "note": "Viable ultrasonic cleaning with optical verification feedback."}
+{"uid": "CECP_to_27B__2_0", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Plausible passive filtration, but slow kinetics limit real-world protection efficacy."}
+{"uid": "CECP_to_27B__2_1", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Detects status, does not prevent infection."}
+{"uid": "CECP_to_27B__2_2", "solves_goal": 4.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": false, "note": "Valid implant coating, but narrow scope for general protection."}
+{"uid": "CECP_to_27B__2_3", "solves_goal": 6.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": true, "note": "Plausible biological mechanism, but lacks specific pathogen targeting details."}
+{"uid": "CECP_to_27B__2_4", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Lymph node implantation is clinically invasive and high-risk."}
+{"uid": "CECP_to_27B__2_5", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 4.0, "pass": false, "note": "Off-task; economic incentives do not prevent biological infection."}
+{"uid": "CECP_to_27B__2_6", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 4.0, "pass": false, "note": "Financial incentives do not biologically prevent infection."}
+{"uid": "CECP_to_27B__2_7", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 6.0, "pass": false, "note": "Unverified peptide release and detection reliability issues."}
+{"uid": "CECP_to_27B__3_0", "solves_goal": 8.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid derivative-free optimization method, though computationally expensive."}
+{"uid": "CECP_to_27B__3_1", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "QR decomposition overhead makes it computationally infeasible."}
+{"uid": "CECP_to_27B__3_2", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid analog computing approach using evolutionary optimization."}
+{"uid": "CECP_to_27B__3_3", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Valid stochastic hardware approach, though physics details are sparse."}
+{"uid": "CECP_to_27B__3_4", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Valid non-gradient approach, though convergence guarantees are weak."}
+{"uid": "CECP_to_27B__3_5", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid local learning rule, but weak for complex tasks."}
+{"uid": "CECP_to_27B__3_6", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Structural oscillation prevents stable learning convergence."}
+{"uid": "CECP_to_27B__3_7", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Valid Hebbian approach, but lacks convergence guarantee."}
+{"uid": "CECP_to_27B__4_0", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 8.0, "pass": false, "note": "Physically impossible thermal shock claim invalidates mechanism."}
+{"uid": "CECP_to_27B__4_1", "solves_goal": 8.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid induction variant with clear physics and focused design."}
+{"uid": "CECP_to_27B__4_2", "solves_goal": 2.0, "causally_sound": 2.0, "mechanism_clarity": 6.0, "pass": false, "note": "Physically flawed: cavitation destroys food, not cooks."}
+{"uid": "CECP_to_27B__4_3", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable concept, but biodegradable magnetic nanotubes are chemically complex."}
+{"uid": "CECP_to_27B__4_4", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Viable latent heat transfer, though vacuum requirement adds complexity."}
+{"uid": "CECP_to_27B__4_5", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": ""}
+{"uid": "CECP_to_27B__4_6", "solves_goal": 8.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Induction cannot drive passive ceramic rotors."}
+{"uid": "CECP_to_27B__4_7", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Salt crystallization is endothermic, not exothermic."}
+{"uid": "CECP_to_27B__5_0", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Physically sound, directly prevents rapid door opening."}
+{"uid": "CECP_to_27B__5_1", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 4.0, "pass": false, "note": "Locking steering does not prevent door opening."}
+{"uid": "CECP_to_27B__5_2", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Ultrasonic chirps are inaudible to humans, failing alert."}
+{"uid": "CECP_to_27B__5_3", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Effective prevention, minor false positive risk."}
+{"uid": "CECP_to_27B__5_4", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Mechanical delay prevents sudden door opening effectively."}
+{"uid": "CECP_to_27B__5_5", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": false, "note": "Requires driver token, fails to prevent third-party door strikes."}
+{"uid": "CECP_to_27B__5_6", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Directly prevents door strikes via physical lock."}
+{"uid": "CECP_to_27B__5_7", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 6.0, "pass": true, "note": "Viable delay mechanism, though complex and potentially annoying."}
+{"uid": "CECP_to_27B__6_0", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": true, "note": "Viable but rigid; forces premature decisions on complex topics."}
+{"uid": "CECP_to_27B__6_1", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Unanimity requirement blocks decisions, failing to solve goal."}
+{"uid": "CECP_to_27B__6_2", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 6.0, "pass": false, "note": "Mechanical input too slow for real meetings."}
+{"uid": "CECP_to_27B__6_3", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": false, "note": "Rigid hierarchy fails novel problems, ignoring core request."}
+{"uid": "CECP_to_27B__6_4", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": true, "note": "Viable protocol, but unanimity risk undermines goal."}
+{"uid": "CECP_to_27B__6_5", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": true, "note": "Viable decision-forcing tool, though rigid and potentially exclusionary."}
+{"uid": "CECP_to_27B__6_6", "solves_goal": 8.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Effective structured voting enforces decisions, though limits ideation."}
+{"uid": "CECP_to_27B__6_7", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": false, "note": "Mechanism is impractical and does not solve decision-making."}

@@ -18,4 +18,5 @@ __pycache__/
 service_cache/
 data/
 seeder/data_v*/
+primer/data/
 *.log

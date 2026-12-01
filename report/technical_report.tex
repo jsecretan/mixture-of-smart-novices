@@ -608,6 +608,46 @@ To test caveat~(iii) fairly, we transferred the \emph{exact same} $56$ \texttt{C
 
 Table~\ref{tab:hybrid_pathb} establishes our strongest overall architecture: while transferring \texttt{CP-75} primers to \texttt{qwen3.8:27b} dramatically rescued Creative Priming (sweeping unfiltered \texttt{14B v4} $4/4$ and eliminating the broken-seed faithfulness penalty), \texttt{14B v4} retained far broader exploration ($\text{Vendi}\!=\!20.23$ vs.\ $16.41$) and the highest causal soundness ($6.48$). Combining them in a \textbf{Path~B Hybrid Portfolio} (\texttt{--preset hybrid} in \texttt{seeder\_service.py}, fitting cleanly on $2\times 16\,\text{GB}$ GPUs via $9.5\,\text{GB}$ \texttt{14B v4} NF4 on GPU~0 + $7.0\,\text{GB}$ \texttt{CP-75} NF4 \& embedder on GPU~1, then offloading before local \texttt{qwen3.8:27b}) achieves our highest simultaneous scores across all axes ($N\!=\!6.14, U\!=\!5.00, F\!=\!5.00, P\!=\!4.14, 0/14$ duds) with an exact $7/7$ finalist split—surfacing gems from both halves (e.g., \emph{Mucosal Spike-Trap}, \emph{Acoustic-Convection Pressure Cooker}, \emph{Occlusal Interdental Flow}, and \emph{Spin-Torque Oscillator Arrays}) while stripping out every weak DIY trinket and unverified gadget.
 
+\subsection{Training Clich\'e-Escaping Creative Primers (\texttt{CECP v1} and \texttt{CECP v2})}
+
+Finally, we tested whether training a next-generation \textbf{Clich\'e-Escaping, Anti-Jargon Creative Primer} (\texttt{primer/}) directly on \texttt{Qwen/Qwen3-8B} (4-bit NF4 + LoRA $r\!=\!32$, $100\%$ local, \$0) could beat \texttt{CP-75} and further upgrade Path~B. Stage~1 (\texttt{synth\_primers.py}) synthesized $491/540$ gold assumption-breaking, jargon-free 2--4 sentence primers across all $45$ balanced physical, software, algorithmic, and organizational arenas via local \texttt{qwen3.8:27b}. Stage~2 (\texttt{train\_cecp.py}, $27.8\text{m}$) ran 2-epoch warm-start SFT followed by $140$ steps of online Clich\'e-Escaping GRPO using a dual-adapter zero-overhead trick on GPU~0: the trainable LoRA emits primers, a frozen \texttt{sft\_ref} LoRA ($\sim\!80\,\text{MB}$) provides exact SFT$\to$GRPO KL logprobs, and \texttt{disable\_adapter()} exposes the exact frozen \texttt{Qwen3-8B} responder scored on GPU~1 by \texttt{Qwen3-Embedding-0.6B} + \texttt{Skywork-Reward-V2-1.7B} ($2.2\,\text{escape} + 1.4\,\text{rel} + 1.0\,D_y + 0.5\,D_p + 0.5\,\sigma(\text{Sky}) - 1.8\,\text{hit} - 2.0\,x_{\text{pen}} - 0.55\max(0, j\!-\!1)$). We also ablated \texttt{CECP v2} (\texttt{train\_cecp\_v2.py}, $29.2\text{m}$), adding four stricter negative guards: a primer-level cross-prompt buffer ($p_{\text{xpen}}$), systems-metaphor clich\'e bans, opening-stem diversity penalties, and an invasive/exotic hardware guard in responder outputs.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Clich\'e-Escaping Creative Primers (\texttt{CECP v1} \& \texttt{CECP v2}) vs.\ \texttt{CP-75} and \texttt{Path~B Hybrid}} (top: unfiltered $n\!=\!56$ transfer to \texttt{qwen3.8:27b} + unseen \texttt{ebike\_fires} PCM-cluster test; bottom: Top-2 finalists $n\!=\!14$, independent \texttt{gpt-5.6-luna}).}
+\label{tab:cecp_compare}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c c c c c c c c@{}}
+\toprule
+\textbf{System / Portfolio} & \textbf{Vendi} & \textbf{$N$ / $U$ / $F$ / $P$} & \textbf{Jargon} & \textbf{Duds} & \textbf{Gate $\ge\!6$} & \textbf{PCM (\texttt{ebike})} & \textbf{Independent Pairwise (\texttt{gpt-5.6-luna})} \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Unfiltered Cross-Model Transfer to \texttt{qwen3.8:27b} ($n\!=\!56$; Sternlicht pairwise vs.\ \texttt{CP-75$\to$27B})}} \\
+\texttt{CP-75 $\to$ 27B} & $16.41$ & $6.00 / 3.96 / 4.32 / 3.29$ & $1.48$ & $\mathbf{9/56}$ & $25/56$ & $3/4$ ($75\%$) & Baseline \\
+\rowcolor{softteal}
+\textbf{\texttt{CECP v1 $\to$ 27B}} & $\mathbf{18.13}$ & $5.93 / \mathbf{4.00} / 4.18 / 3.23$ & $1.41$ & $13/56$ & $\mathbf{28/56}$ & $\mathbf{1/8\ (12.5\%)}$ & \textbf{4/4 sweep vs.\ \texttt{CP-75}} ($55.6\%$ F1, $52.1\%$ F2) \\
+\texttt{CECP v2 $\to$ 27B} & $17.20$ & $5.82 / 3.52 / 4.18 / 3.34$ & $\mathbf{1.32}$ & $18/56$ & $18/56$ & $4/8$ ($50\%$) & $51.3\%$ F1, $36.2\%$ F2 vs.\ \texttt{CP-75} \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Local Gate + Framing-2 Tournament Top-2 Finalists ($n\!=\!14$, independent \texttt{gpt-5.6-luna})}} \\
+\texttt{P\_CECP8 (v1, K=8)} & $8.55$ & $6.00 / 4.21 / 4.14 / 3.43$ & $1.64$ & $3/14$ & --- & --- & \textbf{Beats \texttt{P2\_CP75}: $54.5\%$ F1, $60.0\%$ F2} \\
+\texttt{P\_CECP8 (v2, K=8)} & $8.27$ & $5.64 / 4.57 / 4.64 / 3.57$ & $\mathbf{1.00}$ & $1/14$ & --- & --- & vs.\ \texttt{P2\_CP75}: $\mathbf{61.5\%}$ F1, $41.7\%$ F2 \\
+\texttt{P\_H16\_CECP (v1, K=16)} & $8.67$ & $6.00 / 4.14 / 4.07 / 3.71$ & $1.57$ & $3/14$ & --- & --- & vs.\ \texttt{P6}: $\mathbf{60.0\%}$ F1, $33.3\%$ F2 ($11\text{ CECP}/3\text{ v4}$) \\
+\texttt{P\_H16\_CECP (v2, K=16)} & $8.43$ & $5.64 / 4.36 / 4.64 / 3.86$ & $1.14$ & $1/14$ & --- & --- & vs.\ \texttt{P6}: $37.5\%$ F1, $28.6\%$ F2 ($8\text{ CECP}/6\text{ v4}$) \\
+\rowcolor{softamber}
+\textbf{\texttt{P6: Hybrid v4+CP} (K=16)} & $8.37$ & $\mathbf{6.14 / 5.00 / 5.00 / 4.14}$ & $1.29$ & $\mathbf{0/14}$ & --- & --- & \textbf{Overall \#1 Champion ($7\text{ v4}/7\text{ CP}$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:cecp_compare} reveals a crisp trade-off across all three primers:
+\begin{enumerate}
+  \item \textbf{\texttt{CECP v1} is our \#1 standalone single primer:} It swept \texttt{CP-75$\to$27B} $4/4$ unfiltered ($51.1\%\text{--}55.6\%$ across both judges and framings) and beat \texttt{P2\_CP75\_K8} in the $K\!=\!8$ tournament on both framings ($54.5\%$ F1, $60.0\%$ F2), while boosting Final Abstract Vendi from $16.41 \to 18.13$ ($+10.5\%$), achieving the highest Causal-Efficacy Gate pass rate ($28/56$), and breaking \texttt{CP-75}'s phase-change-material clustering on unseen \texttt{ebike\_fires} ($75\% \to 12.5\%$). Under a stricter $\text{gate}\!\ge\!7$ threshold, \texttt{CECP v1} survivors reached $U\!=\!5.21, F\!=\!4.93, P\!=\!4.21, 0/14$ duds.
+  \item \textbf{Over-regularization vs.\ airy priming:} \texttt{CECP v1}'s main weakness was abstract systems-metaphor drift (e.g., \emph{``decentralized network of local nodes''}), which occasionally pushed \texttt{qwen3.8:27b} into invasive sci-fi translations (lymph-node capsules, edible magnetic nanotubes) that squeaked past $\text{cs}\!\ge\!6$ and crowded out \texttt{14B v4} in \texttt{P\_H16\_CECP} ($11/3$). Adding four heavy negative penalties in \texttt{CECP v2} successfully cut Top-2 jargon ($1.64 \to 1.00$) and duds ($3/14 \to 1/14$), but made primers wordier ($61 \to 75$ words) and overly guarded—costing diversity ($18.13 \to 17.20$), unfiltered utility ($4.00 \to 3.52$), and F2 win rate.
+  \item \textbf{Confirmed Overall \#1 Architecture:} \texttt{CP-75}'s light, penalty-free lateral nudges complement \texttt{14B v4}'s grounded single-principle breadth better than either heavily constrained primer—confirming \textbf{\texttt{P6: Path~B Hybrid (14B v4 + CP-75 $\to$ 27B + Causal-Efficacy Gate + Framing-2 Tournament)}} as our undisputed overall champion ($N\!=\!6.14, U\!=\!5.00, F\!=\!5.00, P\!=\!4.14, 0/14$ duds), with \texttt{CECP v1} exposed as an optional \texttt{--primer cecp} mode in \texttt{seeder\_service.py}.
+\end{enumerate}
+
 %=============================================================================
 \section{Engineering Learnings, Limitations, and Future Directions}
 %=============================================================================

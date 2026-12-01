@@ -1,0 +1,670 @@
+{
+  "vendi_56": {
+    "CECP->27B": 18.13,
+    "CP75->27B": 16.41,
+    "Unprimed27B": 14.54,
+    "14Bv4->27B": 20.23
+  },
+  "vendi_ebike": 4.0,
+  "ebike_pcm_hits": 1,
+  "gate_rates": {
+    "CECP->27B": "28/56",
+    "CP75->27B": "25/56",
+    "14Bv4->27B": "17/56",
+    "Unprimed27B": "25/56"
+  },
+  "pointwise_56": {
+    "CECP->27B": {
+      "n": 56,
+      "N": 5.93,
+      "U": 4.0,
+      "F": 4.18,
+      "P": 3.23,
+      "jargon": 1.41,
+      "duds": 13
+    },
+    "CP75->27B": {
+      "n": 56,
+      "N": 6.0,
+      "U": 3.96,
+      "F": 4.32,
+      "P": 3.29,
+      "jargon": 1.48,
+      "duds": 9
+    },
+    "Unprimed27B": {
+      "n": 56,
+      "N": 5.73,
+      "U": 4.21,
+      "F": 4.29,
+      "P": 3.61,
+      "jargon": 1.16,
+      "duds": 9
+    },
+    "14Bv4->27B": {
+      "n": 56,
+      "N": 5.29,
+      "U": 3.89,
+      "F": 4.68,
+      "P": 3.98,
+      "jargon": 0.61,
+      "duds": 11
+    }
+  },
+  "pw_luna_56": {
+    "cecp_vs_cp75_27b_F1": {
+      "pair": "CECP vs cp75_27b",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "CECP_win": 20,
+      "cp75_27b_win": 16,
+      "tie": 1,
+      "order_inconsistent": 19,
+      "CECP_win_pct_decided": 55.6
+    },
+    "cecp_vs_cp75_27b_F2": {
+      "pair": "CECP vs cp75_27b",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "CECP_win": 25,
+      "cp75_27b_win": 23,
+      "tie": 0,
+      "order_inconsistent": 8,
+      "CECP_win_pct_decided": 52.1
+    },
+    "cecp_vs_direct_27b_F1": {
+      "pair": "CECP vs direct_27b",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "CECP_win": 24,
+      "direct_27b_win": 18,
+      "tie": 0,
+      "order_inconsistent": 14,
+      "CECP_win_pct_decided": 57.1
+    },
+    "cecp_vs_direct_27b_F2": {
+      "pair": "CECP vs direct_27b",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "CECP_win": 15,
+      "direct_27b_win": 31,
+      "tie": 0,
+      "order_inconsistent": 10,
+      "CECP_win_pct_decided": 32.6
+    },
+    "cecp_vs_v4_27b_F1": {
+      "pair": "CECP vs v4_27b",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "CECP_win": 27,
+      "v4_27b_win": 11,
+      "tie": 0,
+      "order_inconsistent": 18,
+      "CECP_win_pct_decided": 71.1
+    },
+    "cecp_vs_v4_27b_F2": {
+      "pair": "CECP vs v4_27b",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "CECP_win": 24,
+      "v4_27b_win": 23,
+      "tie": 0,
+      "order_inconsistent": 9,
+      "CECP_win_pct_decided": 51.1
+    }
+  },
+  "pw_local_56": {
+    "cecp_vs_cp75_27b_F1": {
+      "pair": "CECP vs cp75_27b",
+      "judge": "qwen3.8:27b",
+      "n": 56,
+      "CECP_win": 23,
+      "cp75_27b_win": 19,
+      "tie": 2,
+      "order_inconsistent": 12,
+      "CECP_win_pct_decided": 54.8
+    },
+    "cecp_vs_cp75_27b_F2": {
+      "pair": "CECP vs cp75_27b",
+      "judge": "qwen3.8:27b",
+      "n": 56,
+      "CECP_win": 24,
+      "cp75_27b_win": 23,
+      "tie": 1,
+      "order_inconsistent": 8,
+      "CECP_win_pct_decided": 51.1
+    },
+    "cecp_vs_direct_27b_F1": {
+      "pair": "CECP vs direct_27b",
+      "judge": "qwen3.8:27b",
+      "n": 56,
+      "CECP_win": 26,
+      "direct_27b_win": 19,
+      "tie": 1,
+      "order_inconsistent": 10,
+      "CECP_win_pct_decided": 57.8
+    },
+    "cecp_vs_direct_27b_F2": {
+      "pair": "CECP vs direct_27b",
+      "judge": "qwen3.8:27b",
+      "n": 56,
+      "CECP_win": 18,
+      "direct_27b_win": 26,
+      "tie": 1,
+      "order_inconsistent": 11,
+      "CECP_win_pct_decided": 40.9
+    },
+    "cecp_vs_v4_27b_F1": {
+      "pair": "CECP vs v4_27b",
+      "judge": "qwen3.8:27b",
+      "n": 56,
+      "CECP_win": 28,
+      "v4_27b_win": 15,
+      "tie": 0,
+      "order_inconsistent": 13,
+      "CECP_win_pct_decided": 65.1
+    },
+    "cecp_vs_v4_27b_F2": {
+      "pair": "CECP vs v4_27b",
+      "judge": "qwen3.8:27b",
+      "n": 56,
+      "CECP_win": 24,
+      "v4_27b_win": 19,
+      "tie": 0,
+      "order_inconsistent": 13,
+      "CECP_win_pct_decided": 55.8
+    }
+  },
+  "top2_pointwise": {
+    "P_CECP8": {
+      "n": 14,
+      "N": 6.0,
+      "U": 4.21,
+      "F": 4.14,
+      "P": 3.43,
+      "jargon": 1.64,
+      "duds": 3,
+      "vendi": 8.55,
+      "mix": {
+        "cecp": 14
+      }
+    },
+    "P_H8_CECP": {
+      "n": 14,
+      "N": 5.79,
+      "U": 4.29,
+      "F": 4.57,
+      "P": 4.07,
+      "jargon": 1,
+      "duds": 2,
+      "vendi": 8.88,
+      "mix": {
+        "v4": 7,
+        "cecp": 7
+      }
+    },
+    "P_H16_CECP": {
+      "n": 14,
+      "N": 6.0,
+      "U": 4.14,
+      "F": 4.07,
+      "P": 3.71,
+      "jargon": 1.57,
+      "duds": 3,
+      "vendi": 8.67,
+      "mix": {
+        "cecp": 11,
+        "v4": 3
+      }
+    }
+  },
+  "pw_top2": {
+    "P_CECP8_vs_P2_CP75_27B_K8_F1": {
+      "pair": "P_CECP8 vs P2_CP75_27B_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_CECP8_win": 6,
+      "P2_CP75_27B_K8_win": 5,
+      "tie": 0,
+      "order_inconsistent": 3,
+      "P_CECP8_win_pct_decided": 54.5
+    },
+    "P_CECP8_vs_P2_CP75_27B_K8_F2": {
+      "pair": "P_CECP8 vs P2_CP75_27B_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_CECP8_win": 6,
+      "P2_CP75_27B_K8_win": 4,
+      "tie": 0,
+      "order_inconsistent": 4,
+      "P_CECP8_win_pct_decided": 60.0
+    },
+    "P_H8_CECP_vs_P4_Hybrid_v4_CP_K8_F1": {
+      "pair": "P_H8_CECP vs P4_Hybrid_v4_CP_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_H8_CECP_win": 5,
+      "P4_Hybrid_v4_CP_K8_win": 5,
+      "tie": 3,
+      "order_inconsistent": 1,
+      "P_H8_CECP_win_pct_decided": 50.0
+    },
+    "P_H8_CECP_vs_P4_Hybrid_v4_CP_K8_F2": {
+      "pair": "P_H8_CECP vs P4_Hybrid_v4_CP_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_H8_CECP_win": 3,
+      "P4_Hybrid_v4_CP_K8_win": 5,
+      "tie": 3,
+      "order_inconsistent": 3,
+      "P_H8_CECP_win_pct_decided": 37.5
+    },
+    "P_H16_CECP_vs_P6_Hybrid_v4_CP_K16_F1": {
+      "pair": "P_H16_CECP vs P6_Hybrid_v4_CP_K16",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_H16_CECP_win": 6,
+      "P6_Hybrid_v4_CP_K16_win": 4,
+      "tie": 1,
+      "order_inconsistent": 3,
+      "P_H16_CECP_win_pct_decided": 60.0
+    },
+    "P_H16_CECP_vs_P6_Hybrid_v4_CP_K16_F2": {
+      "pair": "P_H16_CECP vs P6_Hybrid_v4_CP_K16",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_H16_CECP_win": 3,
+      "P6_Hybrid_v4_CP_K16_win": 6,
+      "tie": 1,
+      "order_inconsistent": 4,
+      "P_H16_CECP_win_pct_decided": 33.3
+    }
+  },
+  "selected": {
+    "P_CECP8": [
+      {
+        "uid": "CECP_to_27B__0_7",
+        "src": "cecp",
+        "prompt": 0,
+        "seed": 7,
+        "abstract": "A piezoelectric disk vibrates water to create collapsing microbubbles that break the adhesive bonds holding food debris to teeth. This process uses localized shockwaves to detach particles without physical contact, allowing a low-volume stream to flush them away. The mechanism requires precise frequency control to prevent cavitation from damaging tooth enamel or surrounding gum tissue.",
+        "jargon": 2,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__0_4",
+        "src": "cecp",
+        "prompt": 0,
+        "seed": 4,
+        "abstract": "The device uses thin, electrically active filaments that vibrate at high frequencies to clean between teeth. Sensors detect contact with gum tissue and instantly lower the vibration amplitude to prevent injury while still disrupting plaque. This approach relies on precise electronic control and assumes the filaments can maintain structural integrity under continuous high-frequency stress.",
+        "jargon": 3,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__1_2",
+        "src": "cecp",
+        "prompt": 1,
+        "seed": 2,
+        "abstract": "A toothbrush releases specific beneficial bacteria to occupy tooth surfaces and prevent harmful bacteria from attaching. Saliva and brushing friction dissolve microscopic calcium phosphate coatings on bristles, freeing the bacteria to adhere to enamel and produce sticky compounds that anchor them. The system requires head replacement every thirty days because the bacterial supply is finite and the protective layer degrades over time.",
+        "jargon": 1,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__1_0",
+        "src": "cecp",
+        "prompt": 1,
+        "seed": 0,
+        "abstract": "The device uses focused sound waves to break down bacterial slime by exploiting its water-rich structure. High-frequency vibrations create tiny bubbles in the fluid layer between the nozzle and tooth, which collapse to shatter the debris from the inside. This method requires a continuous water supply to prevent direct sound transmission to gums, limiting its use to wet environments.",
+        "jargon": 4,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__2_4",
+        "src": "cecp",
+        "prompt": 2,
+        "seed": 4,
+        "abstract": "Biodegradable micro-capsules are placed in lymph nodes to detect specific pathogens and release neutralizing enzymes locally. Aptamer sensors bind to pathogen proteins, mechanically opening valves to discharge enzymes and anti-inflammatory agents into the immediate tissue. The system is limited by its temporary 30-to-90-day lifespan and requires simultaneous binding of two distinct sensors to prevent false activations.",
+        "jargon": 2,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__2_3",
+        "src": "cecp",
+        "prompt": 2,
+        "seed": 3,
+        "abstract": "A modified probiotic bacterium competes for local nutrients and secretes specific signals to recruit immune cells against a target pathogen. It physically starves the pathogen of resources while directing a controlled, low-level immune response to clear the infection. This approach risks insufficient pathogen clearance if the nutrient competition is too aggressive or the immune modulation is too weak.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__3_4",
+        "src": "cecp",
+        "prompt": 3,
+        "seed": 4,
+        "abstract": "Neurons in hidden layers compete to influence output by adjusting their signal strength based on local reward signals rather than global error gradients. This process uses lateral inhibition to suppress redundant activations and Hebbian rules to strengthen connections for successful bids. The mechanism requires iterative solving for the winning bids, which adds computational overhead compared to standard single-pass feedforward propagation.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__3_7",
+        "src": "cecp",
+        "prompt": 3,
+        "seed": 7,
+        "abstract": "The system replaces global gradient calculation with a local reward mechanism where neurons compete for limited resources based on their individual contribution to prediction accuracy. Each neuron updates its synaptic weights using a Hebbian rule amplified by its accumulated reputation score, which is derived from local performance metrics and decays over time. This decentralized approach eliminates the need for global error propagation but risks suboptimal global convergence due to the lack of coordinated, network-wide error correction.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__4_3",
+        "src": "cecp",
+        "prompt": 4,
+        "seed": 3,
+        "abstract": "A lattice of magnetic nanotubes is inserted into the center of food to act as a direct thermal bridge. An external induction coil generates heat within these tubes, transferring energy to the core without relying on conduction through the surrounding mass. This method requires the lattice to be either removed or fully biodegradable to avoid leaving foreign materials in the food.",
+        "jargon": 7,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__4_4",
+        "src": "cecp",
+        "prompt": 4,
+        "seed": 4,
+        "abstract": "A cooking device atomizes superheated liquid into fine droplets that strike food surfaces to release latent heat energy. The droplets remain stable in flight until contact with cooler surfaces triggers rapid phase change, transferring energy more efficiently than standard convection. The system requires a sealed vacuum chamber to prevent premature boiling, adding complexity and limiting the appliance to specific, controlled environments.",
+        "jargon": 2,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__5_0",
+        "src": "cecp",
+        "prompt": 5,
+        "seed": 0,
+        "abstract": "A sealed hydraulic piston connected to the door axis provides velocity-dependent resistance to limit swing speed. High-viscosity fluid creates drag that increases with angular velocity, making rapid opening physically difficult while allowing slow, controlled movement. The system requires a manual bypass pin for emergency egress, as the passive damping mechanism inherently restricts maximum opening speed.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__5_4",
+        "src": "cecp",
+        "prompt": 5,
+        "seed": 4,
+        "abstract": "A car door latch uses a multi-step mechanical sequence to prevent immediate opening. Pulling the handle disengages the main lock but engages a secondary pin that physically blocks the door, requiring a time delay or sensor clearance to retract. This design trades instant access for a mandatory wait, ensuring the door cannot open until a specific delay elapses or an obstruction is cleared.",
+        "jargon": 2,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__6_5",
+        "src": "cecp",
+        "prompt": 6,
+        "seed": 5,
+        "abstract": "Participants receive physical tokens weighted by their specific risk exposure to the decision topic. They place these tokens into designated zones on a table, where sensors calculate a cumulative score that ends the meeting once a qualified majority threshold is met. The system relies on pre-agreed risk matrices, creating a trade-off where influence is strictly limited to predefined roles and topics, potentially excluding unlisted expertise.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__6_4",
+        "src": "cecp",
+        "prompt": 6,
+        "seed": 4,
+        "abstract": "The system uses a three-section table with physical dividers and directional audio to isolate participants into sequential decision-making stages. It enforces a strict protocol where groups must vote on high-level trade-offs before addressing consequences and final actions, with each stage acoustically blocking the others. A key limitation is that the rigid requirement for unanimity in later stages can cause meetings to fail if any single participant rejects a consequence.",
+        "jargon": 0,
+        "rank": 1
+      }
+    ],
+    "P_H8_CECP": [
+      {
+        "uid": "14B_v4_to_27B__0_0",
+        "src": "v4",
+        "prompt": 0,
+        "seed": 0,
+        "abstract": "A wet, accordion-folded cellulose sheet creates a stiff, multi-layered tip that mechanically traps and lifts dental biofilm through physical adhesion and displacement. Water increases fiber cohesion and surface tension, allowing the folded composite structure to resist bending while conforming to tooth curvature to dislodge plaque. The device requires pectin cross-linking to prevent wet fragmentation, and its stiffness is limited by the number of folds, restricting access to very tight interdental spaces.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "14B_v4_to_27B__0_1",
+        "src": "v4",
+        "prompt": 0,
+        "seed": 1,
+        "abstract": "The device uses high-frequency sound waves in a liquid to mechanically remove dental plaque without chemical agents or bristles. It generates standing waves and cavitation bubbles in the fluid, which collapse to create micro-jets that shear off biofilm from tooth surfaces. The original low-frequency concept was physically insufficient for such small spaces, requiring a shift to true ultrasonic frequencies to ensure effective energy transfer.",
+        "jargon": 3,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__1_2",
+        "src": "cecp",
+        "prompt": 1,
+        "seed": 2,
+        "abstract": "A toothbrush releases specific beneficial bacteria to occupy tooth surfaces and prevent harmful bacteria from attaching. Saliva and brushing friction dissolve microscopic calcium phosphate coatings on bristles, freeing the bacteria to adhere to enamel and produce sticky compounds that anchor them. The system requires head replacement every thirty days because the bacterial supply is finite and the protective layer degrades over time.",
+        "jargon": 1,
+        "rank": 0
+      },
+      {
+        "uid": "14B_v4_to_27B__1_2",
+        "src": "v4",
+        "prompt": 1,
+        "seed": 2,
+        "abstract": "Focused ultrasound generates acoustic cavitation in saliva to mechanically dislodge dental plaque. Piezoelectric transducers emit high-frequency pulses that create microbubbles, which collapse to produce liquid jets that shear the biofilm matrix. The system requires a liquid coupling medium and operates at low duty cycles to prevent thermal tissue damage.",
+        "jargon": 2,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__2_3",
+        "src": "cecp",
+        "prompt": 2,
+        "seed": 3,
+        "abstract": "A modified probiotic bacterium competes for local nutrients and secretes specific signals to recruit immune cells against a target pathogen. It physically starves the pathogen of resources while directing a controlled, low-level immune response to clear the infection. This approach risks insufficient pathogen clearance if the nutrient competition is too aggressive or the immune modulation is too weak.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "14B_v4_to_27B__2_1",
+        "src": "v4",
+        "prompt": 2,
+        "seed": 1,
+        "abstract": "A synthetic peptide spray blocks respiratory viruses by binding to their surface proteins with higher affinity than human cell receptors. The peptides physically occupy the viral entry sites, preventing the virus from attaching to cells and allowing the body to clear the neutralized particles. This approach requires frequent reapplication because nasal mucus flow and enzymatic activity rapidly wash away or degrade the protective peptides.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__3_2",
+        "src": "cecp",
+        "prompt": 3,
+        "seed": 2,
+        "abstract": "A physical mesh of passive electronic components processes signals through local energy transfer rather than digital computation. A genetic algorithm evolves the specific layout and component tuning to create efficient signal paths for desired outputs. This approach trades computational flexibility for low power consumption, as the fixed physical structure limits adaptability to new tasks.",
+        "jargon": 1,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__3_3",
+        "src": "cecp",
+        "prompt": 3,
+        "seed": 3,
+        "abstract": "Weights adjust independently using local error signals and random noise instead of central gradient calculations. This process relies on memristors changing resistance through stochastic ionic drift driven by voltage pulses. The method requires physical hardware to generate randomness, limiting its use to analog chips rather than standard digital computers.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "14B_v4_to_27B__4_2",
+        "src": "v4",
+        "prompt": 4,
+        "seed": 2,
+        "abstract": "A porous ceramic sleeve wicks moisture away from food surfaces to eliminate the insulating steam layer that limits heat transfer. Capillary forces draw evaporating water into the ceramic matrix, allowing the food surface to exceed 100\u00b0C and accelerating browning reactions. The device requires periodic re-wetting as the finite water reservoir depletes, limiting continuous operation time.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__4_3",
+        "src": "cecp",
+        "prompt": 4,
+        "seed": 3,
+        "abstract": "A lattice of magnetic nanotubes is inserted into the center of food to act as a direct thermal bridge. An external induction coil generates heat within these tubes, transferring energy to the core without relying on conduction through the surrounding mass. This method requires the lattice to be either removed or fully biodegradable to avoid leaving foreign materials in the food.",
+        "jargon": 7,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__5_0",
+        "src": "cecp",
+        "prompt": 5,
+        "seed": 0,
+        "abstract": "A sealed hydraulic piston connected to the door axis provides velocity-dependent resistance to limit swing speed. High-viscosity fluid creates drag that increases with angular velocity, making rapid opening physically difficult while allowing slow, controlled movement. The system requires a manual bypass pin for emergency egress, as the passive damping mechanism inherently restricts maximum opening speed.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__5_3",
+        "src": "cecp",
+        "prompt": 5,
+        "seed": 3,
+        "abstract": "A radar sensor detects moving objects near a vehicle door and controls an electromechanical latch to prevent opening. The system locks the door when an object moves laterally at cycling speeds within a specific range, releasing it only after the object passes the door hinge. This velocity-based filtering may fail to distinguish between cyclists and other objects moving at similar speeds, potentially causing unnecessary lockouts.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "14B_v4_to_27B__6_2",
+        "src": "v4",
+        "prompt": 6,
+        "seed": 2,
+        "abstract": "A central meeting console enforces decision accountability by locking finalized items in an append-only log and automatically escalating overdue tasks to the top of the next agenda. It uses on-device speech recognition to detect re-discussion of closed items, triggering visual alerts and requiring a chair to input new context before allowing any reopening. The system\u2019s reliance on semantic matching for speech detection introduces a trade-off where false positives may incorrectly block valid discussions, while the mandatory supermajority vote for cancellation creates a procedural bottleneck for urgent corrections.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "14B_v4_to_27B__6_0",
+        "src": "v4",
+        "prompt": 6,
+        "seed": 0,
+        "abstract": "The system enforces binary decision-making by locking pre-defined criteria into a hardware interface that prohibits scalar weighting or mid-session rule changes. It operates by displaying fixed Boolean constraints on a screen and requiring users to physically toggle a switch to accept or reject options, with mechanical resistance and alerts preventing hesitation. The primary trade-off is that the rigid, non-editable nature of the criteria prevents necessary adjustments during the session, forcing a full reset if initial constraints prove unworkable.",
+        "jargon": 0,
+        "rank": 1
+      }
+    ],
+    "P_H16_CECP": [
+      {
+        "uid": "CECP_to_27B__0_7",
+        "src": "cecp",
+        "prompt": 0,
+        "seed": 7,
+        "abstract": "A piezoelectric disk vibrates water to create collapsing microbubbles that break the adhesive bonds holding food debris to teeth. This process uses localized shockwaves to detach particles without physical contact, allowing a low-volume stream to flush them away. The mechanism requires precise frequency control to prevent cavitation from damaging tooth enamel or surrounding gum tissue.",
+        "jargon": 2,
+        "rank": 0
+      },
+      {
+        "uid": "14B_v4_to_27B__0_1",
+        "src": "v4",
+        "prompt": 0,
+        "seed": 1,
+        "abstract": "The device uses high-frequency sound waves in a liquid to mechanically remove dental plaque without chemical agents or bristles. It generates standing waves and cavitation bubbles in the fluid, which collapse to create micro-jets that shear off biofilm from tooth surfaces. The original low-frequency concept was physically insufficient for such small spaces, requiring a shift to true ultrasonic frequencies to ensure effective energy transfer.",
+        "jargon": 3,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__1_2",
+        "src": "cecp",
+        "prompt": 1,
+        "seed": 2,
+        "abstract": "A toothbrush releases specific beneficial bacteria to occupy tooth surfaces and prevent harmful bacteria from attaching. Saliva and brushing friction dissolve microscopic calcium phosphate coatings on bristles, freeing the bacteria to adhere to enamel and produce sticky compounds that anchor them. The system requires head replacement every thirty days because the bacterial supply is finite and the protective layer degrades over time.",
+        "jargon": 1,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__1_0",
+        "src": "cecp",
+        "prompt": 1,
+        "seed": 0,
+        "abstract": "The device uses focused sound waves to break down bacterial slime by exploiting its water-rich structure. High-frequency vibrations create tiny bubbles in the fluid layer between the nozzle and tooth, which collapse to shatter the debris from the inside. This method requires a continuous water supply to prevent direct sound transmission to gums, limiting its use to wet environments.",
+        "jargon": 4,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__2_4",
+        "src": "cecp",
+        "prompt": 2,
+        "seed": 4,
+        "abstract": "Biodegradable micro-capsules are placed in lymph nodes to detect specific pathogens and release neutralizing enzymes locally. Aptamer sensors bind to pathogen proteins, mechanically opening valves to discharge enzymes and anti-inflammatory agents into the immediate tissue. The system is limited by its temporary 30-to-90-day lifespan and requires simultaneous binding of two distinct sensors to prevent false activations.",
+        "jargon": 2,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__2_3",
+        "src": "cecp",
+        "prompt": 2,
+        "seed": 3,
+        "abstract": "A modified probiotic bacterium competes for local nutrients and secretes specific signals to recruit immune cells against a target pathogen. It physically starves the pathogen of resources while directing a controlled, low-level immune response to clear the infection. This approach risks insufficient pathogen clearance if the nutrient competition is too aggressive or the immune modulation is too weak.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__3_4",
+        "src": "cecp",
+        "prompt": 3,
+        "seed": 4,
+        "abstract": "Neurons in hidden layers compete to influence output by adjusting their signal strength based on local reward signals rather than global error gradients. This process uses lateral inhibition to suppress redundant activations and Hebbian rules to strengthen connections for successful bids. The mechanism requires iterative solving for the winning bids, which adds computational overhead compared to standard single-pass feedforward propagation.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__3_2",
+        "src": "cecp",
+        "prompt": 3,
+        "seed": 2,
+        "abstract": "A physical mesh of passive electronic components processes signals through local energy transfer rather than digital computation. A genetic algorithm evolves the specific layout and component tuning to create efficient signal paths for desired outputs. This approach trades computational flexibility for low power consumption, as the fixed physical structure limits adaptability to new tasks.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "14B_v4_to_27B__4_2",
+        "src": "v4",
+        "prompt": 4,
+        "seed": 2,
+        "abstract": "A porous ceramic sleeve wicks moisture away from food surfaces to eliminate the insulating steam layer that limits heat transfer. Capillary forces draw evaporating water into the ceramic matrix, allowing the food surface to exceed 100\u00b0C and accelerating browning reactions. The device requires periodic re-wetting as the finite water reservoir depletes, limiting continuous operation time.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__4_3",
+        "src": "cecp",
+        "prompt": 4,
+        "seed": 3,
+        "abstract": "A lattice of magnetic nanotubes is inserted into the center of food to act as a direct thermal bridge. An external induction coil generates heat within these tubes, transferring energy to the core without relying on conduction through the surrounding mass. This method requires the lattice to be either removed or fully biodegradable to avoid leaving foreign materials in the food.",
+        "jargon": 7,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__5_0",
+        "src": "cecp",
+        "prompt": 5,
+        "seed": 0,
+        "abstract": "A sealed hydraulic piston connected to the door axis provides velocity-dependent resistance to limit swing speed. High-viscosity fluid creates drag that increases with angular velocity, making rapid opening physically difficult while allowing slow, controlled movement. The system requires a manual bypass pin for emergency egress, as the passive damping mechanism inherently restricts maximum opening speed.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__5_4",
+        "src": "cecp",
+        "prompt": 5,
+        "seed": 4,
+        "abstract": "A car door latch uses a multi-step mechanical sequence to prevent immediate opening. Pulling the handle disengages the main lock but engages a secondary pin that physically blocks the door, requiring a time delay or sensor clearance to retract. This design trades instant access for a mandatory wait, ensuring the door cannot open until a specific delay elapses or an obstruction is cleared.",
+        "jargon": 2,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__6_4",
+        "src": "cecp",
+        "prompt": 6,
+        "seed": 4,
+        "abstract": "The system uses a three-section table with physical dividers and directional audio to isolate participants into sequential decision-making stages. It enforces a strict protocol where groups must vote on high-level trade-offs before addressing consequences and final actions, with each stage acoustically blocking the others. A key limitation is that the rigid requirement for unanimity in later stages can cause meetings to fail if any single participant rejects a consequence.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "14B_v4_to_27B__6_2",
+        "src": "v4",
+        "prompt": 6,
+        "seed": 2,
+        "abstract": "A central meeting console enforces decision accountability by locking finalized items in an append-only log and automatically escalating overdue tasks to the top of the next agenda. It uses on-device speech recognition to detect re-discussion of closed items, triggering visual alerts and requiring a chair to input new context before allowing any reopening. The system\u2019s reliance on semantic matching for speech detection introduces a trade-off where false positives may incorrectly block valid discussions, while the mandatory supermajority vote for cancellation creates a procedural bottleneck for urgent corrections.",
+        "jargon": 0,
+        "rank": 1
+      }
+    ]
+  },
+  "elapsed_min": 36.08
+}

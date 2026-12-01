@@ -96,6 +96,11 @@ def count_jargon(text):
 
 
 CP_ADAPTER_DEFAULT = str(ROUND3_DIR.parent / "naive-llm" / "data" / "cp1" / "step75")
+PRIMER_ADAPTERS = {
+    "cp75": CP_ADAPTER_DEFAULT,
+    "cecp": "/home/jimmy/code/creative-toolkit/models/cecp_primer_8b/grpo_lora",
+    "cecp_v2": "/home/jimmy/code/creative-toolkit/models/cecp_primer_v2_8b/grpo_lora",
+}
 
 PRESETS = {
     "hybrid": {
@@ -201,6 +206,7 @@ class FirstPrinciplesSeederEngine:
             ).eval()
 
         self.cp_tok, self.cp_model = None, None
+        self.primer_kind = "cecp" if (cp_adapter and "cecp" in str(cp_adapter).lower()) else "cp75"
         cp_dir = Path(cp_adapter or CP_ADAPTER_DEFAULT)
         if enable_cp_primer and cp_dir.exists():
             from peft import PeftModel
@@ -215,7 +221,7 @@ class FirstPrinciplesSeederEngine:
                 "Qwen/Qwen3-8B", quantization_config=qcfg_cp, device_map={"": cp_dev}
             ).eval()
             self.cp_model = PeftModel.from_pretrained(cp_base, str(cp_dir)).eval()
-            print(f"[seeder-svc] Loaded CP-75 Primer (4-bit NF4 on cuda:{cp_dev}) from {cp_dir}", flush=True)
+            print(f"[seeder-svc] Loaded {self.primer_kind.upper()} Primer (4-bit NF4 on cuda:{cp_dev}) from {cp_dir}", flush=True)
 
         self.emb_tok, self.emb_model = None, None
         if use_dedup:
@@ -228,15 +234,18 @@ class FirstPrinciplesSeederEngine:
         print(f"[seeder-svc] Loaded {self.model_path} ({mode_s}) warm in VRAM ({time.time()-t0:.1f}s)", flush=True)
 
     def sample_cp_primers(self, prompt, n=4, oversample=2.0, base_seed=0):
-        """Sample `n` maximally diverse Creative Priming (`cp1/step75`) lateral-thinking primers."""
+        """Sample `n` maximally diverse lateral-thinking primers (`cp75` or `cecp`)."""
         if self.cp_model is None:
             return []
-        from seeder.eval_vs_creative_priming import PRIMER_TMPL
+        if self.primer_kind == "cecp":
+            from primer.synth_primers import CECP_PRIMER_PROMPT as _PRIMER_TMPL
+        else:
+            from seeder.eval_vs_creative_priming import PRIMER_TMPL as _PRIMER_TMPL
         target = max(n, int(round(n * oversample)))
         pool, sc = [], base_seed
         while len(pool) < target:
             k = min(4, target - len(pool))
-            outs = generate_batch(self.cp_model, self.cp_tok, PRIMER_TMPL.format(q=prompt), n=k, max_new=180, temperature=1.0, top_p=0.9, seed=sc)
+            outs = generate_batch(self.cp_model, self.cp_tok, _PRIMER_TMPL.format(q=prompt), n=k, max_new=180, temperature=0.95, top_p=0.92, seed=sc)
             sc += k
             for txt in outs:
                 if len(txt.split()) >= 15:
@@ -254,7 +263,8 @@ class FirstPrinciplesSeederEngine:
                     max_sim[si] = 9.0
                 selected.append(int(np.argmin(max_sim)))
             chosen = [pool[i] for i in selected]
-        return [{"prompt": 0, "seed": i, "primer": p, "source": "CP75_to_mentor"} for i, p in enumerate(chosen)]
+        src_tag = "CECP_to_mentor" if self.primer_kind == "cecp" else "CP75_to_mentor"
+        return [{"prompt": 0, "seed": i, "primer": p, "source": src_tag} for i, p in enumerate(chosen)]
 
     @torch.inference_mode()
     def _embed(self, texts):
@@ -517,6 +527,7 @@ def main():
     ap.add_argument("--n", type=int, default=8)
     ap.add_argument("--oversample", type=float, default=2.0)
     ap.add_argument("--style", choices=["balanced", "focused", "deeptech"], default=None, help="Overrides --preset style")
+    ap.add_argument("--primer", choices=["cp75", "cecp", "cecp_v2"], default="cp75", help="Primer adapter for hybrid mode (default: cp75; cecp=best standalone primer)")
     ap.add_argument("--tournament", action="store_true", help="Force local Causal-Efficacy Gate + Framing-2 tournament")
     ap.add_argument("--no-tournament", action="store_true", help="Disable tournament even on hybrid/clean presets")
     ap.add_argument("--mentor", default="qwen3.8:27b")
@@ -537,10 +548,12 @@ def main():
     mentor_mode = a.mentor_mode or pdef["mentor_mode"]
     hybrid_cp = bool(pdef.get("hybrid_cp", False))
     tournament = (a.tournament or bool(pdef.get("tournament", False))) and not a.no_tournament
-    print(f"[seeder-svc] Preset={a.preset} ({pdef['desc']}) | style={style} | tournament={tournament} | mentor={a.mentor}/{mentor_mode}", flush=True)
+    print(f"[seeder-svc] Preset={a.preset} ({pdef['desc']}) | primer={a.primer} | style={style} | tournament={tournament} | mentor={a.mentor}/{mentor_mode}", flush=True)
 
     use_4bit = should_load_4bit(model_path, force_4bit=a.load_4bit, force_bf16=a.bf16)
-    engine = FirstPrinciplesSeederEngine(model_path, use_dedup=not a.no_dedup, load_4bit=use_4bit, enable_cp_primer=hybrid_cp)
+    engine = FirstPrinciplesSeederEngine(
+        model_path, use_dedup=not a.no_dedup, load_4bit=use_4bit, enable_cp_primer=hybrid_cp, cp_adapter=PRIMER_ADAPTERS[a.primer]
+    )
 
     if a.interactive:
         print(

@@ -1,0 +1,832 @@
+{
+  "vendi_56": {
+    "CECP->27B": 17.2,
+    "CP75->27B": 16.41,
+    "Unprimed27B": 14.54,
+    "14Bv4->27B": 20.23
+  },
+  "vendi_ebike": 3.78,
+  "ebike_pcm_hits": 4,
+  "gate_rates": {
+    "CECP->27B": "18/56",
+    "CP75->27B": "25/56",
+    "14Bv4->27B": "17/56",
+    "Unprimed27B": "25/56"
+  },
+  "pointwise_56": {
+    "CECP->27B": {
+      "n": 56,
+      "N": 5.82,
+      "U": 3.52,
+      "F": 4.18,
+      "P": 3.34,
+      "jargon": 1.32,
+      "duds": 18
+    },
+    "CP75->27B": {
+      "n": 56,
+      "N": 6.0,
+      "U": 3.96,
+      "F": 4.32,
+      "P": 3.29,
+      "jargon": 1.48,
+      "duds": 9
+    },
+    "Unprimed27B": {
+      "n": 56,
+      "N": 5.73,
+      "U": 4.21,
+      "F": 4.29,
+      "P": 3.61,
+      "jargon": 1.16,
+      "duds": 9
+    },
+    "14Bv4->27B": {
+      "n": 56,
+      "N": 5.29,
+      "U": 3.89,
+      "F": 4.68,
+      "P": 3.98,
+      "jargon": 0.61,
+      "duds": 11
+    }
+  },
+  "pw_luna_56": {
+    "cecp_vs_cp75_27b_F1": {
+      "pair": "CECP vs cp75_27b",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "CECP_win": 20,
+      "cp75_27b_win": 19,
+      "tie": 0,
+      "order_inconsistent": 17,
+      "CECP_win_pct_decided": 51.3
+    },
+    "cecp_vs_cp75_27b_F2": {
+      "pair": "CECP vs cp75_27b",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "CECP_win": 17,
+      "cp75_27b_win": 30,
+      "tie": 0,
+      "order_inconsistent": 9,
+      "CECP_win_pct_decided": 36.2
+    },
+    "cecp_vs_direct_27b_F1": {
+      "pair": "CECP vs direct_27b",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "CECP_win": 28,
+      "direct_27b_win": 15,
+      "tie": 0,
+      "order_inconsistent": 13,
+      "CECP_win_pct_decided": 65.1
+    },
+    "cecp_vs_direct_27b_F2": {
+      "pair": "CECP vs direct_27b",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "CECP_win": 10,
+      "direct_27b_win": 26,
+      "tie": 0,
+      "order_inconsistent": 20,
+      "CECP_win_pct_decided": 27.8
+    },
+    "cecp_vs_v4_27b_F1": {
+      "pair": "CECP vs v4_27b",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "CECP_win": 27,
+      "v4_27b_win": 18,
+      "tie": 0,
+      "order_inconsistent": 11,
+      "CECP_win_pct_decided": 60.0
+    },
+    "cecp_vs_v4_27b_F2": {
+      "pair": "CECP vs v4_27b",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "CECP_win": 22,
+      "v4_27b_win": 20,
+      "tie": 1,
+      "order_inconsistent": 13,
+      "CECP_win_pct_decided": 52.4
+    }
+  },
+  "pw_local_56": {
+    "cecp_vs_cp75_27b_F1": {
+      "pair": "CECP vs cp75_27b",
+      "judge": "qwen3.8:27b",
+      "n": 56,
+      "CECP_win": 23,
+      "cp75_27b_win": 21,
+      "tie": 1,
+      "order_inconsistent": 11,
+      "CECP_win_pct_decided": 52.3
+    },
+    "cecp_vs_cp75_27b_F2": {
+      "pair": "CECP vs cp75_27b",
+      "judge": "qwen3.8:27b",
+      "n": 56,
+      "CECP_win": 22,
+      "cp75_27b_win": 26,
+      "tie": 1,
+      "order_inconsistent": 7,
+      "CECP_win_pct_decided": 45.8
+    },
+    "cecp_vs_direct_27b_F1": {
+      "pair": "CECP vs direct_27b",
+      "judge": "qwen3.8:27b",
+      "n": 56,
+      "CECP_win": 25,
+      "direct_27b_win": 22,
+      "tie": 0,
+      "order_inconsistent": 9,
+      "CECP_win_pct_decided": 53.2
+    },
+    "cecp_vs_direct_27b_F2": {
+      "pair": "CECP vs direct_27b",
+      "judge": "qwen3.8:27b",
+      "n": 56,
+      "CECP_win": 22,
+      "direct_27b_win": 25,
+      "tie": 0,
+      "order_inconsistent": 9,
+      "CECP_win_pct_decided": 46.8
+    },
+    "cecp_vs_v4_27b_F1": {
+      "pair": "CECP vs v4_27b",
+      "judge": "qwen3.8:27b",
+      "n": 56,
+      "CECP_win": 34,
+      "v4_27b_win": 15,
+      "tie": 0,
+      "order_inconsistent": 7,
+      "CECP_win_pct_decided": 69.4
+    },
+    "cecp_vs_v4_27b_F2": {
+      "pair": "CECP vs v4_27b",
+      "judge": "qwen3.8:27b",
+      "n": 56,
+      "CECP_win": 28,
+      "v4_27b_win": 14,
+      "tie": 0,
+      "order_inconsistent": 14,
+      "CECP_win_pct_decided": 66.7
+    }
+  },
+  "top2_pointwise": {
+    "P_CECP8": {
+      "n": 14,
+      "N": 5.64,
+      "U": 4.57,
+      "F": 4.64,
+      "P": 3.57,
+      "jargon": 1,
+      "duds": 1,
+      "vendi": 8.27,
+      "mix": {
+        "cecp": 14
+      }
+    },
+    "P_H8_CECP": {
+      "n": 14,
+      "N": 5.64,
+      "U": 4.43,
+      "F": 4.93,
+      "P": 4.21,
+      "jargon": 0.79,
+      "duds": 2,
+      "vendi": 8.48,
+      "mix": {
+        "v4": 9,
+        "cecp": 5
+      }
+    },
+    "P_H16_CECP": {
+      "n": 14,
+      "N": 5.64,
+      "U": 4.36,
+      "F": 4.64,
+      "P": 3.86,
+      "jargon": 1.14,
+      "duds": 1,
+      "vendi": 8.43,
+      "mix": {
+        "cecp": 8,
+        "v4": 6
+      }
+    },
+    "P_H16_CECP_t7": {
+      "n": 14,
+      "N": 5.57,
+      "U": 4.29,
+      "F": 4.5,
+      "P": 3.64,
+      "jargon": 0.93,
+      "duds": 2,
+      "vendi": 8.26,
+      "mix": {
+        "v4": 5,
+        "cecp": 9
+      }
+    }
+  },
+  "pw_top2": {
+    "P_CECP8_vs_P2_CP75_27B_K8_F1": {
+      "pair": "P_CECP8 vs P2_CP75_27B_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_CECP8_win": 8,
+      "P2_CP75_27B_K8_win": 5,
+      "tie": 0,
+      "order_inconsistent": 1,
+      "P_CECP8_win_pct_decided": 61.5
+    },
+    "P_CECP8_vs_P2_CP75_27B_K8_F2": {
+      "pair": "P_CECP8 vs P2_CP75_27B_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_CECP8_win": 5,
+      "P2_CP75_27B_K8_win": 7,
+      "tie": 0,
+      "order_inconsistent": 2,
+      "P_CECP8_win_pct_decided": 41.7
+    },
+    "P_H8_CECP_vs_P4_Hybrid_v4_CP_K8_F1": {
+      "pair": "P_H8_CECP vs P4_Hybrid_v4_CP_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_H8_CECP_win": 4,
+      "P4_Hybrid_v4_CP_K8_win": 4,
+      "tie": 2,
+      "order_inconsistent": 4,
+      "P_H8_CECP_win_pct_decided": 50.0
+    },
+    "P_H8_CECP_vs_P4_Hybrid_v4_CP_K8_F2": {
+      "pair": "P_H8_CECP vs P4_Hybrid_v4_CP_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_H8_CECP_win": 4,
+      "P4_Hybrid_v4_CP_K8_win": 6,
+      "tie": 2,
+      "order_inconsistent": 2,
+      "P_H8_CECP_win_pct_decided": 40.0
+    },
+    "P_H16_CECP_vs_P6_Hybrid_v4_CP_K16_F1": {
+      "pair": "P_H16_CECP vs P6_Hybrid_v4_CP_K16",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_H16_CECP_win": 3,
+      "P6_Hybrid_v4_CP_K16_win": 5,
+      "tie": 2,
+      "order_inconsistent": 4,
+      "P_H16_CECP_win_pct_decided": 37.5
+    },
+    "P_H16_CECP_vs_P6_Hybrid_v4_CP_K16_F2": {
+      "pair": "P_H16_CECP vs P6_Hybrid_v4_CP_K16",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_H16_CECP_win": 2,
+      "P6_Hybrid_v4_CP_K16_win": 5,
+      "tie": 2,
+      "order_inconsistent": 5,
+      "P_H16_CECP_win_pct_decided": 28.6
+    },
+    "P_H16_CECP_t7_vs_P6_Hybrid_v4_CP_K16_F1": {
+      "pair": "P_H16_CECP_t7 vs P6_Hybrid_v4_CP_K16",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_H16_CECP_t7_win": 3,
+      "P6_Hybrid_v4_CP_K16_win": 5,
+      "tie": 3,
+      "order_inconsistent": 3,
+      "P_H16_CECP_t7_win_pct_decided": 37.5
+    },
+    "P_H16_CECP_t7_vs_P6_Hybrid_v4_CP_K16_F2": {
+      "pair": "P_H16_CECP_t7 vs P6_Hybrid_v4_CP_K16",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_H16_CECP_t7_win": 3,
+      "P6_Hybrid_v4_CP_K16_win": 5,
+      "tie": 3,
+      "order_inconsistent": 3,
+      "P_H16_CECP_t7_win_pct_decided": 37.5
+    }
+  },
+  "selected": {
+    "P_CECP8": [
+      {
+        "uid": "CECP_to_27B__0_0",
+        "src": "cecp",
+        "prompt": 0,
+        "seed": 0,
+        "abstract": "The device uses a high-pressure air-water jet to clean between teeth without physical contact. A pump forces a mixed fluid through a narrow nozzle, creating turbulent shear forces that dislodge plaque biofilm from tooth surfaces. The system is limited by the need for precise aiming to avoid gum tissue damage and requires a battery-powered pump to maintain sufficient pressure.",
+        "jargon": 1,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__0_4",
+        "src": "cecp",
+        "prompt": 0,
+        "seed": 4,
+        "abstract": "The device uses porous hydrogel tips to capture debris through capillary action rather than mechanical abrasion. Liquid wicking creates a pressure bond that locks particles into the micro-pores, which are then released by bending the brush head to break the capillary bridge. This method relies on precise geometric alignment to generate sufficient pressure, limiting its effectiveness in irregular or overly wide interdental spaces.",
+        "jargon": 3,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__1_1",
+        "src": "cecp",
+        "prompt": 1,
+        "seed": 1,
+        "abstract": "A piezoelectric diaphragm generates rapid pressure pulses in a sealed micro-gap between a nozzle and the tooth surface. This creates alternating high-pressure zones that lift biofilm and low-pressure zones that suction debris into a waste channel. The mechanism requires precise manual nozzle placement to maintain the necessary fluid seal, limiting its utility for users with poor motor control.",
+        "jargon": 2,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__1_6",
+        "src": "cecp",
+        "prompt": 1,
+        "seed": 6,
+        "abstract": "The device uses a converging fluid jet to create a localized vortex that separates dental debris from tooth surfaces via density-based hydrodynamic forces. A diaphragm pump drives water through angled nozzles to generate centrifugal separation, trapping particles in an outer flow path while a central suction port draws them into a filter cartridge. The system\u2019s reliance on inertial separation limits its effectiveness against firmly adhered biofilms, requiring high-frequency pulsation to disrupt protective saliva layers.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__2_5",
+        "src": "cecp",
+        "prompt": 2,
+        "seed": 5,
+        "abstract": "A lipid nanoparticle delivers instructions for a bacterial protein and a guide RNA to target specific pathogen genetic material inside human cells. The cell produces the protein, which binds to the pathogen's RNA and degrades it along with nearby host RNA to halt replication. This mechanism requires frequent re-dosing due to the protein's short half-life and risks damaging host cells through collateral RNA cleavage.",
+        "jargon": 1,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__2_6",
+        "src": "cecp",
+        "prompt": 2,
+        "seed": 6,
+        "abstract": "The device uses synthetic peptides that mimic pathogen entry interfaces to prime local immune cells without introducing live viruses. A hydrogel patch releases these peptides and mild inflammatory signals into the skin, training dendritic cells to recognize specific molecular signatures. This approach limits side effects to local redness but relies on the assumption that pathogens will not mutate their critical binding sites.",
+        "jargon": 4,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__3_3",
+        "src": "cecp",
+        "prompt": 3,
+        "seed": 3,
+        "abstract": "A network of coupled oscillators learns by adjusting local connection strengths based on immediate neighbor synchronization rather than calculating global error gradients. Each node measures its local phase coherence against a fixed target and modifies its coupling to nearby units to increase alignment, allowing the entire system to converge through local interactions. This approach relies on analog hardware that is sensitive to physical noise and limited to tasks where global coherence serves as a valid proxy for correct function.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__3_6",
+        "src": "cecp",
+        "prompt": 3,
+        "seed": 6,
+        "abstract": "The system replaces continuous weight updates with discrete, high-energy phase resets triggered only when prediction errors exceed a critical threshold. It functions by using coupled nonlinear oscillators where large error signals induce sudden phase jumps and irreversible conductance changes in memristive synapses, shifting the network to a new stable state. A key trade-off is that this sparse update mechanism risks catastrophic forgetting of previously learned patterns, requiring complex frequency filtering to isolate affected neurons.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__4_2",
+        "src": "cecp",
+        "prompt": 4,
+        "seed": 2,
+        "abstract": "A capacitor bank discharges rapidly through a coil to generate a transient magnetic field that induces eddy currents in a thin, high-conductivity metal mesh embedded in a ceramic plate. This process instantly heats the low-mass mesh to high temperatures, transferring thermal energy directly to the food interface to trigger rapid chemical changes without heating the food's bulk mass. The system is limited to surface-level cooking techniques like searing or toasting and cannot perform slow, deep-heating tasks such as braising or steaming.",
+        "jargon": 1,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__4_6",
+        "src": "cecp",
+        "prompt": 4,
+        "seed": 6,
+        "abstract": "The device uses segmented magnetic materials to concentrate induction heating into a specific, movable spot on the cooking vessel. It works by dynamically shifting electrical current through coil segments to steer magnetic flux, creating localized high-intensity eddy currents that target cooler areas of the food. This approach trades off increased control complexity and potential for localized metal warping against the benefit of faster, more even cooking without manual stirring.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__5_1",
+        "src": "cecp",
+        "prompt": 5,
+        "seed": 1,
+        "abstract": "A door handle requires a user to maintain continuous physical pressure for three seconds before an electronic solenoid releases the mechanical latch. This sustained input triggers a visible light signal to warn nearby traffic while verifying the occupant\u2019s deliberate intent. The system prevents accidental openings by resetting the timer if pressure drops, though it adds a mandatory delay to the exit process.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__5_6",
+        "src": "cecp",
+        "prompt": 5,
+        "seed": 6,
+        "abstract": "A linear actuator mechanically locks a vehicle door latch when sensors detect a moving object in the swing path. The system calculates time-to-intersection using radar and lidar data to hold the latch until the object passes or moves away. This design trades immediate access for safety, requiring the driver to wait for a calculated clearance window before the door can open.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__6_7",
+        "src": "cecp",
+        "prompt": 6,
+        "seed": 7,
+        "abstract": "Participants press a physical button on a tablet to make irreversible, time-limited choices on pre-distributed data. A central server tracks anonymous commitment counts to automatically finalize decisions or trigger brief, structured debates. The system relies on strict time limits and irreversible locks, which may force premature decisions if participants lack sufficient information.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__6_0",
+        "src": "cecp",
+        "prompt": 6,
+        "seed": 0,
+        "abstract": "The system aggregates simultaneous digital inputs from multiple users to identify consensus and isolate disagreements. A local processor maps these concurrent entries onto a shared visual interface, highlighting areas of agreement and friction in real time. This parallel processing requires users to abandon verbal debate, trading natural discussion flow for structured, simultaneous data entry.",
+        "jargon": 0,
+        "rank": 1
+      }
+    ],
+    "P_H8_CECP": [
+      {
+        "uid": "14B_v4_to_27B__0_1",
+        "src": "v4",
+        "prompt": 0,
+        "seed": 1,
+        "abstract": "The device uses high-frequency sound waves in a liquid to mechanically remove dental plaque without chemical agents or bristles. It generates standing waves and cavitation bubbles in the fluid, which collapse to create micro-jets that shear off biofilm from tooth surfaces. The original low-frequency concept was physically insufficient for such small spaces, requiring a shift to true ultrasonic frequencies to ensure effective energy transfer.",
+        "jargon": 3,
+        "rank": 0
+      },
+      {
+        "uid": "14B_v4_to_27B__0_0",
+        "src": "v4",
+        "prompt": 0,
+        "seed": 0,
+        "abstract": "A wet, accordion-folded cellulose sheet creates a stiff, multi-layered tip that mechanically traps and lifts dental biofilm through physical adhesion and displacement. Water increases fiber cohesion and surface tension, allowing the folded composite structure to resist bending while conforming to tooth curvature to dislodge plaque. The device requires pectin cross-linking to prevent wet fragmentation, and its stiffness is limited by the number of folds, restricting access to very tight interdental spaces.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "14B_v4_to_27B__1_2",
+        "src": "v4",
+        "prompt": 1,
+        "seed": 2,
+        "abstract": "Focused ultrasound generates acoustic cavitation in saliva to mechanically dislodge dental plaque. Piezoelectric transducers emit high-frequency pulses that create microbubbles, which collapse to produce liquid jets that shear the biofilm matrix. The system requires a liquid coupling medium and operates at low duty cycles to prevent thermal tissue damage.",
+        "jargon": 2,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__1_1",
+        "src": "cecp",
+        "prompt": 1,
+        "seed": 1,
+        "abstract": "A piezoelectric diaphragm generates rapid pressure pulses in a sealed micro-gap between a nozzle and the tooth surface. This creates alternating high-pressure zones that lift biofilm and low-pressure zones that suction debris into a waste channel. The mechanism requires precise manual nozzle placement to maintain the necessary fluid seal, limiting its utility for users with poor motor control.",
+        "jargon": 2,
+        "rank": 1
+      },
+      {
+        "uid": "14B_v4_to_27B__2_0",
+        "src": "v4",
+        "prompt": 2,
+        "seed": 0,
+        "abstract": "A small fan forces air through a dense, pleated paper filter to mechanically trap airborne particles. The system uses a cross-flow turbine to generate sufficient pressure for breathing while a hydrophobic coating prevents moisture buildup that could cause mold. This design trades off against the high energy consumption and noise generated by pushing air through such a restrictive physical barrier.",
+        "jargon": 1,
+        "rank": 0
+      },
+      {
+        "uid": "14B_v4_to_27B__2_1",
+        "src": "v4",
+        "prompt": 2,
+        "seed": 1,
+        "abstract": "A synthetic peptide spray blocks respiratory viruses by binding to their surface proteins with higher affinity than human cell receptors. The peptides physically occupy the viral entry sites, preventing the virus from attaching to cells and allowing the body to clear the neutralized particles. This approach requires frequent reapplication because nasal mucus flow and enzymatic activity rapidly wash away or degrade the protective peptides.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__3_3",
+        "src": "cecp",
+        "prompt": 3,
+        "seed": 3,
+        "abstract": "A network of coupled oscillators learns by adjusting local connection strengths based on immediate neighbor synchronization rather than calculating global error gradients. Each node measures its local phase coherence against a fixed target and modifies its coupling to nearby units to increase alignment, allowing the entire system to converge through local interactions. This approach relies on analog hardware that is sensitive to physical noise and limited to tasks where global coherence serves as a valid proxy for correct function.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "14B_v4_to_27B__3_3",
+        "src": "v4",
+        "prompt": 3,
+        "seed": 3,
+        "abstract": "A mechanical system uses coupled pendulums and springs to minimize potential energy, replacing digital gradient calculations with physical settling. Gravity and spring tension drive the masses toward their lowest energy configuration, where final positions represent the optimized solution. The design requires precise damping to prevent oscillation, and its accuracy is limited by mechanical friction and the inability to easily reconfigure physical spring stiffnesses.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "14B_v4_to_27B__4_2",
+        "src": "v4",
+        "prompt": 4,
+        "seed": 2,
+        "abstract": "A porous ceramic sleeve wicks moisture away from food surfaces to eliminate the insulating steam layer that limits heat transfer. Capillary forces draw evaporating water into the ceramic matrix, allowing the food surface to exceed 100\u00b0C and accelerating browning reactions. The device requires periodic re-wetting as the finite water reservoir depletes, limiting continuous operation time.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__4_2",
+        "src": "cecp",
+        "prompt": 4,
+        "seed": 2,
+        "abstract": "A capacitor bank discharges rapidly through a coil to generate a transient magnetic field that induces eddy currents in a thin, high-conductivity metal mesh embedded in a ceramic plate. This process instantly heats the low-mass mesh to high temperatures, transferring thermal energy directly to the food interface to trigger rapid chemical changes without heating the food's bulk mass. The system is limited to surface-level cooking techniques like searing or toasting and cannot perform slow, deep-heating tasks such as braising or steaming.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "14B_v4_to_27B__5_0",
+        "src": "v4",
+        "prompt": 5,
+        "seed": 0,
+        "abstract": "The device uses a flexible strip with embedded lights and sensors to alert drivers about obstacles behind the vehicle door. When the door unlocks, an ultrasonic sensor scans the area; if an object is detected, the strip pulses amber light and vibrates the handle to force a visual check. The system requires vehicle electrical integration and active power, unlike passive reflective tape, and relies on driver response to haptic and visual cues.",
+        "jargon": 1,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__5_1",
+        "src": "cecp",
+        "prompt": 5,
+        "seed": 1,
+        "abstract": "A door handle requires a user to maintain continuous physical pressure for three seconds before an electronic solenoid releases the mechanical latch. This sustained input triggers a visible light signal to warn nearby traffic while verifying the occupant\u2019s deliberate intent. The system prevents accidental openings by resetting the timer if pressure drops, though it adds a mandatory delay to the exit process.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__6_0",
+        "src": "cecp",
+        "prompt": 6,
+        "seed": 0,
+        "abstract": "The system aggregates simultaneous digital inputs from multiple users to identify consensus and isolate disagreements. A local processor maps these concurrent entries onto a shared visual interface, highlighting areas of agreement and friction in real time. This parallel processing requires users to abandon verbal debate, trading natural discussion flow for structured, simultaneous data entry.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "14B_v4_to_27B__6_2",
+        "src": "v4",
+        "prompt": 6,
+        "seed": 2,
+        "abstract": "A central meeting console enforces decision accountability by locking finalized items in an append-only log and automatically escalating overdue tasks to the top of the next agenda. It uses on-device speech recognition to detect re-discussion of closed items, triggering visual alerts and requiring a chair to input new context before allowing any reopening. The system\u2019s reliance on semantic matching for speech detection introduces a trade-off where false positives may incorrectly block valid discussions, while the mandatory supermajority vote for cancellation creates a procedural bottleneck for urgent corrections.",
+        "jargon": 0,
+        "rank": 1
+      }
+    ],
+    "P_H16_CECP": [
+      {
+        "uid": "CECP_to_27B__0_4",
+        "src": "cecp",
+        "prompt": 0,
+        "seed": 4,
+        "abstract": "The device uses porous hydrogel tips to capture debris through capillary action rather than mechanical abrasion. Liquid wicking creates a pressure bond that locks particles into the micro-pores, which are then released by bending the brush head to break the capillary bridge. This method relies on precise geometric alignment to generate sufficient pressure, limiting its effectiveness in irregular or overly wide interdental spaces.",
+        "jargon": 3,
+        "rank": 0
+      },
+      {
+        "uid": "14B_v4_to_27B__0_1",
+        "src": "v4",
+        "prompt": 0,
+        "seed": 1,
+        "abstract": "The device uses high-frequency sound waves in a liquid to mechanically remove dental plaque without chemical agents or bristles. It generates standing waves and cavitation bubbles in the fluid, which collapse to create micro-jets that shear off biofilm from tooth surfaces. The original low-frequency concept was physically insufficient for such small spaces, requiring a shift to true ultrasonic frequencies to ensure effective energy transfer.",
+        "jargon": 3,
+        "rank": 1
+      },
+      {
+        "uid": "14B_v4_to_27B__1_2",
+        "src": "v4",
+        "prompt": 1,
+        "seed": 2,
+        "abstract": "Focused ultrasound generates acoustic cavitation in saliva to mechanically dislodge dental plaque. Piezoelectric transducers emit high-frequency pulses that create microbubbles, which collapse to produce liquid jets that shear the biofilm matrix. The system requires a liquid coupling medium and operates at low duty cycles to prevent thermal tissue damage.",
+        "jargon": 2,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__1_1",
+        "src": "cecp",
+        "prompt": 1,
+        "seed": 1,
+        "abstract": "A piezoelectric diaphragm generates rapid pressure pulses in a sealed micro-gap between a nozzle and the tooth surface. This creates alternating high-pressure zones that lift biofilm and low-pressure zones that suction debris into a waste channel. The mechanism requires precise manual nozzle placement to maintain the necessary fluid seal, limiting its utility for users with poor motor control.",
+        "jargon": 2,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__2_6",
+        "src": "cecp",
+        "prompt": 2,
+        "seed": 6,
+        "abstract": "The device uses synthetic peptides that mimic pathogen entry interfaces to prime local immune cells without introducing live viruses. A hydrogel patch releases these peptides and mild inflammatory signals into the skin, training dendritic cells to recognize specific molecular signatures. This approach limits side effects to local redness but relies on the assumption that pathogens will not mutate their critical binding sites.",
+        "jargon": 4,
+        "rank": 0
+      },
+      {
+        "uid": "14B_v4_to_27B__2_1",
+        "src": "v4",
+        "prompt": 2,
+        "seed": 1,
+        "abstract": "A synthetic peptide spray blocks respiratory viruses by binding to their surface proteins with higher affinity than human cell receptors. The peptides physically occupy the viral entry sites, preventing the virus from attaching to cells and allowing the body to clear the neutralized particles. This approach requires frequent reapplication because nasal mucus flow and enzymatic activity rapidly wash away or degrade the protective peptides.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__3_6",
+        "src": "cecp",
+        "prompt": 3,
+        "seed": 6,
+        "abstract": "The system replaces continuous weight updates with discrete, high-energy phase resets triggered only when prediction errors exceed a critical threshold. It functions by using coupled nonlinear oscillators where large error signals induce sudden phase jumps and irreversible conductance changes in memristive synapses, shifting the network to a new stable state. A key trade-off is that this sparse update mechanism risks catastrophic forgetting of previously learned patterns, requiring complex frequency filtering to isolate affected neurons.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__3_3",
+        "src": "cecp",
+        "prompt": 3,
+        "seed": 3,
+        "abstract": "A network of coupled oscillators learns by adjusting local connection strengths based on immediate neighbor synchronization rather than calculating global error gradients. Each node measures its local phase coherence against a fixed target and modifies its coupling to nearby units to increase alignment, allowing the entire system to converge through local interactions. This approach relies on analog hardware that is sensitive to physical noise and limited to tasks where global coherence serves as a valid proxy for correct function.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "14B_v4_to_27B__4_2",
+        "src": "v4",
+        "prompt": 4,
+        "seed": 2,
+        "abstract": "A porous ceramic sleeve wicks moisture away from food surfaces to eliminate the insulating steam layer that limits heat transfer. Capillary forces draw evaporating water into the ceramic matrix, allowing the food surface to exceed 100\u00b0C and accelerating browning reactions. The device requires periodic re-wetting as the finite water reservoir depletes, limiting continuous operation time.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__4_2",
+        "src": "cecp",
+        "prompt": 4,
+        "seed": 2,
+        "abstract": "A capacitor bank discharges rapidly through a coil to generate a transient magnetic field that induces eddy currents in a thin, high-conductivity metal mesh embedded in a ceramic plate. This process instantly heats the low-mass mesh to high temperatures, transferring thermal energy directly to the food interface to trigger rapid chemical changes without heating the food's bulk mass. The system is limited to surface-level cooking techniques like searing or toasting and cannot perform slow, deep-heating tasks such as braising or steaming.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__5_6",
+        "src": "cecp",
+        "prompt": 5,
+        "seed": 6,
+        "abstract": "A linear actuator mechanically locks a vehicle door latch when sensors detect a moving object in the swing path. The system calculates time-to-intersection using radar and lidar data to hold the latch until the object passes or moves away. This design trades immediate access for safety, requiring the driver to wait for a calculated clearance window before the door can open.",
+        "jargon": 1,
+        "rank": 0
+      },
+      {
+        "uid": "14B_v4_to_27B__5_6",
+        "src": "v4",
+        "prompt": 5,
+        "seed": 6,
+        "abstract": "A passive mechanical system hides a high-visibility reflective strip within the car door seam, exposing it only when the door begins to open. Rotational motion of the door actuates a cam lever that releases a spring-loaded clip, pushing the strip outward from the body panel to create a large visual warning. The mechanism relies on precise alignment between the door and body components, creating a trade-off where mechanical jamming or misalignment can prevent the strip from deploying or retracting correctly.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__6_7",
+        "src": "cecp",
+        "prompt": 6,
+        "seed": 7,
+        "abstract": "Participants press a physical button on a tablet to make irreversible, time-limited choices on pre-distributed data. A central server tracks anonymous commitment counts to automatically finalize decisions or trigger brief, structured debates. The system relies on strict time limits and irreversible locks, which may force premature decisions if participants lack sufficient information.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "14B_v4_to_27B__6_2",
+        "src": "v4",
+        "prompt": 6,
+        "seed": 2,
+        "abstract": "A central meeting console enforces decision accountability by locking finalized items in an append-only log and automatically escalating overdue tasks to the top of the next agenda. It uses on-device speech recognition to detect re-discussion of closed items, triggering visual alerts and requiring a chair to input new context before allowing any reopening. The system\u2019s reliance on semantic matching for speech detection introduces a trade-off where false positives may incorrectly block valid discussions, while the mandatory supermajority vote for cancellation creates a procedural bottleneck for urgent corrections.",
+        "jargon": 0,
+        "rank": 1
+      }
+    ],
+    "P_H16_CECP_t7": [
+      {
+        "uid": "14B_v4_to_27B__0_1",
+        "src": "v4",
+        "prompt": 0,
+        "seed": 1,
+        "abstract": "The device uses high-frequency sound waves in a liquid to mechanically remove dental plaque without chemical agents or bristles. It generates standing waves and cavitation bubbles in the fluid, which collapse to create micro-jets that shear off biofilm from tooth surfaces. The original low-frequency concept was physically insufficient for such small spaces, requiring a shift to true ultrasonic frequencies to ensure effective energy transfer.",
+        "jargon": 3,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__0_0",
+        "src": "cecp",
+        "prompt": 0,
+        "seed": 0,
+        "abstract": "The device uses a high-pressure air-water jet to clean between teeth without physical contact. A pump forces a mixed fluid through a narrow nozzle, creating turbulent shear forces that dislodge plaque biofilm from tooth surfaces. The system is limited by the need for precise aiming to avoid gum tissue damage and requires a battery-powered pump to maintain sufficient pressure.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "14B_v4_to_27B__1_2",
+        "src": "v4",
+        "prompt": 1,
+        "seed": 2,
+        "abstract": "Focused ultrasound generates acoustic cavitation in saliva to mechanically dislodge dental plaque. Piezoelectric transducers emit high-frequency pulses that create microbubbles, which collapse to produce liquid jets that shear the biofilm matrix. The system requires a liquid coupling medium and operates at low duty cycles to prevent thermal tissue damage.",
+        "jargon": 2,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__1_1",
+        "src": "cecp",
+        "prompt": 1,
+        "seed": 1,
+        "abstract": "A piezoelectric diaphragm generates rapid pressure pulses in a sealed micro-gap between a nozzle and the tooth surface. This creates alternating high-pressure zones that lift biofilm and low-pressure zones that suction debris into a waste channel. The mechanism requires precise manual nozzle placement to maintain the necessary fluid seal, limiting its utility for users with poor motor control.",
+        "jargon": 2,
+        "rank": 1
+      },
+      {
+        "uid": "14B_v4_to_27B__2_5",
+        "src": "v4",
+        "prompt": 2,
+        "seed": 5,
+        "abstract": "A high-concentration trehalose solution creates an osmotic gradient and blocks bacterial nutrient transporters to inhibit pathogen replication. The mechanism works by drawing water out of bacterial cells to cause plasmolysis while saturating glucose uptake channels, thereby starving the bacteria of essential resources. This approach trades off potential mucosal irritation and ciliary stress against the benefit of avoiding antibiotic resistance.",
+        "jargon": 2,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__2_5",
+        "src": "cecp",
+        "prompt": 2,
+        "seed": 5,
+        "abstract": "A lipid nanoparticle delivers instructions for a bacterial protein and a guide RNA to target specific pathogen genetic material inside human cells. The cell produces the protein, which binds to the pathogen's RNA and degrades it along with nearby host RNA to halt replication. This mechanism requires frequent re-dosing due to the protein's short half-life and risks damaging host cells through collateral RNA cleavage.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__3_6",
+        "src": "cecp",
+        "prompt": 3,
+        "seed": 6,
+        "abstract": "The system replaces continuous weight updates with discrete, high-energy phase resets triggered only when prediction errors exceed a critical threshold. It functions by using coupled nonlinear oscillators where large error signals induce sudden phase jumps and irreversible conductance changes in memristive synapses, shifting the network to a new stable state. A key trade-off is that this sparse update mechanism risks catastrophic forgetting of previously learned patterns, requiring complex frequency filtering to isolate affected neurons.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__3_3",
+        "src": "cecp",
+        "prompt": 3,
+        "seed": 3,
+        "abstract": "A network of coupled oscillators learns by adjusting local connection strengths based on immediate neighbor synchronization rather than calculating global error gradients. Each node measures its local phase coherence against a fixed target and modifies its coupling to nearby units to increase alignment, allowing the entire system to converge through local interactions. This approach relies on analog hardware that is sensitive to physical noise and limited to tasks where global coherence serves as a valid proxy for correct function.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "14B_v4_to_27B__4_2",
+        "src": "v4",
+        "prompt": 4,
+        "seed": 2,
+        "abstract": "A porous ceramic sleeve wicks moisture away from food surfaces to eliminate the insulating steam layer that limits heat transfer. Capillary forces draw evaporating water into the ceramic matrix, allowing the food surface to exceed 100\u00b0C and accelerating browning reactions. The device requires periodic re-wetting as the finite water reservoir depletes, limiting continuous operation time.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__4_2",
+        "src": "cecp",
+        "prompt": 4,
+        "seed": 2,
+        "abstract": "A capacitor bank discharges rapidly through a coil to generate a transient magnetic field that induces eddy currents in a thin, high-conductivity metal mesh embedded in a ceramic plate. This process instantly heats the low-mass mesh to high temperatures, transferring thermal energy directly to the food interface to trigger rapid chemical changes without heating the food's bulk mass. The system is limited to surface-level cooking techniques like searing or toasting and cannot perform slow, deep-heating tasks such as braising or steaming.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_to_27B__5_1",
+        "src": "cecp",
+        "prompt": 5,
+        "seed": 1,
+        "abstract": "A door handle requires a user to maintain continuous physical pressure for three seconds before an electronic solenoid releases the mechanical latch. This sustained input triggers a visible light signal to warn nearby traffic while verifying the occupant\u2019s deliberate intent. The system prevents accidental openings by resetting the timer if pressure drops, though it adds a mandatory delay to the exit process.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__5_6",
+        "src": "cecp",
+        "prompt": 5,
+        "seed": 6,
+        "abstract": "A linear actuator mechanically locks a vehicle door latch when sensors detect a moving object in the swing path. The system calculates time-to-intersection using radar and lidar data to hold the latch until the object passes or moves away. This design trades immediate access for safety, requiring the driver to wait for a calculated clearance window before the door can open.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "14B_v4_to_27B__6_2",
+        "src": "v4",
+        "prompt": 6,
+        "seed": 2,
+        "abstract": "A central meeting console enforces decision accountability by locking finalized items in an append-only log and automatically escalating overdue tasks to the top of the next agenda. It uses on-device speech recognition to detect re-discussion of closed items, triggering visual alerts and requiring a chair to input new context before allowing any reopening. The system\u2019s reliance on semantic matching for speech detection introduces a trade-off where false positives may incorrectly block valid discussions, while the mandatory supermajority vote for cancellation creates a procedural bottleneck for urgent corrections.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_to_27B__6_7",
+        "src": "cecp",
+        "prompt": 6,
+        "seed": 7,
+        "abstract": "Participants press a physical button on a tablet to make irreversible, time-limited choices on pre-distributed data. A central server tracks anonymous commitment counts to automatically finalize decisions or trigger brief, structured debates. The system relies on strict time limits and irreversible locks, which may force premature decisions if participants lack sufficient information.",
+        "jargon": 0,
+        "rank": 1
+      }
+    ]
+  },
+  "elapsed_min": 69.65
+}
