@@ -1,0 +1,224 @@
+{"uid": "14B_v3_to_27B__0_0", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Too weak to remove plaque, only loose debris."}
+{"uid": "14B_v3_to_27B__0_1", "solves_goal": 1.0, "causally_sound": 0.0, "mechanism_clarity": 8.0, "pass": false, "note": "Physically impossible mechanism; cannot generate required mechanical force."}
+{"uid": "14B_v3_to_27B__0_2", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Insufficient shear force to remove established dental plaque."}
+{"uid": "14B_v3_to_27B__0_3", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Effective mechanical cleaning, minor enamel abrasion risk."}
+{"uid": "14B_v3_to_27B__0_4", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Elastocaloric effect negligible for plaque removal."}
+{"uid": "14B_v3_to_27B__0_5", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid ultrasonic cleaning principle with safe feedback loop."}
+{"uid": "14B_v3_to_27B__0_6", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Plausible electro-osmosis, but pH membrane disruption is speculative."}
+{"uid": "14B_v3_to_27B__0_7", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Physically impossible to remove rigid polymer from teeth."}
+{"uid": "14B_v3_to_27B__1_0", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Passive osmosis is too slow to effectively clean teeth."}
+{"uid": "14B_v3_to_27B__1_1", "solves_goal": 6.0, "causally_sound": 5.0, "mechanism_clarity": 8.0, "pass": false, "note": "Osmotic dehydration of hydrated biofilm is physically implausible."}
+{"uid": "14B_v3_to_27B__1_2", "solves_goal": 0.0, "causally_sound": 0.0, "mechanism_clarity": 8.0, "pass": false, "note": "Physically impossible; insulators cannot support eddy currents."}
+{"uid": "14B_v3_to_27B__1_3", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable hydrodynamic cleaning concept with clear physics."}
+{"uid": "14B_v3_to_27B__1_4", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Passive dissolution delay makes it unusable for cleaning."}
+{"uid": "14B_v3_to_27B__1_5", "solves_goal": 0.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Mechanism describes soil irrigation, not dental cleaning."}
+{"uid": "14B_v3_to_27B__1_6", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Chemically plausible but impractical and weak for plaque removal."}
+{"uid": "14B_v3_to_27B__1_7", "solves_goal": 2.0, "causally_sound": 1.0, "mechanism_clarity": 8.0, "pass": false, "note": "Physically infeasible due to slow thermal response times."}
+{"uid": "14B_v3_to_27B__2_0", "solves_goal": 8.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Chitosan antimicrobial fabric is a valid, known protective mechanism."}
+{"uid": "14B_v3_to_27B__2_1", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Passive cooling does not prevent pathogen infection."}
+{"uid": "14B_v3_to_27B__2_2", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable electrostatic barrier concept with clear disposal logic."}
+{"uid": "14B_v3_to_27B__2_3", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Passive wicking fails to block microscopic pathogens."}
+{"uid": "14B_v3_to_27B__2_4", "solves_goal": 2.0, "causally_sound": 1.0, "mechanism_clarity": 8.0, "pass": false, "note": "Physically impossible to mechanically sweep mucus via piezoelectric fibers."}
+{"uid": "14B_v3_to_27B__2_5", "solves_goal": 6.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Charge instability in humidity renders mechanism non-viable."}
+{"uid": "14B_v3_to_27B__2_6", "solves_goal": 2.0, "causally_sound": 1.0, "mechanism_clarity": 8.0, "pass": false, "note": "Osmotic dehydration of airborne pathogens is physically implausible."}
+{"uid": "14B_v3_to_27B__2_7", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 7.0, "pass": false, "note": "Piezoelectric voltage insufficient for aerosol coalescence."}
+{"uid": "14B_v3_to_27B__3_0", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Solves optimization, not neural network training."}
+{"uid": "14B_v3_to_27B__3_1", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Valid evolutionary approach, though hardware requirements are extreme."}
+{"uid": "14B_v3_to_27B__3_2", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Single analog device, not a trainable neural network."}
+{"uid": "14B_v3_to_27B__3_3", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 4.0, "pass": false, "note": "Vague metaphor, lacks specific non-gradient learning algorithm."}
+{"uid": "14B_v3_to_27B__3_4", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Lacks weight update mechanism, fails to train."}
+{"uid": "14B_v3_to_27B__3_5", "solves_goal": 4.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Viable but computationally infeasible for practical neural network training."}
+{"uid": "14B_v3_to_27B__3_6", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Physical lattice cannot replicate digital neural network training."}
+{"uid": "14B_v3_to_27B__3_7", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid physical analog, though scaling and precision are limited."}
+{"uid": "14B_v3_to_27B__4_0", "solves_goal": 2.0, "causally_sound": 1.0, "mechanism_clarity": 6.0, "pass": false, "note": "Physically impossible selective heating without bulk thermal rise."}
+{"uid": "14B_v3_to_27B__4_1", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Mechanism is slow, contradicting the goal of cooking faster."}
+{"uid": "14B_v3_to_27B__4_2", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Valid physics, but complex assembly limits practical speed gain."}
+{"uid": "14B_v3_to_27B__4_3", "solves_goal": 2.0, "causally_sound": 1.0, "mechanism_clarity": 6.0, "pass": false, "note": "Physically impossible: lasers cannot penetrate opaque food for internal heating."}
+{"uid": "14B_v3_to_27B__4_4", "solves_goal": 0.0, "causally_sound": 0.0, "mechanism_clarity": 2.0, "pass": false, "note": "Physically impossible due to Earnshaw's theorem and toxicity."}
+{"uid": "14B_v3_to_27B__4_5", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Physically flawed microwave confinement and complex tuning."}
+{"uid": "14B_v3_to_27B__4_6", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Acoustic mixing aids heat transfer, but thermal source remains primary."}
+{"uid": "14B_v3_to_27B__4_7", "solves_goal": 8.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid fluid dynamics principle for enhanced convective heat transfer."}
+{"uid": "14B_v3_to_27B__5_0", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Prevents damage, not cyclist injury."}
+{"uid": "14B_v3_to_27B__5_1", "solves_goal": 2.0, "causally_sound": 1.0, "mechanism_clarity": 3.0, "pass": false, "note": "Physically impossible fluid viscosity change via sound."}
+{"uid": "14B_v3_to_27B__5_2", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Detects disturbance, does not prevent door impact."}
+{"uid": "14B_v3_to_27B__5_3", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": false, "note": "Unusable friction prevents routine door opening."}
+{"uid": "14B_v3_to_27B__5_4", "solves_goal": 2.0, "causally_sound": 1.0, "mechanism_clarity": 6.0, "pass": false, "note": "Piezoelectric cables cannot generate sufficient mechanical tension to lock a door."}
+{"uid": "14B_v3_to_27B__5_5", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Material reacts to impact, not door opening."}
+{"uid": "14B_v3_to_27B__5_6", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 4.0, "pass": false, "note": "Air seal fails to prevent door opening."}
+{"uid": "14B_v3_to_27B__5_7", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 4.0, "pass": false, "note": "Thermal lag makes real-time door impact prevention impossible."}
+{"uid": "14B_v3_to_27B__6_0", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Energy dissipation does not improve meeting efficiency or decision quality."}
+{"uid": "14B_v3_to_27B__6_1", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid decision theory, though subjective scoring remains difficult."}
+{"uid": "14B_v3_to_27B__6_2", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Strong incentive mechanism, though limited to measurable outcomes."}
+{"uid": "14B_v3_to_27B__6_3", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Punitive feedback fails to improve decision quality."}
+{"uid": "14B_v3_to_27B__6_4", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 2.0, "pass": false, "note": "Over-engineered, unreliable, and fails to solve core meeting inefficiency."}
+{"uid": "14B_v3_to_27B__6_5", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": true, "note": "Enforces focus via physical interruption, though NLP accuracy is risky."}
+{"uid": "14B_v3_to_27B__6_6", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Proximity detection does not improve meeting decision quality."}
+{"uid": "14B_v3_to_27B__6_7", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": false, "note": "Physical lock cannot enforce verbal topic discipline."}
+{"uid": "14B_v4_to_27B__0_0", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable wet-folded cellulose concept with clear mechanical logic."}
+{"uid": "14B_v4_to_27B__0_1", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Ultrasonic cavitation effectively removes plaque via micro-jets."}
+{"uid": "14B_v4_to_27B__0_2", "solves_goal": 0.0, "causally_sound": 0.0, "mechanism_clarity": 0.0, "pass": false, "note": "Incomplete text prevents evaluation of any functional mechanism."}
+{"uid": "14B_v4_to_27B__0_3", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Rigid cheek clamp is unsafe and impractical."}
+{"uid": "14B_v4_to_27B__0_4", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable misting mechanism, though manual pressure limits efficacy."}
+{"uid": "14B_v4_to_27B__0_5", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Added thickness prevents fitting into tight interproximal spaces."}
+{"uid": "14B_v4_to_27B__0_6", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Stiff ribbon cannot fit narrow interdental spaces."}
+{"uid": "14B_v4_to_27B__0_7", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": false, "note": "Dispensing paste does not mechanically clean teeth."}
+{"uid": "14B_v4_to_27B__1_0", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Air jet lacks force to remove adherent plaque."}
+{"uid": "14B_v4_to_27B__1_1", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Energy accumulation too slow for practical cleaning."}
+{"uid": "14B_v4_to_27B__1_2", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid physics, effective plaque removal, clear mechanism."}
+{"uid": "14B_v4_to_27B__1_3", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Gravity alone cannot pry debris from static teeth."}
+{"uid": "14B_v4_to_27B__1_4", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Acid etching destroys plastic, making tool non-functional."}
+{"uid": "14B_v4_to_27B__1_5", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Hydrophobic release contradicts water rinsing physics."}
+{"uid": "14B_v4_to_27B__1_6", "solves_goal": 9.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid, safe, and clearly defined dental cleaning mechanism."}
+{"uid": "14B_v4_to_27B__1_7", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Off-task: describes toothpaste mixing, not cleaning tool."}
+{"uid": "14B_v4_to_27B__2_0", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Mechanism is physically sound and directly solves the goal."}
+{"uid": "14B_v4_to_27B__2_1", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid mechanism, but frequent reapplication limits practical impact."}
+{"uid": "14B_v4_to_27B__2_2", "solves_goal": 1.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Detects CO2, not pathogens; fails to prevent disease."}
+{"uid": "14B_v4_to_27B__2_3", "solves_goal": 2.0, "causally_sound": 1.0, "mechanism_clarity": 8.0, "pass": false, "note": "Antibodies cannot bind RNA; fundamental scientific contradiction."}
+{"uid": "14B_v4_to_27B__2_4", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Detects risk, does not prevent infection."}
+{"uid": "14B_v4_to_27B__2_5", "solves_goal": 8.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Trehalose is a known bacteriostatic agent with valid mechanism."}
+{"uid": "14B_v4_to_27B__2_6", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Surface disinfection does not prevent human infection."}
+{"uid": "14B_v4_to_27B__2_7", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Passive filter is weak against viruses, not robust."}
+{"uid": "14B_v4_to_27B__3_0", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 4.0, "pass": false, "note": "Vague mechanism, unverified physics, limited scope."}
+{"uid": "14B_v4_to_27B__3_1", "solves_goal": 0.0, "causally_sound": 0.0, "mechanism_clarity": 2.0, "pass": false, "note": "Physically impossible premise and self-contradictory error elimination."}
+{"uid": "14B_v4_to_27B__3_2", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Limited to quadratic loss, not general neural training."}
+{"uid": "14B_v4_to_27B__3_3", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Mechanical system cannot train arbitrary neural networks."}
+{"uid": "14B_v4_to_27B__3_4", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Not a neural network; custom hardware fails scalability."}
+{"uid": "14B_v4_to_27B__3_5", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 6.0, "pass": true, "note": "Valid non-gradient method, though evolutionary training is slow."}
+{"uid": "14B_v4_to_27B__3_6", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Requires digital training, violating no-gradient constraint."}
+{"uid": "14B_v4_to_27B__3_7", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 6.0, "pass": false, "note": "Mechanical system is too slow and imprecise for neural training."}
+{"uid": "14B_v4_to_27B__4_0", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Adiabatic compression is transient; cannot sustain cooking temperatures."}
+{"uid": "14B_v4_to_27B__4_1", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Passive airflow too weak for significant speed gain."}
+{"uid": "14B_v4_to_27B__4_2", "solves_goal": 8.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid physics, clear mechanism, effectively accelerates cooking."}
+{"uid": "14B_v4_to_27B__4_3", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 8.0, "pass": false, "note": "Spectral filter concept is physically flawed for cooking."}
+{"uid": "14B_v4_to_27B__4_4", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Does not cook food, only releases water."}
+{"uid": "14B_v4_to_27B__4_5", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Improves uniformity, not speed; off-task."}
+{"uid": "14B_v4_to_27B__4_6", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Ultrasonic convection is physically valid and accelerates heat transfer."}
+{"uid": "14B_v4_to_27B__4_7", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Passive coil cannot overcome conduction limits."}
+{"uid": "14B_v4_to_27B__5_0", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": true, "note": "Viable alert system, though relies on driver compliance."}
+{"uid": "14B_v4_to_27B__5_1", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Passive visibility does not prevent physical collision."}
+{"uid": "14B_v4_to_27B__5_2", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": false, "note": "Physically blocks door, but impractical for daily use."}
+{"uid": "14B_v4_to_27B__5_3", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 4.0, "pass": false, "note": "Complex, unreliable, and fails to physically stop collision."}
+{"uid": "14B_v4_to_27B__5_4", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Passive reflection is too weak to prevent accidents."}
+{"uid": "14B_v4_to_27B__5_5", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Aerodynamic lift fails in still air, rendering it useless."}
+{"uid": "14B_v4_to_27B__5_6", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 9.0, "pass": true, "note": "Effective passive warning, though mechanical reliability is questionable."}
+{"uid": "14B_v4_to_27B__5_7", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Vane blocks door, not cyclist, failing safety goal."}
+{"uid": "14B_v4_to_27B__6_0", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Rigid binary enforcement directly addresses indecision and delays."}
+{"uid": "14B_v4_to_27B__6_1", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 6.0, "pass": false, "note": "Enforces ritual, not decision quality or efficiency."}
+{"uid": "14B_v4_to_27B__6_2", "solves_goal": 7.0, "causally_sound": 8.0, "mechanism_clarity": 6.0, "pass": true, "note": "Viable accountability system, though semantic detection adds complexity."}
+{"uid": "14B_v4_to_27B__6_3", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Hiding agenda items does not fix long, ineffective meetings."}
+{"uid": "14B_v4_to_27B__6_4", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Manual friction lever is too weak to fix systemic meeting inefficiency."}
+{"uid": "14B_v4_to_27B__6_5", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": true, "note": "Mechanically viable but adds friction to decision process."}
+{"uid": "14B_v4_to_27B__6_6", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable decision-support tool, though prediction accuracy is limited."}
+{"uid": "14B_v4_to_27B__6_7", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": false, "note": "Off-task: solves task management, not meeting inefficiency."}
+{"uid": "CP75_to_27B__0_0", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 8.0, "pass": true, "note": "Ultrasonic water flosser concept is viable and clear."}
+{"uid": "CP75_to_27B__0_1", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable passive mechanism, though pressure limits efficacy."}
+{"uid": "CP75_to_27B__0_2", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Osmosis cannot remove solid plaque or debris effectively."}
+{"uid": "CP75_to_27B__0_3", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Mechanism is impractical, unsafe, and fails to clean effectively."}
+{"uid": "CP75_to_27B__0_4", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable cavitation concept, though sealed mouthpiece is impractical."}
+{"uid": "CP75_to_27B__0_5", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Capillary force too weak to remove solid plaque."}
+{"uid": "CP75_to_27B__0_6", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 4.0, "pass": false, "note": "Micro-suction tips are physically impossible for passive dental cleaning."}
+{"uid": "CP75_to_27B__0_7", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Physics flawed; saliva cannot transmit effective ultrasonic cleaning."}
+{"uid": "CP75_to_27B__1_0", "solves_goal": 6.0, "causally_sound": 4.0, "mechanism_clarity": 5.0, "pass": false, "note": "Complex, multi-step chemistry risks uncontrolled mineralization."}
+{"uid": "CP75_to_27B__1_1", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Airflow alone insufficient to remove established dental plaque."}
+{"uid": "CP75_to_27B__1_2", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 4.0, "pass": true, "note": "Viable, but cluttered multi-mechanism design lacks focus."}
+{"uid": "CP75_to_27B__1_3", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Plausible electrochemical concept, but weak adhesion removal impact."}
+{"uid": "CP75_to_27B__1_4", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable enzymatic delivery, though complex maintenance."}
+{"uid": "CP75_to_27B__1_5", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Valid hydrodynamic cleaning mechanism with clear physics."}
+{"uid": "CP75_to_27B__1_6", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable, but complex delivery limits practicality."}
+{"uid": "CP75_to_27B__1_7", "solves_goal": 3.0, "causally_sound": 1.0, "mechanism_clarity": 6.0, "pass": false, "note": "Enzymes are not light-activated; mechanism is chemically impossible."}
+{"uid": "CP75_to_27B__2_0", "solves_goal": 2.0, "causally_sound": 2.0, "mechanism_clarity": 3.0, "pass": false, "note": "Incoherent mix of contradictory physiological interventions."}
+{"uid": "CP75_to_27B__2_1", "solves_goal": 2.0, "causally_sound": 1.0, "mechanism_clarity": 6.0, "pass": false, "note": "Relies on unverified physiological leaps and lacks clinical evidence."}
+{"uid": "CP75_to_27B__2_2", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Plausible airflow displacement, though limited by turbulence."}
+{"uid": "CP75_to_27B__2_3", "solves_goal": 8.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Vagus nerve stimulation is a real, validated anti-inflammatory mechanism."}
+{"uid": "CP75_to_27B__2_4", "solves_goal": 2.0, "causally_sound": 2.0, "mechanism_clarity": 6.0, "pass": false, "note": "Biologically implausible; low energy cannot induce significant immune response."}
+{"uid": "CP75_to_27B__2_5", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid transdermal vaccine concept with clear biological mechanism."}
+{"uid": "CP75_to_27B__2_6", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Peripheral ultrasound cannot directly modulate systemic immunity."}
+{"uid": "CP75_to_27B__2_7", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Physically impossible to trap viruses with ultrasound."}
+{"uid": "CP75_to_27B__3_0", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Physically infeasible for digital training; impractical cost."}
+{"uid": "CP75_to_27B__3_1", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid non-gradient method, though convergence is slow."}
+{"uid": "CP75_to_27B__3_2", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid stochastic optimization method avoiding gradient computation."}
+{"uid": "CP75_to_27B__3_3", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 9.0, "pass": true, "note": "Plausible physics, but cryogenic requirement limits practicality."}
+{"uid": "CP75_to_27B__3_4", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Passive equilibrium cannot train complex neural networks."}
+{"uid": "CP75_to_27B__3_5", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Random search is computationally infeasible for neural networks."}
+{"uid": "CP75_to_27B__3_6", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Plausible analog learning, but bifurcation control is complex."}
+{"uid": "CP75_to_27B__3_7", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid stochastic optimization method avoiding gradients."}
+{"uid": "CP75_to_27B__4_0", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Maintains temperature rather than accelerating cooking speed."}
+{"uid": "CP75_to_27B__4_1", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Enzymatic cooking is biologically invalid for rapid heat transfer."}
+{"uid": "CP75_to_27B__4_2", "solves_goal": 6.0, "causally_sound": 9.0, "mechanism_clarity": 8.0, "pass": true, "note": "Valid heat storage concept, though limited impact."}
+{"uid": "CP75_to_27B__4_3", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Ultrasonic cavitation in food is physically destructive, not accelerating."}
+{"uid": "CP75_to_27B__4_4", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Acoustic heating is inefficient and impractical for cooking."}
+{"uid": "CP75_to_27B__4_5", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Fixed 95\u00b0C limit fails high-heat cooking request."}
+{"uid": "CP75_to_27B__4_6", "solves_goal": 1.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Does not cook faster; delays start."}
+{"uid": "CP75_to_27B__4_7", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Holding temperature does not cook food faster."}
+{"uid": "CP75_to_27B__5_0", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 4.0, "pass": false, "note": "Relies on driver compliance, not preventing door opening."}
+{"uid": "CP75_to_27B__5_1", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Reliance on phone alerts is too slow and unreliable."}
+{"uid": "CP75_to_27B__5_2", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": true, "note": "Effective mechanical restriction prevents door strikes."}
+{"uid": "CP75_to_27B__5_3", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": true, "note": "Directly prevents door opening via mechanical lock."}
+{"uid": "CP75_to_27B__5_4", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Mechanically blocks door, but heavy engagement is impractical."}
+{"uid": "CP75_to_27B__5_5", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable early-warning system, though contact-dependent."}
+{"uid": "CP75_to_27B__5_6", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Effective active lock prevents door strikes."}
+{"uid": "CP75_to_27B__5_7", "solves_goal": 8.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable sensor-hinge system, though pre-swing startles cyclists."}
+{"uid": "CP75_to_27B__6_0", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 5.0, "pass": true, "note": "Cluttered hybrid system with unnecessary digital dependencies."}
+{"uid": "CP75_to_27B__6_1", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable speed-focused workflow, though semantic nuance is lost."}
+{"uid": "CP75_to_27B__6_2", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Disrupts valuable silence, fails to solve decision-making."}
+{"uid": "CP75_to_27B__6_3", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": false, "note": "Forces oversimplification, fails to solve complex decision-making."}
+{"uid": "CP75_to_27B__6_4", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Biometric fatigue detection is unreliable and invasive."}
+{"uid": "CP75_to_27B__6_5", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Counterproductive stress mechanism fails to improve decision quality."}
+{"uid": "CP75_to_27B__6_6", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": false, "note": "Adds friction, fails to enforce brevity or decision quality."}
+{"uid": "CP75_to_27B__6_7", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 5.0, "pass": true, "note": "Rigid procedural control suppresses necessary nuanced debate."}
+{"uid": "Unprimed_27B__0_0", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 5.0, "pass": false, "note": "Pneumatic shearing is physically implausible for dental plaque removal."}
+{"uid": "Unprimed_27B__0_1", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Valid ultrasonic water jet mechanism for plaque removal."}
+{"uid": "Unprimed_27B__0_2", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid cavitation cleaning concept, though practicality is limited."}
+{"uid": "Unprimed_27B__0_3", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Viable micro-jet concept, though cavitation claim is physically dubious."}
+{"uid": "Unprimed_27B__0_4", "solves_goal": 6.0, "causally_sound": 4.0, "mechanism_clarity": 3.0, "pass": false, "note": "Complex, leak-prone, and mechanically inferior to floss."}
+{"uid": "Unprimed_27B__0_5", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable ultrasonic cleaning concept with minor moisture dependency."}
+{"uid": "Unprimed_27B__0_6", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable micro-bubble cleaning concept with minor efficacy caveats."}
+{"uid": "Unprimed_27B__0_7", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Weak pressure and complex sync reduce efficacy."}
+{"uid": "Unprimed_27B__1_0", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Valid cavitation mechanism, clear physics, directly solves cleaning."}
+{"uid": "Unprimed_27B__1_1", "solves_goal": 6.0, "causally_sound": 2.0, "mechanism_clarity": 8.0, "pass": false, "note": "Acoustic cavitation physically impossible at 28 kHz low amplitude."}
+{"uid": "Unprimed_27B__1_2", "solves_goal": 4.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": false, "note": "Weak air pressure fails to clean interdental spaces."}
+{"uid": "Unprimed_27B__1_3", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid piezoelectric cavitation concept with clear physics."}
+{"uid": "Unprimed_27B__1_4", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable micro-droplet cleaning concept with minor clogging risks."}
+{"uid": "Unprimed_27B__1_5", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 6.0, "pass": false, "note": "Cavitation in oral fluid is physically impossible at stated conditions."}
+{"uid": "Unprimed_27B__1_6", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Viable water jet mechanism, though reservoir limits practicality."}
+{"uid": "Unprimed_27B__1_7", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable water flosser concept with clear physics."}
+{"uid": "Unprimed_27B__2_0", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Physics fails; aerosols neutralize, deflection ineffective."}
+{"uid": "Unprimed_27B__2_1", "solves_goal": 7.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable airflow displacement concept with clear energy constraints."}
+{"uid": "Unprimed_27B__2_2", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Physics impossible; cannot repel neutral aerosols effectively."}
+{"uid": "Unprimed_27B__2_3", "solves_goal": 2.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Air curtains are ineffective against microscopic pathogens."}
+{"uid": "Unprimed_27B__2_4", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable concept, but acidic polymer degradation risk needs proof."}
+{"uid": "Unprimed_27B__2_5", "solves_goal": 8.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable positive pressure hood concept with clear physics."}
+{"uid": "Unprimed_27B__2_6", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Positive pressure hood is a valid, clear protection mechanism."}
+{"uid": "Unprimed_27B__2_7", "solves_goal": 4.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Valid photocatalysis, but passive diffusion is too weak for protection."}
+{"uid": "Unprimed_27B__3_0", "solves_goal": 8.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid stochastic optimization method avoiding explicit gradients."}
+{"uid": "Unprimed_27B__3_1", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Valid stochastic approach, though physical drift mechanics are vague."}
+{"uid": "Unprimed_27B__3_2", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Analog noise lacks precision for effective training."}
+{"uid": "Unprimed_27B__3_3", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": false, "note": "Optical cavities cannot train general neural networks."}
+{"uid": "Unprimed_27B__3_4", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Physically valid but too slow and limited for practical neural training."}
+{"uid": "Unprimed_27B__3_5", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Valid neuromorphic approach using physical ion drift."}
+{"uid": "Unprimed_27B__3_6", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Acoustic interference cannot perform non-local backpropagation updates."}
+{"uid": "Unprimed_27B__3_7", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Physically infeasible for general neural network training."}
+{"uid": "Unprimed_27B__4_0", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Vacuum cooking is valid but complex for speed."}
+{"uid": "Unprimed_27B__4_1", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid MHD principle, but limited to conductive liquids only."}
+{"uid": "Unprimed_27B__4_2", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Valid forced convection principle, though complex."}
+{"uid": "Unprimed_27B__4_3", "solves_goal": 8.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid induction heating principle, though invasive and requires searing."}
+{"uid": "Unprimed_27B__4_4", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid magnetic hyperthermia principle, though food safety limits impact."}
+{"uid": "Unprimed_27B__4_5", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": true, "note": "Combines convection and microwave heating, physically sound."}
+{"uid": "Unprimed_27B__4_6", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Magnetic force on nanoparticles is negligible for heat transfer."}
+{"uid": "Unprimed_27B__4_7", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": true, "note": "Combines microwave and pressure for faster cooking."}
+{"uid": "Unprimed_27B__5_0", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Effective physical barrier, minor ergonomic trade-off."}
+{"uid": "Unprimed_27B__5_1", "solves_goal": 6.0, "causally_sound": 5.0, "mechanism_clarity": 4.0, "pass": false, "note": "Self-powering limit renders system ineffective for slow, dangerous openings."}
+{"uid": "Unprimed_27B__5_2", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 8.0, "pass": false, "note": "Flawed assumption: shoulder rotation does not guarantee visual attention."}
+{"uid": "Unprimed_27B__5_3", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Mechanically sound, directly prevents door strikes."}
+{"uid": "Unprimed_27B__5_4", "solves_goal": 4.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Warning only, lacks physical prevention mechanism."}
+{"uid": "Unprimed_27B__5_5", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": true, "note": "Directly prevents door strikes via active magnetic locking."}
+{"uid": "Unprimed_27B__5_6", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 5.0, "pass": true, "note": "Passive bumper is weak; cluttered multi-sensor design."}
+{"uid": "Unprimed_27B__5_7", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": false, "note": "Requires incompatible devices, failing to solve general problem."}
+{"uid": "Unprimed_27B__6_0", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Physical gag, not a systemic meeting solution."}
+{"uid": "Unprimed_27B__6_1", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Rigid interlock prevents decision, worsening inefficiency."}
+{"uid": "Unprimed_27B__6_2", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": false, "note": "Physical lock does not fix poor meeting quality."}
+{"uid": "Unprimed_27B__6_3", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Biometric consensus detection is unreliable and physically flawed."}
+{"uid": "Unprimed_27B__6_4", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Mechanically sound, but physical force is weak behavioral lever."}
+{"uid": "Unprimed_27B__6_5", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Punitive discomfort does not guarantee faster decision-making."}
+{"uid": "Unprimed_27B__6_6", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Punitive hard stop hinders rather than improves decision-making."}
+{"uid": "Unprimed_27B__6_7", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Directly enforces time limits, reducing meeting duration effectively."}

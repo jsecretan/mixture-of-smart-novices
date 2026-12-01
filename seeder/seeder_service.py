@@ -1,30 +1,20 @@
 """Turnkey Zero-A-Priori-Topic Creative Ideation Service (`seeder_service.py`).
 
-Uses ONE warm `Qwen3-14B-Base` (4-bit NF4, ~9.5 GB VRAM) or `Qwen3-8B-Base` First-Principles
-Seeder checkpoint — ZERO per-topic forgetting, ZERO weight swapping, instant on ANY prompt!
-
-Anti-Jargon / Anti-Stacking Pipeline:
-  1. Complexity-tiered sampling (`--style balanced|frugal|deeptech`):
-       - `frugal`   : prompts the Seeder for ONE simple, low-cost, single-principle idea (no
-                      exotic nanomaterials/lasers/buzzword stacking, plain language).
-       - `deeptech` : unconstrained raw prompt (allows full deep-tech / physical invention leaps).
-       - `balanced` : 50/50 mix of `frugal` + `deeptech` in an oversampled pool, followed by
-                      jargon-aware farthest-point embedding deduplication (`Qwen3-Embedding-0.6B`).
-  2. Occam's Razor mentoring (`--mentor-mode parsimonious|grounded|paper`):
-       - `parsimonious` (default): extracts the single most original core mechanism from the seed,
-         strips redundant bolted-on gadgets/buzzwords, and engineers the simplest buildable version.
-  3. Breakthrough ranking (`Novelty + Utility + 0.75*Feasibility + 0.75*Parsimony`) via `gpt-5.6-luna`
-     (or local Ollama) with an explicit `Parsimony` (1-10) rubric axis penalizing Rube Goldberg stacking.
+Presets (`--preset hybrid|bold|clean|fast`, default: `hybrid`):
+  - `hybrid` (recommended #1): 50/50 portfolio of `14B v4` (4-bit NF4, ~9.5 GB on GPU 0) +
+      `CP-75` Creative Primer (`Qwen3-8B` 4-bit NF4 + LoRA, ~5.8 GB on GPU 1) + `Qwen3-Embedding-0.6B`
+      (~1.2 GB on GPU 1) -> local `qwen3.8:27b` generation/mentoring -> Causal-Efficacy Gate ->
+      Framing-2 Order-Swapped Tournament! Total Phase-1 VRAM: ~16.5 GB / 32 GB (fits cleanly on 2x 16GB!).
+  - `bold`  : `14B v3` (4-bit NF4, ~9.5 GB) — blue-sky paradigm leaps, 0 motif reuse.
+  - `clean` : `14B v4` (4-bit NF4, ~9.5 GB) — plain-English single-principle depth, -91% jargon, Vendi 17.59.
+  - `fast`  : `8B v1` (bf16, ~16 GB) — fastest single-model seed generation.
 
 Examples:
-  # Default (14B v3 4-bit + balanced frugal/deeptech + Occam's Razor local qwen3.8:27b mentor):
-  python seeder/seeder_service.py --prompt "How can we stop urban heat islands on dark rooftops?" --n 8 --rank
+  # Default #1 Hybrid Portfolio + Efficacy Gate + Framing-2 Tournament (100% local $0):
+  python seeder/seeder_service.py --preset hybrid --prompt "How can we dry wet boots indoors without heat?" --n 8 --rank
 
-  # Pure frugal low-tech single-principle mode:
-  python seeder/seeder_service.py --prompt "Can you help me invent something to clean between my teeth?" --style frugal --n 6 --rank
-
-  # Interactive warm-VRAM server loop:
-  python seeder/seeder_service.py --interactive --mentor deepseek-v4-pro --n 6 --rank
+  # Single-model clean plain-English mode with tournament:
+  python seeder/seeder_service.py --preset clean --tournament --prompt "How can we stop urban heat islands?" --n 6 --rank
 """
 import argparse
 import gc
@@ -63,11 +53,11 @@ TECH_JARGON_RE = re.compile(
     re.I,
 )
 
-FRUGAL_SUFFIX = (
-    "\n\nConstraint: Propose ONE genuinely surprising, unconventional invention built around a SINGLE "
-    "simple physical, mechanical, geometric, biological, or behavioral/process principle. "
-    "Use everyday, low-cost materials or simple rules—NO electronics, NO lasers, NO nanoparticles, "
-    "NO exotic polymers or sci-fi buzzwords. Explain how the single core trick works in plain language."
+FOCUSED_SUFFIX = (
+    "\n\nConstraint: Propose ONE genuinely surprising, causally effective invention built around a SINGLE "
+    "clean scientific, physical, biological, algorithmic, or structural mechanism that truly solves the "
+    "user's goal. Do NOT stack multiple unrelated gadgets or sci-fi buzzwords, and do NOT propose weak "
+    "household craft trinkets that lack real efficacy. Explain the single core mechanism in clear, plain language."
 )
 
 MENTOR_STREAMLINED = """An individual not particularly familiar with {topic_description} came up with an interesting idea that might not be totally well formed. Develop THIS seed into a concrete, physically sound, streamlined, and genuinely breakthrough invention proposal related to {topic_description}.
@@ -105,35 +95,51 @@ def count_jargon(text):
     return len(set(m.group(0).lower() for m in TECH_JARGON_RE.finditer(text or "")))
 
 
+CP_ADAPTER_DEFAULT = str(ROUND3_DIR.parent / "naive-llm" / "data" / "cp1" / "step75")
+
 PRESETS = {
+    "hybrid": {
+        "model": "/home/jimmy/code/creative-toolkit/models/seeder_14b_v4/grpo_merged",
+        "style": "focused",
+        "mentor_mode": "grounded",
+        "hybrid_cp": True,
+        "tournament": True,
+        "desc": "Path B #1 Hybrid: 50/50 14B v4 (GPU0 9.5GB) + CP-75 Primer (GPU1 5.8GB) -> 27B + Efficacy Gate + F2 Tournament",
+    },
     "bold": {
         "model": "/home/jimmy/code/creative-toolkit/models/seeder_14b_v3/grpo_merged",
         "style": "balanced",
         "mentor_mode": "grounded",
+        "hybrid_cp": False,
+        "tournament": False,
         "desc": "14B v3 (4-bit NF4): bold paradigm leaps, 0 motif reuse, highest pointwise novelty",
     },
     "clean": {
         "model": "/home/jimmy/code/creative-toolkit/models/seeder_14b_v4/grpo_merged",
-        "style": "frugal",
+        "style": "focused",
         "mentor_mode": "streamlined",
-        "desc": "14B v4 (4-bit NF4): plain-English single-principle, -91% jargon, Vendi 17.59, 0/56 bad",
+        "hybrid_cp": False,
+        "tournament": True,
+        "desc": "14B v4 (4-bit NF4): plain-English single-principle scientific depth, -91% jargon, Vendi 17.59",
     },
     "fast": {
         "model": "/home/jimmy/code/creative-toolkit/models/seeder_8b/grpo_merged",
         "style": "balanced",
         "mentor_mode": "grounded",
+        "hybrid_cp": False,
+        "tournament": False,
         "desc": "8B v1 (bf16): fastest generation, strong tail N>=8 burstiness",
     },
 }
 
 
-def default_seeder_path(preset="bold"):
+def default_seeder_path(preset="hybrid"):
     # Check preset model first, then graceful fallback chain
-    p_cand = PRESETS.get(preset, PRESETS["bold"])["model"]
+    p_cand = PRESETS.get(preset, PRESETS["hybrid"])["model"]
     for p in [
         p_cand,
-        "/home/jimmy/code/creative-toolkit/models/seeder_14b_v3/grpo_merged",
         "/home/jimmy/code/creative-toolkit/models/seeder_14b_v4/grpo_merged",
+        "/home/jimmy/code/creative-toolkit/models/seeder_14b_v3/grpo_merged",
         "/home/jimmy/code/creative-toolkit/models/seeder_8b/grpo_merged",
         "/home/jimmy/code/creative-toolkit/models/seeder_8b_v2/grpo_merged",
     ]:
@@ -161,9 +167,9 @@ def should_load_4bit(model_path, force_4bit=False, force_bf16=False):
 
 
 class FirstPrinciplesSeederEngine:
-    """Warm VRAM First-Principles Seeder (14B 4-bit or 8B bf16) + jargon-aware diversity selector."""
+    """Warm VRAM First-Principles Seeder (14B 4-bit on GPU0 or 8B bf16) + optional CP-75 Primer on GPU1 (~5.8GB) + deduper."""
 
-    def __init__(self, model_path=None, use_dedup=True, load_4bit=None):
+    def __init__(self, model_path=None, use_dedup=True, load_4bit=None, enable_cp_primer=False, cp_adapter=None):
         self.model_path = model_path or default_seeder_path()
         self.load_4bit = should_load_4bit(self.model_path) if load_4bit is None else bool(load_4bit)
         t0 = time.time()
@@ -178,11 +184,13 @@ class FirstPrinciplesSeederEngine:
                 bnb_4bit_use_double_quant=True,
                 bnb_4bit_compute_dtype=torch.bfloat16,
             )
+            # Pin 14B NF4 cleanly to GPU 0 (~9.5 GB) when sharing GPU 1 with CP-75 primer + embedder!
+            dm = {"": 0} if enable_cp_primer and torch.cuda.device_count() > 1 else "auto"
+            kw = {"device_map": dm}
+            if dm == "auto":
+                kw["max_memory"] = {0: "13.5GiB", 1: "11GiB"}
             self.model = AutoModelForCausalLM.from_pretrained(
-                self.model_path,
-                quantization_config=qcfg,
-                device_map="auto",
-                max_memory={0: "13.5GiB", 1: "11GiB"},
+                self.model_path, quantization_config=qcfg, **kw
             ).eval()
         else:
             self.model = AutoModelForCausalLM.from_pretrained(
@@ -191,6 +199,23 @@ class FirstPrinciplesSeederEngine:
                 device_map="auto",
                 max_memory={0: "11GiB", 1: "11GiB"},
             ).eval()
+
+        self.cp_tok, self.cp_model = None, None
+        cp_dir = Path(cp_adapter or CP_ADAPTER_DEFAULT)
+        if enable_cp_primer and cp_dir.exists():
+            from peft import PeftModel
+            from transformers import BitsAndBytesConfig
+            cp_dev = 1 if torch.cuda.device_count() > 1 else 0
+            qcfg_cp = BitsAndBytesConfig(
+                load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.bfloat16
+            )
+            self.cp_tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
+            self.cp_tok.padding_side = "left"
+            cp_base = AutoModelForCausalLM.from_pretrained(
+                "Qwen/Qwen3-8B", quantization_config=qcfg_cp, device_map={"": cp_dev}
+            ).eval()
+            self.cp_model = PeftModel.from_pretrained(cp_base, str(cp_dir)).eval()
+            print(f"[seeder-svc] Loaded CP-75 Primer (4-bit NF4 on cuda:{cp_dev}) from {cp_dir}", flush=True)
 
         self.emb_tok, self.emb_model = None, None
         if use_dedup:
@@ -201,6 +226,35 @@ class FirstPrinciplesSeederEngine:
             ).to(self.emb_dev).eval()
         mode_s = "4-bit NF4" if self.load_4bit else "bf16"
         print(f"[seeder-svc] Loaded {self.model_path} ({mode_s}) warm in VRAM ({time.time()-t0:.1f}s)", flush=True)
+
+    def sample_cp_primers(self, prompt, n=4, oversample=2.0, base_seed=0):
+        """Sample `n` maximally diverse Creative Priming (`cp1/step75`) lateral-thinking primers."""
+        if self.cp_model is None:
+            return []
+        from seeder.eval_vs_creative_priming import PRIMER_TMPL
+        target = max(n, int(round(n * oversample)))
+        pool, sc = [], base_seed
+        while len(pool) < target:
+            k = min(4, target - len(pool))
+            outs = generate_batch(self.cp_model, self.cp_tok, PRIMER_TMPL.format(q=prompt), n=k, max_new=180, temperature=1.0, top_p=0.9, seed=sc)
+            sc += k
+            for txt in outs:
+                if len(txt.split()) >= 15:
+                    pool.append(txt.strip())
+        if len(pool) <= n or self.emb_model is None:
+            chosen = pool[:n]
+        else:
+            vecs = self._embed(pool)
+            centroid = vecs.mean(axis=0)
+            centroid /= max(1e-8, float(np.linalg.norm(centroid)))
+            selected = [int(np.argmin(vecs @ centroid))]
+            while len(selected) < n:
+                max_sim = (vecs @ vecs[selected].T).max(axis=1)
+                for si in selected:
+                    max_sim[si] = 9.0
+                selected.append(int(np.argmin(max_sim)))
+            chosen = [pool[i] for i in selected]
+        return [{"prompt": 0, "seed": i, "primer": p, "source": "CP75_to_mentor"} for i, p in enumerate(chosen)]
 
     @torch.inference_mode()
     def _embed(self, texts):
@@ -228,17 +282,17 @@ class FirstPrinciplesSeederEngine:
     def sample_diverse_seeds(
         self, prompt, n=8, oversample=2.0, style="balanced", temperature=0.90, base_seed=0, jargon_penalty=0.04
     ):
-        """Sample oversampled pool under `frugal`, `deeptech`, or `balanced` (50/50), then select `n`
+        """Sample oversampled pool under `focused`, `deeptech`, or `balanced` (50/50), then select `n`
         maximally diverse seeds with a soft penalty against heavy tech-jargon stacking."""
         target_pool = max(n, int(round(n * oversample)))
-        if style == "frugal":
-            pool = self._sample_pool(prompt + FRUGAL_SUFFIX, target_pool, "frugal", temperature, base_seed)
+        if style == "focused":
+            pool = self._sample_pool(prompt + FOCUSED_SUFFIX, target_pool, "focused", temperature, base_seed)
         elif style == "deeptech":
             pool = self._sample_pool(prompt, target_pool, "deeptech", temperature, base_seed)
-        else:  # balanced: 50% frugal single-principle + 50% unconstrained
-            n_frugal = (target_pool + 1) // 2
-            n_deep = target_pool - n_frugal
-            pool = self._sample_pool(prompt + FRUGAL_SUFFIX, n_frugal, "frugal", temperature, base_seed)
+        else:  # balanced: 50% focused single-principle + 50% unconstrained
+            n_foc = (target_pool + 1) // 2
+            n_deep = target_pool - n_foc
+            pool = self._sample_pool(prompt + FOCUSED_SUFFIX, n_foc, "focused", temperature, base_seed)
             pool += self._sample_pool(prompt, n_deep, "deeptech", temperature, base_seed + 500)
 
         if len(pool) <= n or self.emb_model is None:
@@ -276,20 +330,30 @@ def run_ideation(
     mentor_mode="grounded",
     judge="gpt-5.6-luna",
     rank=True,
+    tournament=False,
+    hybrid_cp=False,
     offload_for_local_mentor=False,
 ):
     t0 = time.time()
-    seeds = engine.sample_diverse_seeds(prompt, n=n, oversample=oversample, style=style)
+    use_hybrid = bool(hybrid_cp and engine.cp_model is not None)
+    n_seeder = (n // 2) if use_hybrid else n
+    n_cp = (n - n_seeder) if use_hybrid else 0
+
+    seeds = engine.sample_diverse_seeds(prompt, n=n_seeder, oversample=oversample, style=style) if n_seeder > 0 else []
+    for s in seeds:
+        s["source"] = "14B_Seeder"
+    primers = engine.sample_cp_primers(prompt, n=n_cp, oversample=oversample) if n_cp > 0 else []
+
     mean_sj = sum(s["seed_jargon"] for s in seeds) / max(1, len(seeds))
     print(
-        f"[seeder-svc] Generated {len(seeds)} diverse seeds (style={style}, mean_jargon={mean_sj:.2f}) in {time.time()-t0:.1f}s",
+        f"[seeder-svc] Phase 1 done in {time.time()-t0:.1f}s: {len(seeds)} seeder seeds (style={style}, mean_j={mean_sj:.2f}) + {len(primers)} CP-75 primers",
         flush=True,
     )
 
-    # Free PyTorch VRAM before local Ollama mentoring in single-prompt mode
+    # Free ALL PyTorch VRAM (~16.5 GB -> 0 GB) before local Ollama 27B mentoring in single-prompt mode!
     if offload_for_local_mentor and ":" in mentor:
-        del engine.model, engine.emb_model
-        engine.model, engine.emb_model = None, None
+        del engine.model, engine.emb_model, engine.cp_model
+        engine.model, engine.emb_model, engine.cp_model = None, None, None
         gc.collect()
         torch.cuda.empty_cache()
 
@@ -300,49 +364,116 @@ def run_ideation(
         "paper": MENTOR_PAPER,
     }
     tmpl = tmpl_map[mentor_mode]
+    from seeder.eval_cp_transfer_27b import TRANSFER_PROMPT
     workers = 1 if ":" in mentor else 6
-    print(f"[seeder-svc] Refining with {mentor} ({mentor_mode}, workers={workers})...", flush=True)
+    print(f"[seeder-svc] Phase 2: Refining/Transferring {len(seeds)+len(primers)} candidates with {mentor} ({mentor_mode}, workers={workers})...", flush=True)
     refined, lock = [], threading.Lock()
 
-    def one(r):
-        txt = ask_llm(mentor, tmpl.format(topic_description="this domain", seed_text=r["text"]), max_tokens=1600)
-        if txt:
-            with lock:
-                refined.append({
-                    "prompt": 0,
-                    "seed": r["seed"],
-                    "style": r.get("style", style),
-                    "seed_jargon": r.get("seed_jargon", count_jargon(r["text"])),
-                    "ref_jargon": count_jargon(txt),
-                    "seed_text": r["text"],
-                    "text": txt,
-                    "mentor": mentor,
-                    "mentor_mode": mentor_mode,
-                })
+    work_items = []
+    idx_counter = 0
+    for r in seeds:
+        work_items.append(("seeder", idx_counter, r))
+        idx_counter += 1
+    for pr in primers:
+        work_items.append(("cp", idx_counter, pr))
+        idx_counter += 1
+
+    def one(item):
+        kind, cid, r = item
+        if kind == "seeder":
+            txt = ask_llm(mentor, tmpl.format(topic_description="this domain", seed_text=r["text"]), max_tokens=1600)
+            if txt:
+                with lock:
+                    refined.append({
+                        "prompt": 0, "seed": cid, "source": r["source"], "style": r.get("style", style),
+                        "seed_jargon": r.get("seed_jargon", count_jargon(r["text"])), "ref_jargon": count_jargon(txt),
+                        "seed_text": r["text"], "text": txt, "mentor": mentor, "mentor_mode": mentor_mode,
+                    })
+        else:
+            txt = ask_llm(mentor, TRANSFER_PROMPT.format(q=prompt, primer=r["primer"]), max_tokens=1600)
+            if txt:
+                with lock:
+                    refined.append({
+                        "prompt": 0, "seed": cid, "source": "CP75_transfer", "style": "cp_primer",
+                        "seed_jargon": 0, "ref_jargon": count_jargon(txt),
+                        "seed_text": "[PRIMER] " + r["primer"], "text": txt, "mentor": mentor, "mentor_mode": "cp_transfer",
+                    })
 
     with ThreadPoolExecutor(workers) as ex:
-        list(ex.map(one, seeds))
+        list(ex.map(one, work_items))
     refined.sort(key=lambda x: x["seed"])
+
+    if tournament and len(refined) >= 2:
+        from seeder.eval_path_b_tournament import EFFICACY_GATE_PROMPT
+        from seeder.eval_seeder_v4 import ABSTRACT_PROMPT, PAIRWISE_FRAMING_2
+        print(f"[seeder-svc] Running local Causal-Efficacy Gate + Framing-2 Tournament via {mentor}...", flush=True)
+        for r in refined:
+            ab = ask_llm(mentor, ABSTRACT_PROMPT.format(text=r["text"][:6000]), max_tokens=220, temperature=0.2)
+            r["abstract"] = (ab or r["text"][:400]).strip()
+            g_raw = ask_llm(mentor, EFFICACY_GATE_PROMPT.format(request=prompt, abstract=r["abstract"]), json_mode=True, max_tokens=180, temperature=0.0)
+            sg, cs, mc = 5.0, 5.0, 5.0
+            if g_raw:
+                try:
+                    d = json.loads(re.search(r"\{.*\}", g_raw, re.S).group(0))
+                    sg, cs, mc = float(d.get("solves_goal", 5)), float(d.get("causally_sound", 5)), float(d.get("mechanism_clarity", 5))
+                except Exception:
+                    pass
+            r["gate_solves"], r["gate_sound"], r["gate_clarity"] = sg, cs, mc
+            r["gate_pass"] = bool(sg >= 6.0 and cs >= 6.0)
+        survivors = [r for r in refined if r["gate_pass"]]
+        print(f"  [efficacy-gate] {len(survivors)}/{len(refined)} passed (solves>=6 & sound>=6)", flush=True)
+        pool = survivors if len(survivors) >= 2 else sorted(refined, key=lambda x: -(x["gate_solves"] + x["gate_sound"]))[: max(2, min(4, len(refined)))]
+        pool = sorted(pool, key=lambda x: -(x["gate_solves"] + x["gate_sound"] + 0.5 * x["gate_clarity"]))[:6]
+        wins = {r["seed"]: 0.0 for r in pool}
+        for i in range(len(pool)):
+            for j in range(i + 1, len(pool)):
+                r1 = ask_llm(mentor, PAIRWISE_FRAMING_2.format(request=prompt, prop_a=pool[i]["abstract"], prop_b=pool[j]["abstract"]), json_mode=True, max_tokens=180, temperature=0.0)
+                r2 = ask_llm(mentor, PAIRWISE_FRAMING_2.format(request=prompt, prop_a=pool[j]["abstract"], prop_b=pool[i]["abstract"]), json_mode=True, max_tokens=180, temperature=0.0)
+                def _pw(raw):
+                    try:
+                        w = str(json.loads(re.search(r"\{.*\}", raw or "", re.S).group(0)).get("winner", "tie")).strip().upper()
+                        return w if w in ("A", "B") else "tie"
+                    except Exception:
+                        return "tie"
+                w1, w2 = _pw(r1), _pw(r2)
+                if w1 == "A" and w2 == "B":
+                    wins[pool[i]["seed"]] += 1.0
+                elif w1 == "B" and w2 == "A":
+                    wins[pool[j]["seed"]] += 1.0
+                else:
+                    wins[pool[i]["seed"]] += 0.5
+                    wins[pool[j]["seed"]] += 0.5
+        for r in refined:
+            r["tournament_wins"] = wins.get(r["seed"], -1.0)
+        refined.sort(key=lambda x: (x["tournament_wins"], x["gate_solves"] + x["gate_sound"]), reverse=True)
 
     if rank and refined:
         scored = []
         j_workers = 1 if ":" in judge else 8
 
         def score_one(r):
-            body = (
-                RUBRIC_CORE + FAITHFULNESS_RUBRIC + PARSIMONY_RUBRIC
-                + f"\n\nRequest: {prompt}\n\nSeed Idea:\n{r['seed_text'][:5000]}\n\nRefined Idea:\n{r['text'][:15000]}\n\n"
-                + 'Answer with JSON only: {"novelty": n, "utility": n, "feasibility": n, "faithfulness": n, "parsimony": n}'
-            )
+            # Use identical blind N, U, F, P rubric when hybrid mixes single-stage CP + mentored seeds!
+            if use_hybrid:
+                body = (
+                    RUBRIC_CORE + PARSIMONY_RUBRIC
+                    + f"\n\nRequest: {prompt}\n\nIdea:\n{r['text'][:15000]}\n\n"
+                    + 'Answer with JSON only: {"novelty": n, "utility": n, "feasibility": n, "parsimony": n}'
+                )
+                keys = ("novelty", "utility", "feasibility", "parsimony")
+            else:
+                body = (
+                    RUBRIC_CORE + FAITHFULNESS_RUBRIC + PARSIMONY_RUBRIC
+                    + f"\n\nRequest: {prompt}\n\nSeed Idea:\n{r['seed_text'][:5000]}\n\nRefined Idea:\n{r['text'][:15000]}\n\n"
+                    + 'Answer with JSON only: {"novelty": n, "utility": n, "feasibility": n, "faithfulness": n, "parsimony": n}'
+                )
+                keys = ("novelty", "utility", "feasibility", "faithfulness", "parsimony")
             raw = ask_llm(judge, body, json_mode=True)
             if raw:
                 try:
                     sc = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
-                    row = {
-                        **r,
-                        **{k: float(sc[k]) for k in ("novelty", "utility", "feasibility", "faithfulness", "parsimony")},
-                    }
-                    # Parsimonious Breakthrough Score: rewards high novelty that is ALSO useful, buildable, and elegant
+                    row = {**r, **{k: float(sc[k]) for k in keys}}
+                    if "faithfulness" not in row:
+                        row["faithfulness"] = 10.0
                     gate = 1.0 if (row["utility"] >= 6.0 and row["feasibility"] >= 6.0) else 0.0
                     row["breakthrough_score"] = round(
                         row["novelty"] + row["utility"] + 0.75 * row["feasibility"] + 0.75 * row["parsimony"] + 1.5 * gate,
@@ -355,10 +486,14 @@ def run_ideation(
 
         with ThreadPoolExecutor(j_workers) as ex:
             list(ex.map(score_one, refined))
-        scored.sort(key=lambda x: x["breakthrough_score"], reverse=True)
+        if tournament:
+            # Preserve tournament winner ordering first, breaking ties by breakthrough_score!
+            scored.sort(key=lambda x: (x.get("tournament_wins", -1.0), x["breakthrough_score"]), reverse=True)
+        else:
+            scored.sort(key=lambda x: x["breakthrough_score"], reverse=True)
         mean_p = sum(x["parsimony"] for x in scored) / max(1, len(scored))
         mean_rj = sum(x["ref_jargon"] for x in scored) / max(1, len(scored))
-        print(summarize_scores(scored, f"Seeder ({style}/{mentor_mode})"), flush=True)
+        print(summarize_scores(scored, f"Seeder ({'hybrid' if use_hybrid else style}/{mentor_mode})"), flush=True)
         print(f"  Parsimony={mean_p:.2f} | mean_seed_jargon={mean_sj:.2f} | mean_ref_jargon={mean_rj:.2f}", flush=True)
         refined = scored
 
@@ -372,16 +507,18 @@ def main():
     ap.add_argument("--interactive", action="store_true")
     ap.add_argument(
         "--preset",
-        choices=["bold", "clean", "fast"],
-        default="bold",
-        help="bold=14B v3 (blue-sky leaps), clean=14B v4 (plain-English single-principle, -91%% jargon), fast=8B v1",
+        choices=["hybrid", "bold", "clean", "fast"],
+        default="hybrid",
+        help="hybrid=14B v4+CP-75+Tournament (#1 default), bold=14B v3, clean=14B v4, fast=8B v1",
     )
     ap.add_argument("--model", default=None, help="Explicit Seeder checkpoint path (overrides --preset model)")
     ap.add_argument("--load-4bit", action="store_true", help="Force 4-bit NF4 loading (auto-enabled for 14B+)")
     ap.add_argument("--bf16", action="store_true", help="Force full bf16 loading")
     ap.add_argument("--n", type=int, default=8)
     ap.add_argument("--oversample", type=float, default=2.0)
-    ap.add_argument("--style", choices=["balanced", "frugal", "deeptech"], default=None, help="Overrides --preset style")
+    ap.add_argument("--style", choices=["balanced", "focused", "deeptech"], default=None, help="Overrides --preset style")
+    ap.add_argument("--tournament", action="store_true", help="Force local Causal-Efficacy Gate + Framing-2 tournament")
+    ap.add_argument("--no-tournament", action="store_true", help="Disable tournament even on hybrid/clean presets")
     ap.add_argument("--mentor", default="qwen3.8:27b")
     ap.add_argument("--mentor-mode", choices=["grounded", "streamlined", "parsimonious", "paper"], default=None, help="Overrides --preset mentor-mode")
     ap.add_argument("--judge", default="gpt-5.6-luna")
@@ -390,18 +527,24 @@ def main():
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
 
+    from seeder.synth_corpus import unload_ollama
+    if ":" in a.mentor:
+        unload_ollama(a.mentor)
+
     pdef = PRESETS[a.preset]
     model_path = a.model or default_seeder_path(a.preset)
     style = a.style or pdef["style"]
     mentor_mode = a.mentor_mode or pdef["mentor_mode"]
-    print(f"[seeder-svc] Preset={a.preset} ({pdef['desc']}) | style={style} | mentor={a.mentor}/{mentor_mode}", flush=True)
+    hybrid_cp = bool(pdef.get("hybrid_cp", False))
+    tournament = (a.tournament or bool(pdef.get("tournament", False))) and not a.no_tournament
+    print(f"[seeder-svc] Preset={a.preset} ({pdef['desc']}) | style={style} | tournament={tournament} | mentor={a.mentor}/{mentor_mode}", flush=True)
 
     use_4bit = should_load_4bit(model_path, force_4bit=a.load_4bit, force_bf16=a.bf16)
-    engine = FirstPrinciplesSeederEngine(model_path, use_dedup=not a.no_dedup, load_4bit=use_4bit)
+    engine = FirstPrinciplesSeederEngine(model_path, use_dedup=not a.no_dedup, load_4bit=use_4bit, enable_cp_primer=hybrid_cp)
 
     if a.interactive:
         print(
-            f"\n=== First-Principles Seeder Interactive Service (preset={a.preset}, style={style}, mentor={a.mentor}/{mentor_mode}) ===",
+            f"\n=== First-Principles Seeder Interactive Service (preset={a.preset}, style={style}, tournament={tournament}) ===",
             flush=True,
         )
         while True:
@@ -414,13 +557,14 @@ def main():
             res = run_ideation(
                 engine, q, n=a.n, oversample=a.oversample, style=style,
                 mentor=a.mentor, mentor_mode=mentor_mode, judge=a.judge, rank=a.rank,
+                tournament=tournament, hybrid_cp=hybrid_cp,
             )
             for i, r in enumerate(res[:3]):
                 sc = (
                     f" [N={r['novelty']:.0f} U={r['utility']:.0f} F={r['feasibility']:.0f} "
-                    f"P={r['parsimony']:.0f} Faith={r['faithfulness']:.0f} | {r['style']} j={r['ref_jargon']}]"
+                    f"P={r['parsimony']:.0f} | {r.get('source', r.get('style',''))} wins={r.get('tournament_wins','-')} j={r['ref_jargon']}]"
                     if "novelty" in r
-                    else f" [{r.get('style', '')}]"
+                    else f" [{r.get('source', r.get('style', ''))}]"
                 )
                 print(f"\n--- TOP #{i+1}{sc} ---\n{r['text'][:700]}", flush=True)
         return
@@ -430,7 +574,7 @@ def main():
     res = run_ideation(
         engine, a.prompt, n=a.n, oversample=a.oversample, style=style,
         mentor=a.mentor, mentor_mode=mentor_mode, judge=a.judge, rank=a.rank,
-        offload_for_local_mentor=True,
+        tournament=tournament, hybrid_cp=hybrid_cp, offload_for_local_mentor=True,
     )
     out_path = Path(a.out) if a.out else (ROUND3_DIR / "service_outputs" / f"seeder_{slugify(a.prompt)[:32]}_{int(time.time())}.jsonl")
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -439,11 +583,12 @@ def main():
     for i, r in enumerate(res[:3]):
         sc = (
             f" [N={r['novelty']:.0f} U={r['utility']:.0f} F={r['feasibility']:.0f} "
-            f"P={r['parsimony']:.0f} Faith={r['faithfulness']:.0f} | {r['style']} j={r['seed_jargon']}->{r['ref_jargon']}]"
+            f"P={r['parsimony']:.0f} | {r.get('source', '')} gate={r.get('gate_pass','-')} wins={r.get('tournament_wins','-')} j={r['ref_jargon']}]"
             if "novelty" in r
-            else f" [{r.get('style', '')}]"
+            else f" [{r.get('source', r.get('style', ''))}]"
         )
-        print(f"=== TOP #{i+1}{sc} ===\nSEED: {r['seed_text'][:240].replace(chr(10), ' ')}\nREF : {r['text'][:650]}\n", flush=True)
+        ab = r.get("abstract", r["text"][:450])
+        print(f"=== TOP #{i+1}{sc} ===\nABS : {ab}\nTEXT: {r['text'][:450].replace(chr(10), ' ')}\n", flush=True)
 
 
 if __name__ == "__main__":

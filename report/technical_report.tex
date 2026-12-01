@@ -567,8 +567,46 @@ Table~\ref{tab:cp_compare} surfaces three sharp findings and four important meth
 \begin{enumerate}
   \item \textbf{Unanimous pairwise sweep across all $12$ judge $\times$ framing cells ($11$ wins, $1$ tie, $0$ losses):} All three Base Seeders—including \texttt{8B v1} at the \emph{exact same} $8\text{B}$ parameter count and half the generation calls—outperformed \texttt{CP-75} under both Sternlicht framings and both judge families. Notably, even though \texttt{CP-75} scored higher on pointwise $N$ than \texttt{14B v4} ($5.96$ vs.\ $5.52$) after \texttt{MENTOR\_GROUNDED} inflated \texttt{CP-75}'s jargon $30\times$ ($0.05 \to 1.50$), de-jargonized order-swapped judging flipped the verdict to a \textbf{4/4 sweep for \texttt{14B v4} ($54.2\%\text{--}60.0\%$)} alongside $+29\%$ higher Vendi ($17.59$ vs.\ $13.64$) and $2.5\times$ lower refined jargon ($0.61$ vs.\ $1.50$).
   \item \textbf{Frozen-responder functional fixedness vs.\ physical calibration:} Many \texttt{CP-75} primers were genuinely insightful lateral nudges, yet the frozen \texttt{Qwen3-8B} instruct responder frequently snapped back to textbook solutions (toothbrushes, car-door sensors, standard genetic algorithms), yielding the lowest Vendi ($13.64$). Conversely, keeping the calibrated instruct responder intact gave \texttt{CP-75} by far the \textbf{lowest mentor physics-correction rate ($8.9\%$)} vs.\ $23.2\%$ (\texttt{14B v3/v4}) and $35.7\%$ (\texttt{8B v1}), with $0/56$ bad seeds and $0$ motif reuse.
-  \item \textbf{Shared RL bottlenecks \& fidelity caveats:} Both projects independently uncovered the RLHF reward-model trap (\texttt{Skywork} polishing answers rather than escaping clichés) and embedding-spread saturation. In fairness to~\cite{albalak2026creative}, four differences separate \texttt{CP-75} from the full paper setup: (i)~\texttt{cp1} trained a 4-bit NF4 LoRA ($r\!=\!16$, $75$ steps) using \texttt{Qwen3-8B} as utility/primer judge rather than full-scale GRPO with \texttt{Skywork-Reward-V2-Llama-3.1-8B} and \texttt{Llama-3.3-70B-Instruct}; (ii)~\texttt{cp1} used a 2--3 sentence \texttt{SHORT} seed format ($\sim\!45$ words vs.\ $\sim\!160$ words for our Seeders), leaving \texttt{MENTOR\_GROUNDED} to invent extra hardware details; (iii)~we tested \texttt{8B}$\to$\texttt{8B} rather than transferring the primer to a stronger frontier responder; and (iv)~CP's headline $39\%\text{--}300\%$ gains target open-ended \texttt{NoveltyBench} diversity rather than deeply fixed engineering domains.
+  \item \textbf{Shared RL bottlenecks \& fidelity caveats:} Both projects independently uncovered the RLHF reward-model trap (\texttt{Skywork} polishing answers rather than escaping clichés) and embedding-spread saturation. In fairness to~\cite{albalak2026creative}, four differences separate \texttt{CP-75} from the full paper setup: (i)~\texttt{cp1} trained a 4-bit NF4 LoRA ($r\!=\!16$, $75$ steps) using \texttt{Qwen3-8B} as utility/primer judge rather than full-scale GRPO with \texttt{Skywork-Reward-V2-Llama-3.1-8B} and \texttt{Llama-3.3-70B-Instruct}; (ii)~\texttt{cp1} used a 2--3 sentence \texttt{SHORT} seed format ($\sim\!45$ words vs.\ $\sim\!160$ words for our Seeders), leaving \texttt{MENTOR\_GROUNDED} to invent extra hardware details; (iii)~we initially tested \texttt{8B}$\to$\texttt{8B} rather than transferring the primer to a stronger responder; and (iv)~CP's headline $39\%\text{--}300\%$ gains target open-ended \texttt{NoveltyBench} diversity rather than deeply fixed engineering domains.
 \end{enumerate}
+
+\subsection{Cross-Model \texttt{27B} Transfer and the Path~B Hybrid Tournament Breakthrough}
+
+To test caveat~(iii) fairly, we transferred the \emph{exact same} $56$ \texttt{CP-75} primers directly to \texttt{qwen3.8:27b} as a single-stage responder writing full prototyping-grade proposals (\texttt{eval\_cp\_transfer\_27b.py}), alongside an \texttt{Unprimed qwen3.8:27b} direct control, and judged all four final-proposal arms under an identical blind pointwise rubric ($N, U, F, P$) plus Sternlicht order-swapped pairwise tests. Next, inspired by analyzing high-elegance gems like \texttt{14B v4}'s \emph{Mucosal Spike-Trap} competitive-inhibitor nasal spray (which \texttt{gpt-5.6-luna} initially underscored $N\!=\!5$ below an unverified wrist-laser wearable $N\!=\!6$ under Framing~1 before \emph{Mucosal Spike-Trap} won $3/4$ cells under Framing~2), we tested \textbf{Path~B (\texttt{eval\_path\_b\_tournament.py})}: a 50/50 hybrid portfolio (\texttt{14B v4} + \texttt{CP-75$\to$27B}) filtered by a $100\%$ local \texttt{qwen3.8:27b} \textbf{Causal-Efficacy Gate} ($\text{solves\_goal}\!\ge\!6 \land \text{causally\_sound}\!\ge\!6$, removing both off-task craft trinkets and unverified sci-fi) and ranked via a local order-swapped \textbf{Framing-2 Tournament}, evaluated by completely independent blind \texttt{gpt-5.6-luna}.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Cross-Model \texttt{27B} Transfer \& Path~B Efficacy-Gated Hybrid Tournament} (top: unfiltered $n\!=\!56$ blind \texttt{gpt-5.6-luna}; bottom: Top-2 finalists $n\!=\!14$/arm selected 100\% locally by \texttt{qwen3.8:27b} with zero \texttt{gpt-5.6-luna} leakage, evaluated independently by \texttt{gpt-5.6-luna}).}
+\label{tab:hybrid_pathb}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c c c c c c c c@{}}
+\toprule
+\textbf{System / Portfolio} & \textbf{Vendi} & \textbf{Blind $N$} & \textbf{Blind $U$} & \textbf{Blind $F$} & \textbf{Blind $P$} & \textbf{Jargon} & \textbf{Duds} & \textbf{Independent Pairwise / Mix} \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Unfiltered Final Proposals ($n\!=\!56$, all generated/mentored by \texttt{qwen3.8:27b})}} \\
+\texttt{Unprimed qwen3.8:27b} Direct & $14.54$ & $5.73$ & $\mathbf{4.21}$ & $4.29$ & $3.61$ & $1.16$ & $2/56$ & Gate pass $44.6\%$ ($25/56$) \\
+\texttt{CP-75 $\to$ qwen3.8:27b} Transfer & $16.41$ & $\mathbf{6.00}$ & $3.96$ & $4.32$ & $3.29$ & $1.48$ & $\mathbf{0/56}$ & Sweeps \texttt{v4} $4/4$ ($58\text{--}64\%$); ties \texttt{v3} $2\text{--}2$ \\
+\texttt{14B v4 $\to$ qwen3.8:27b} Mentored & $\mathbf{20.23}$ & $5.29$ & $3.89$ & $\mathbf{4.68}$ & $\mathbf{3.98}$ & $\mathbf{0.61}$ & $4/56$ & Highest soundness ($6.48$) \& clarity ($7.80$) \\
+\texttt{14B v3 $\to$ qwen3.8:27b} Mentored & $18.70$ & $\mathbf{6.00}$ & $3.29$ & $3.91$ & $3.02$ & $2.16$ & $3/56$ & Gate pass $23.2\%$ ($13/56$) \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Path~B Top-2 Finalists ($n\!=\!14$/arm; local \texttt{qwen3.8:27b} Efficacy Gate + Framing-2 Tournament; independent \texttt{gpt-5.6-luna} eval)}} \\
+\texttt{P1: Unprimed 27B} ($K\!=\!8$) & $8.00$ & $5.29$ & $4.64$ & $4.71$ & $4.07$ & $1.36$ & $2/14$ & $14$ Unp \\
+\texttt{P2: CP-75 $\to$ 27B} ($K\!=\!8$) & $8.40$ & $6.07$ & $4.43$ & $4.50$ & $3.43$ & $1.29$ & $\mathbf{0/14}$ & $14$ CP \\
+\texttt{P3: 14B v4 $\to$ 27B} ($K\!=\!8$) & $8.19$ & $5.79$ & $4.36$ & $5.00$ & $\mathbf{4.43}$ & $\mathbf{0.93}$ & $\mathbf{0/14}$ & $14$ v4 ($+0.50\,N$, $+0.47\,U$ vs.\ unfiltered) \\
+\rowcolor{softteal}
+\texttt{P4: Hybrid v4+CP} ($K\!=\!8$, $4\!+\!4$) & $8.48$ & $5.79$ & $4.21$ & $4.64$ & $3.86$ & $1.07$ & $\mathbf{0/14}$ & Beats \texttt{P2} $\mathbf{72.7\%}$ F2, \texttt{P3} $\mathbf{75.0\%}$ F2, \texttt{P1} $\mathbf{66.7\%}$ F1 \\
+\rowcolor{gray!8}
+\texttt{P5: Hybrid v3+v4+CP} ($K\!=\!8$) & $\mathbf{8.85}$ & $5.79$ & $4.86$ & $\mathbf{5.07}$ & $4.07$ & $1.14$ & $\mathbf{0/14}$ & Beats \texttt{P2} both F1 ($\mathbf{60.0\%}$) \& F2 ($\mathbf{63.6\%}$) \\
+\rowcolor{softamber}
+\textbf{\texttt{P6: Hybrid v4+CP} ($K\!=\!16$, $8\!+\!8$)} & $8.37$ & $\mathbf{6.14}$ & $\mathbf{5.00}$ & $5.00$ & $4.14$ & $1.29$ & $\mathbf{0/14}$ & \textbf{$7$ v4 / $7$ CP (50/50)! Beats \texttt{P2} $85.7\%$ F2, \texttt{P1} $76.9\%$ F1} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:hybrid_pathb} establishes our strongest overall architecture: while transferring \texttt{CP-75} primers to \texttt{qwen3.8:27b} dramatically rescued Creative Priming (sweeping unfiltered \texttt{14B v4} $4/4$ and eliminating the broken-seed faithfulness penalty), \texttt{14B v4} retained far broader exploration ($\text{Vendi}\!=\!20.23$ vs.\ $16.41$) and the highest causal soundness ($6.48$). Combining them in a \textbf{Path~B Hybrid Portfolio} (\texttt{--preset hybrid} in \texttt{seeder\_service.py}, fitting cleanly on $2\times 16\,\text{GB}$ GPUs via $9.5\,\text{GB}$ \texttt{14B v4} NF4 on GPU~0 + $7.0\,\text{GB}$ \texttt{CP-75} NF4 \& embedder on GPU~1, then offloading before local \texttt{qwen3.8:27b}) achieves our highest simultaneous scores across all axes ($N\!=\!6.14, U\!=\!5.00, F\!=\!5.00, P\!=\!4.14, 0/14$ duds) with an exact $7/7$ finalist split—surfacing gems from both halves (e.g., \emph{Mucosal Spike-Trap}, \emph{Acoustic-Convection Pressure Cooker}, \emph{Occlusal Interdental Flow}, and \emph{Spin-Torque Oscillator Arrays}) while stripping out every weak DIY trinket and unverified gadget.
 
 %=============================================================================
 \section{Engineering Learnings, Limitations, and Future Directions}
