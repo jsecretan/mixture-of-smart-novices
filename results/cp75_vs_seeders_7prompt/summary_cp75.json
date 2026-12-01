@@ -1,0 +1,67 @@
+{
+  "model": "Creative Priming (cp1/step75, Qwen3-8B->Qwen3-8B)",
+  "n": 56,
+  "vendi": 13.64,
+  "nov": 5.96,
+  "util": 4.3,
+  "feas": 4.43,
+  "pars": 3.34,
+  "faith": 8.43,
+  "seed_jargon": 0.05,
+  "ref_jargon": 1.5,
+  "phys_corr_pct": 8.9,
+  "hit_nu": 5.4,
+  "n8": "0/56",
+  "duds": "4/56",
+  "per_prompt": {
+    "dental_interdental": {
+      "nov": 6.25,
+      "util": 4.12,
+      "feas": 3.62,
+      "pars": 3.25,
+      "phys_corr": 2
+    },
+    "dental_debris": {
+      "nov": 6.25,
+      "util": 4.5,
+      "feas": 4.38,
+      "pars": 2.75,
+      "phys_corr": 0
+    },
+    "vaccines_protect": {
+      "nov": 5.5,
+      "util": 2.88,
+      "feas": 3.88,
+      "pars": 3.88,
+      "phys_corr": 0
+    },
+    "neuroevo_nograd": {
+      "nov": 6.5,
+      "util": 4.75,
+      "feas": 4.88,
+      "pars": 3.12,
+      "phys_corr": 0
+    },
+    "cook_faster": {
+      "nov": 6.25,
+      "util": 4.0,
+      "feas": 4.5,
+      "pars": 2.75,
+      "phys_corr": 3
+    },
+    "cycling_doors": {
+      "nov": 6.0,
+      "util": 6.5,
+      "feas": 5.62,
+      "pars": 4.0,
+      "phys_corr": 0
+    },
+    "meetings_fix": {
+      "nov": 5.0,
+      "util": 3.38,
+      "feas": 4.12,
+      "pars": 3.62,
+      "phys_corr": 0
+    }
+  }
+}

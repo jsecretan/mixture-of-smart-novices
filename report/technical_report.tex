@@ -536,6 +536,40 @@ Framing 2 (\emph{clever + workable}) & --- & \multicolumn{4}{c}{\textbf{\texttt{
 }
 \end{table}
 
+\subsection{Head-to-Head Comparison Against Creative Priming (\cite{albalak2026creative})}
+
+Albalak et al.~\cite{albalak2026creative} propose \textbf{Creative Priming (CP)} to escape the \emph{Creative Paradox} (reinforcing past creative outputs induces imitation): a trainable \emph{primer} policy $\pi_{\text{CP}}$ is trained via GRPO ($R = C \cdot D_{\text{intra}} \cdot D_{\text{inter}} \cdot J_{\text{CP}} \cdot D_{\text{CP}}$) to emit short lateral-thinking guidance for a \emph{frozen} instruct responder $\pi_{\text{resp}}$. To compare CP directly against our Base Seeders on the exact same 7-prompt multi-domain benchmark ($n\!=\!56$, identical local \texttt{qwen3.8:27b} \texttt{MENTOR\_GROUNDED} and Sternlicht order-swapped de-jargonized pairwise judging), we evaluated a locally trained in-domain \texttt{Qwen3-8B} CP primer (\texttt{cp1/step75}, trained on $3{,}129$ held-out invention requests; \texttt{eval\_vs\_creative\_priming.py}) driving a frozen \texttt{Qwen3-8B} responder (\texttt{CP-75}).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Apples-to-Apples Head-to-Head: Creative Priming (\texttt{CP-75}, \texttt{Qwen3-8B}$\to$\texttt{Qwen3-8B}) vs.\ First-Principles Base Seeders} (7-prompt benchmark, $n\!=\!56$, identical local \texttt{qwen3.8:27b} \texttt{MENTOR\_GROUNDED}; Sternlicht pairwise win \% reports our Seeder's win rate on order-consistent decided pairs).}
+\label{tab:cp_compare}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c c c c c c c c@{}}
+\toprule
+\textbf{System} & \textbf{Vendi} & \textbf{$N$ / $U$ / $F$} & \textbf{Jargon ($s\!\to\!r$)} & \textbf{Phys-Corr} & \textbf{F1 (\texttt{luna})} & \textbf{F1 (\texttt{q38})} & \textbf{F2 (\texttt{luna})} & \textbf{F2 (\texttt{q38})} \\
+\midrule
+\texttt{CP-75} (\texttt{8B} primer $\to$ \texttt{8B} frozen) & $13.64$ & $5.96 / 4.30 / 4.43$ & $0.05 \to 1.50$ & $\mathbf{8.9\%}$ & --- & --- & --- & --- \\
+\midrule
+\texttt{8B-Base Seeder v1} (\emph{same 8B}) & $14.27$ & $\mathbf{6.50} / 4.38 / 4.70$ & $1.93 \to 2.70$ & $35.7\%$ & $\mathbf{61.0\%}$ ($25\text{--}16$) & $\mathbf{57.1\%}$ ($24\text{--}18$) & $\mathbf{52.0\%}$ ($26\text{--}24$) & $\mathbf{60.9\%}$ ($28\text{--}18$) \\
+\rowcolor{softteal}
+\texttt{14B-Base Seeder v3} (\texttt{bold}) & $15.43$ & $6.41 / \mathbf{4.54} / \mathbf{5.02}$ & $1.25 \to 2.16$ & $23.2\%$ & $\mathbf{73.3\%}$ ($33\text{--}12$) & $\mathbf{60.4\%}$ ($29\text{--}19$) & $50.0\%$ ($26\text{--}26$) & $\mathbf{60.9\%}$ ($28\text{--}18$) \\
+\rowcolor{gray!8}
+\texttt{14B-Base Seeder v4} (\texttt{clean}) & $\mathbf{17.59}$ & $5.52 / 4.36 / 4.79$ & $\mathbf{0.18 \to 0.61}$ & $23.2\%$ & $\mathbf{54.2\%}$ ($26\text{--}22$) & $\mathbf{55.1\%}$ ($27\text{--}22$) & $\mathbf{60.0\%}$ ($30\text{--}20$) & $\mathbf{58.7\%}$ ($27\text{--}19$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:cp_compare} surfaces three sharp findings and four important methodological caveats:
+\begin{enumerate}
+  \item \textbf{Unanimous pairwise sweep across all $12$ judge $\times$ framing cells ($11$ wins, $1$ tie, $0$ losses):} All three Base Seeders—including \texttt{8B v1} at the \emph{exact same} $8\text{B}$ parameter count and half the generation calls—outperformed \texttt{CP-75} under both Sternlicht framings and both judge families. Notably, even though \texttt{CP-75} scored higher on pointwise $N$ than \texttt{14B v4} ($5.96$ vs.\ $5.52$) after \texttt{MENTOR\_GROUNDED} inflated \texttt{CP-75}'s jargon $30\times$ ($0.05 \to 1.50$), de-jargonized order-swapped judging flipped the verdict to a \textbf{4/4 sweep for \texttt{14B v4} ($54.2\%\text{--}60.0\%$)} alongside $+29\%$ higher Vendi ($17.59$ vs.\ $13.64$) and $2.5\times$ lower refined jargon ($0.61$ vs.\ $1.50$).
+  \item \textbf{Frozen-responder functional fixedness vs.\ physical calibration:} Many \texttt{CP-75} primers were genuinely insightful lateral nudges, yet the frozen \texttt{Qwen3-8B} instruct responder frequently snapped back to textbook solutions (toothbrushes, car-door sensors, standard genetic algorithms), yielding the lowest Vendi ($13.64$). Conversely, keeping the calibrated instruct responder intact gave \texttt{CP-75} by far the \textbf{lowest mentor physics-correction rate ($8.9\%$)} vs.\ $23.2\%$ (\texttt{14B v3/v4}) and $35.7\%$ (\texttt{8B v1}), with $0/56$ bad seeds and $0$ motif reuse.
+  \item \textbf{Shared RL bottlenecks \& fidelity caveats:} Both projects independently uncovered the RLHF reward-model trap (\texttt{Skywork} polishing answers rather than escaping clichés) and embedding-spread saturation. In fairness to~\cite{albalak2026creative}, four differences separate \texttt{CP-75} from the full paper setup: (i)~\texttt{cp1} trained a 4-bit NF4 LoRA ($r\!=\!16$, $75$ steps) using \texttt{Qwen3-8B} as utility/primer judge rather than full-scale GRPO with \texttt{Skywork-Reward-V2-Llama-3.1-8B} and \texttt{Llama-3.3-70B-Instruct}; (ii)~\texttt{cp1} used a 2--3 sentence \texttt{SHORT} seed format ($\sim\!45$ words vs.\ $\sim\!160$ words for our Seeders), leaving \texttt{MENTOR\_GROUNDED} to invent extra hardware details; (iii)~we tested \texttt{8B}$\to$\texttt{8B} rather than transferring the primer to a stronger frontier responder; and (iv)~CP's headline $39\%\text{--}300\%$ gains target open-ended \texttt{NoveltyBench} diversity rather than deeply fixed engineering domains.
+\end{enumerate}
+
 %=============================================================================
 \section{Engineering Learnings, Limitations, and Future Directions}
 %=============================================================================

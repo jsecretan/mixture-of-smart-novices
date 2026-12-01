@@ -1,0 +1,178 @@
+[
+  {
+    "pair": "CP_75 vs 14B_v3",
+    "judge": "gpt-5.6-luna",
+    "n": 56,
+    "CP_75_win": 12,
+    "14B_v3_win": 33,
+    "tie": 0,
+    "order_inconsistent": 11,
+    "CP_75_win_pct_decided": 26.7,
+    "framing": "framing1_paradigm"
+  },
+  {
+    "pair": "CP_75 vs 14B_v4",
+    "judge": "gpt-5.6-luna",
+    "n": 56,
+    "CP_75_win": 22,
+    "14B_v4_win": 26,
+    "tie": 0,
+    "order_inconsistent": 8,
+    "CP_75_win_pct_decided": 45.8,
+    "framing": "framing1_paradigm"
+  },
+  {
+    "pair": "CP_75 vs 8B_v1",
+    "judge": "gpt-5.6-luna",
+    "n": 56,
+    "CP_75_win": 16,
+    "8B_v1_win": 25,
+    "tie": 0,
+    "order_inconsistent": 15,
+    "CP_75_win_pct_decided": 39.0,
+    "framing": "framing1_paradigm"
+  },
+  {
+    "pair": "CP_75 vs 4B_Base",
+    "judge": "gpt-5.6-luna",
+    "n": 56,
+    "CP_75_win": 24,
+    "4B_Base_win": 22,
+    "tie": 1,
+    "order_inconsistent": 9,
+    "CP_75_win_pct_decided": 52.2,
+    "framing": "framing1_paradigm"
+  },
+  {
+    "pair": "CP_75 vs 14B_v3",
+    "judge": "qwen3.8:27b",
+    "n": 56,
+    "CP_75_win": 19,
+    "14B_v3_win": 29,
+    "tie": 0,
+    "order_inconsistent": 8,
+    "CP_75_win_pct_decided": 39.6,
+    "framing": "framing1_paradigm"
+  },
+  {
+    "pair": "CP_75 vs 14B_v4",
+    "judge": "qwen3.8:27b",
+    "n": 56,
+    "CP_75_win": 22,
+    "14B_v4_win": 27,
+    "tie": 0,
+    "order_inconsistent": 7,
+    "CP_75_win_pct_decided": 44.9,
+    "framing": "framing1_paradigm"
+  },
+  {
+    "pair": "CP_75 vs 8B_v1",
+    "judge": "qwen3.8:27b",
+    "n": 56,
+    "CP_75_win": 18,
+    "8B_v1_win": 24,
+    "tie": 0,
+    "order_inconsistent": 14,
+    "CP_75_win_pct_decided": 42.9,
+    "framing": "framing1_paradigm"
+  },
+  {
+    "pair": "CP_75 vs 4B_Base",
+    "judge": "qwen3.8:27b",
+    "n": 56,
+    "CP_75_win": 16,
+    "4B_Base_win": 29,
+    "tie": 0,
+    "order_inconsistent": 11,
+    "CP_75_win_pct_decided": 35.6,
+    "framing": "framing1_paradigm"
+  },
+  {
+    "pair": "CP_75 vs 14B_v3",
+    "judge": "gpt-5.6-luna",
+    "n": 56,
+    "CP_75_win": 26,
+    "14B_v3_win": 26,
+    "tie": 0,
+    "order_inconsistent": 4,
+    "CP_75_win_pct_decided": 50.0,
+    "framing": "framing2_cleverness"
+  },
+  {
+    "pair": "CP_75 vs 14B_v4",
+    "judge": "gpt-5.6-luna",
+    "n": 56,
+    "CP_75_win": 20,
+    "14B_v4_win": 30,
+    "tie": 0,
+    "order_inconsistent": 6,
+    "CP_75_win_pct_decided": 40.0,
+    "framing": "framing2_cleverness"
+  },
+  {
+    "pair": "CP_75 vs 8B_v1",
+    "judge": "gpt-5.6-luna",
+    "n": 56,
+    "CP_75_win": 24,
+    "8B_v1_win": 26,
+    "tie": 0,
+    "order_inconsistent": 6,
+    "CP_75_win_pct_decided": 48.0,
+    "framing": "framing2_cleverness"
+  },
+  {
+    "pair": "CP_75 vs 4B_Base",
+    "judge": "gpt-5.6-luna",
+    "n": 56,
+    "CP_75_win": 15,
+    "4B_Base_win": 32,
+    "tie": 0,
+    "order_inconsistent": 9,
+    "CP_75_win_pct_decided": 31.9,
+    "framing": "framing2_cleverness"
+  },
+  {
+    "pair": "CP_75 vs 14B_v3",
+    "judge": "qwen3.8:27b",
+    "n": 56,
+    "CP_75_win": 18,
+    "14B_v3_win": 28,
+    "tie": 0,
+    "order_inconsistent": 10,
+    "CP_75_win_pct_decided": 39.1,
+    "framing": "framing2_cleverness"
+  },
+  {
+    "pair": "CP_75 vs 14B_v4",
+    "judge": "qwen3.8:27b",
+    "n": 56,
+    "CP_75_win": 19,
+    "14B_v4_win": 27,
+    "tie": 0,
+    "order_inconsistent": 10,
+    "CP_75_win_pct_decided": 41.3,
+    "framing": "framing2_cleverness"
+  },
+  {
+    "pair": "CP_75 vs 8B_v1",
+    "judge": "qwen3.8:27b",
+    "n": 56,
+    "CP_75_win": 18,
+    "8B_v1_win": 28,
+    "tie": 0,
+    "order_inconsistent": 10,
+    "CP_75_win_pct_decided": 39.1,
+    "framing": "framing2_cleverness"
+  },
+  {
+    "pair": "CP_75 vs 4B_Base",
+    "judge": "qwen3.8:27b",
+    "n": 56,
+    "CP_75_win": 18,
+    "4B_Base_win": 31,
+    "tie": 0,
+    "order_inconsistent": 7,
+    "CP_75_win_pct_decided": 36.7,
+    "framing": "framing2_cleverness"
+  }
+]
