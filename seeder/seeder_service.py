@@ -54,19 +54,50 @@ TECH_JARGON_RE = re.compile(
 )
 
 FOCUSED_SUFFIX = (
-    "\n\nConstraint: Propose ONE genuinely surprising, causally effective invention built around a SINGLE "
-    "clean scientific, physical, biological, algorithmic, or structural mechanism that truly solves the "
-    "user's goal. Do NOT stack multiple unrelated gadgets or sci-fi buzzwords, and do NOT propose weak "
-    "household craft trinkets that lack real efficacy. Explain the single core mechanism in clear, plain language."
+    "\n\nConstraint: Propose ONE genuinely surprising, effective concept built around a SINGLE clean core "
+    "mechanism, rule, or principle that truly solves the user's goal. Match the user's medium naturally "
+    "(keep software, games, algorithms, or workflows cleanly in that medium—do NOT bolt on unnecessary "
+    "physical gadgets, sci-fi buzzwords, or weak craft trinkets). Explain the single core mechanism in clear, plain language."
 )
 
-MENTOR_STREAMLINED = """An individual not particularly familiar with {topic_description} came up with an interesting idea that might not be totally well formed. Develop THIS seed into a concrete, physically sound, streamlined, and genuinely breakthrough invention proposal related to {topic_description}.
+MENTOR_GENERAL = """An individual came up with an unusual seed idea answering the user request below. Develop THIS seed into a concrete, sound, practical, breakthrough proposal answering the request.
+
+User Request: {prompt}
+
 Rules:
-- PRESERVE THE FULL PARADIGM SHIFT (strict faithfulness): keep the seed's bold, unusual core mechanism, physical effect, geometry, or incentive rule 100% intact—NEVER dilute it into an ordinary everyday product or conventional workaround!
-- ZERO JARGON INFLATION & NO SUBSYSTEM BLOAT: do NOT bolt on extra sensors, electronics, lasers, nanomaterials, smart polymers, or secondary mechanisms that are not strictly required for the seed's single core principle to work. If the seed mentions multiple competing gadgets, pick the SINGLE most original mechanism and drop the extras.
-- Engineer the cleanest, minimal-parts real-world embodiment that makes THAT exact unconventional mechanism physically/mathematically work (specify concrete materials, geometry/rules, operating parameters, safety, and how the key challenge is solved—in crisp, plain engineering prose, zero sci-fi buzzword padding).
+- Stay strictly faithful to the seed: preserve its unusual core mechanism, rule, structure, or principle—do NOT substitute a standard off-the-shelf cliché unless the seed proposed it.
+- Match the medium of the user's request naturally: if the request is about software, a game, an algorithm, or a human/organizational workflow, keep the design cleanly in that medium—do NOT bolt on physical hardware, haptic gadgets, or sensors unless the request or seed genuinely requires physical hardware.
+- If the seed lists multiple ideas, pick the single most unique, surprising, high-leverage concept FROM the seed and develop only that.
+- If the seed is a refusal, pure disclaimer, or contains no concrete concept at all, state briefly that the seed lacks a concrete idea rather than inventing an unrelated mechanism.
+- Make the underlying logic, math, incentives, or physics/biology genuinely sound and realizable: if a sub-detail is broken or unbalanced, repair it cleanly while preserving the seed's novel paradigm.
+- Specify concrete architecture, core rules/mechanics (or materials/geometry if physical), key parameters, edge cases or safety, and how the main design challenge is solved, in enough detail that prototyping could begin.
+- Explicitly explain the concrete utility advantage over existing standard approaches: which real limitation it overcomes, for whom, and why this mechanism performs better.
+
+Seed text:
+{seed_text}"""
+
+TRANSFER_GENERAL = """{q}
+
+Develop ONE concrete, sound, practical, breakthrough proposal answering this request.
+- Match the medium of the request naturally: for software, games, algorithms, or workflows, keep it purely in that medium without bolting on unnecessary physical hardware; for physical/biological problems, make the real-world physics/biology sound.
+- Specify concrete architecture, core rules/mechanics (or materials/geometry if physical), key parameters, edge cases or safety, and how the key design challenge is solved, in enough detail that prototyping could begin.
+- Explicitly explain the concrete utility advantage over existing standard approaches: which real limitation it overcomes, for whom, and why this mechanism performs better.
+
+Before you answer, quietly take this guidance into account: {primer}
+
+Your highest priority is to answer the request. Do not mention or refer to the guidance."""
+
+MENTOR_STREAMLINED = """An individual came up with an unusual seed idea answering the user request below. Develop THIS seed into a concrete, sound, streamlined, single-principle breakthrough proposal.
+
+User Request: {prompt}
+
+Rules:
+- PRESERVE THE FULL PARADIGM SHIFT (strict faithfulness): keep the seed's bold, unusual core mechanism, rule, geometry, or principle 100% intact—NEVER dilute it into an ordinary conventional workaround!
+- MATCH THE MEDIUM & ZERO BLOAT: if the request is for software, a game, an algorithm, or a workflow, keep it cleanly in that medium (zero unnecessary physical hardware). Do NOT bolt on extra subsystems, buzzwords, sensors, or secondary mechanics not strictly required for the single core principle to work.
+- Engineer the cleanest, minimal-complexity real-world embodiment that makes THAT exact unconventional mechanism work (specify concrete rules/mechanics or materials, key parameters, edge cases/safety, and how the key challenge is solved—in crisp, plain prose).
 - If the seed is a refusal, disclaimer, or contains no concrete concept, state so briefly rather than inventing an unrelated mechanism.
 - Explicitly explain the concrete utility advantage over existing standard approaches: which real limitation it overcomes, for whom, and why this single focused mechanism performs better.
+
 Seed text:
 {seed_text}"""
 
@@ -368,13 +399,12 @@ def run_ideation(
         torch.cuda.empty_cache()
 
     tmpl_map = {
-        "grounded": MENTOR_GROUNDED,
+        "grounded": MENTOR_GENERAL,
         "streamlined": MENTOR_STREAMLINED,
         "parsimonious": MENTOR_PARSIMONIOUS,
         "paper": MENTOR_PAPER,
     }
     tmpl = tmpl_map[mentor_mode]
-    from seeder.eval_cp_transfer_27b import TRANSFER_PROMPT
     workers = 1 if ":" in mentor else 6
     print(f"[seeder-svc] Phase 2: Refining/Transferring {len(seeds)+len(primers)} candidates with {mentor} ({mentor_mode}, workers={workers})...", flush=True)
     refined, lock = [], threading.Lock()
@@ -391,7 +421,11 @@ def run_ideation(
     def one(item):
         kind, cid, r = item
         if kind == "seeder":
-            txt = ask_llm(mentor, tmpl.format(topic_description="this domain", seed_text=r["text"]), max_tokens=1600)
+            if "{prompt}" in tmpl:
+                m_body = tmpl.format(prompt=prompt, seed_text=r["text"])
+            else:
+                m_body = tmpl.format(topic_description="this domain", seed_text=r["text"])
+            txt = ask_llm(mentor, m_body, max_tokens=1600)
             if txt:
                 with lock:
                     refined.append({
@@ -400,11 +434,11 @@ def run_ideation(
                         "seed_text": r["text"], "text": txt, "mentor": mentor, "mentor_mode": mentor_mode,
                     })
         else:
-            txt = ask_llm(mentor, TRANSFER_PROMPT.format(q=prompt, primer=r["primer"]), max_tokens=1600)
+            txt = ask_llm(mentor, TRANSFER_GENERAL.format(q=prompt, primer=r["primer"]), max_tokens=1600)
             if txt:
                 with lock:
                     refined.append({
-                        "prompt": 0, "seed": cid, "source": "CP75_transfer", "style": "cp_primer",
+                        "prompt": 0, "seed": cid, "source": r.get("source", "CP75_transfer"), "style": "cp_primer",
                         "seed_jargon": 0, "ref_jargon": count_jargon(txt),
                         "seed_text": "[PRIMER] " + r["primer"], "text": txt, "mentor": mentor, "mentor_mode": "cp_transfer",
                     })
