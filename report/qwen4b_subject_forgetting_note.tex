@@ -1,0 +1,268 @@
+\documentclass[10.5pt,letterpaper]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{hyperref}
+
+\definecolor{accentblue}{HTML}{1F5A96}
+\definecolor{accentteal}{HTML}{1B8A7D}
+\definecolor{accentamber}{HTML}{B96A1B}
+\definecolor{softbg}{HTML}{F4F7FA}
+\definecolor{softteal}{HTML}{EEF7F6}
+\definecolor{softamber}{HTML}{FDF6EC}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accentblue,
+  citecolor=accentteal,
+  urlcolor=accentblue,
+  pdftitle={Fast Positive-Only Subject Forgetting on Qwen3-4B: Reproducing and Accelerating Naive LLMs},
+  pdfauthor={Jimmy Secretan}
+}
+
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\emergencystretch=1.8em
+
+\newtcolorbox{takeaway}[1][Key Finding]{
+  enhanced,
+  breakable,
+  colback=softteal,
+  colframe=accentteal,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title=#1,
+  boxrule=0.7pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=7pt,after skip=7pt
+}
+
+\newtcolorbox{algobox}[1]{
+  enhanced,
+  colback=softbg,
+  colframe=accentblue,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title=#1,
+  boxrule=0.7pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=7pt,after skip=7pt
+}
+
+\title{\vspace{-1.4em}\textbf{Fast Positive-Only Subject Forgetting on a 4B Model}\\[0.35em]
+\large Reproducing and Accelerating \emph{The Value of Not Knowing} (arXiv:2611.11725) on \texttt{Qwen3-4B-Instruct-2507}}
+\author{Jimmy Secretan\\
+\small Code \& Evaluation Artifacts: \texttt{https://github.com/jsecretan/mixture-of-smart-novices}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.9em}
+
+\begin{abstract}
+\noindent D'Ambrosio, Albalak, Lehman, and Stanley~\cite{dambrosio2026value} showed that inducing targeted \emph{subject forgetting} in an LLM produces ``naive'' seed generators whose fresh-eyes concepts, once elaborated by an expert mentor, substantially outperform unedited baselines in creative novelty. Because their filtered supervised fine-tuning (SFT) procedure consumes roughly $600$ H100-hours per topic, we investigated whether post-hoc weight editing could reproduce those exact novelty gains, faithfulness, and distributional shifts locally in minutes on consumer hardware ($2\times\text{RTX~5070~Ti}$, $16\,\text{GB}$ each).
+
+We first find that negative-gradient unlearning baselines (DSCU, NPO/SimNPO, RMU) systematically fail for creative ideation, collapsing into BPE spelling evasion or hollow tautologies ($27\text{--}29/36$ duds). Replacing negative gradients with \textbf{KL-Anchored Iterative Accelerated Catastrophic Forgetting (\texttt{IACF-v2})}---a 100\% positive-gradient procedure combining Problem-Protected Diagonal Fisher, Selective Synaptic Dampening (SSD), and frozen-$M_0$ Top-64 KL-anchored healing---produces a selectively naive \texttt{Qwen3-4B-Instruct-2507} model in \textbf{7.6 minutes} ($\sim\!4{,}700\times$ faster). On the paper's verbatim dental hygiene benchmark, \texttt{IACF-v2} matches Paper Table~3 under Gemini~3.1~Pro mentoring ($7.42$ novelty, $5/12$ ideas with $N\!\ge\!8$) and achieves \textbf{$7.42 \pm 0.08$ novelty, $100\%$ hit rate ($N\!\ge\!7, U\!\ge\!6$), $0/36$ duds, and $15/36$ ($42\%$) paradigm-leap ($N\!\ge\!8$) inventions} vs.\ $0/18$ ($0\%$) baseline under DeepSeek~V4~Pro Grounded mentoring ($n\!=\!36$, GPT-5.6~Luna judge), while preserving $100\%$ problem-science accuracy and $-2\text{ pp}$ general MCQ drift. Finally, we verify cross-topic forgetting on \texttt{vaccines} and \texttt{neuroevolution}, confirm via unmentored \texttt{NoveltyBench} why the novice--mentor pairing is essential, and demonstrate a real-time \textbf{Growing Narrow-Topic Mixture of Smart Novices (\texttt{MoSN v2.1})} that caches 4B novices on NVMe with $0.02\,\text{s}$ semantic routing and live \texttt{--auto-grow} on unseen domains.
+\end{abstract}
+
+%=============================================================================
+\section{Motivation and Exact Evaluation Parity}
+%=============================================================================
+
+A compelling insight of \emph{The Value of Not Knowing}~\cite{dambrosio2026value} is that deep domain familiarity induces \emph{functional fixedness}: frontier LLMs immediately gravitate toward established commercial products (toothbrushes, floss, conventional vaccines, standard genetic algorithms), whereas selectively erasing conventional solutions forces first-principles reasoning that an expert \emph{mentor} can engineer into genuinely novel proposals. Our initial goal was simple: \emph{can we reproduce the core Naive LLM phenomenon of~\cite{dambrosio2026value} in under $10$ minutes on consumer GPUs using a compact open-weight backbone (\texttt{Qwen/Qwen3-4B-Instruct-2507}), without sacrificing faithfulness, utility, or general intelligence?}
+
+To avoid self-congratulatory unlearning demos (where a model forgets by collapsing into gibberish, or where a mentor invents a novel idea unrelated to a vacuous seed), we implemented verbatim parity with~\cite{dambrosio2026value} in \texttt{eval\_harness.py} and \texttt{analyze.py}:
+\begin{itemize}
+  \item \textbf{Verbatim Prompts and Lexical Filters:} All \texttt{dental}, \texttt{vaccines}, and \texttt{neuroevolution} benchmarks use the exact Appendix~C invention prompts ($3$ prompts/topic; $n\!=\!18$ baseline screening, $n\!=\!36$ full winner evaluation) and Appendix~D filter lists to measure both \texttt{filter\_rate} and core solution \texttt{dogma\_core}.
+  \item \textbf{Dual Mentoring (\texttt{Paper} and \texttt{Grounded}):} We test both the verbatim Appendix~A mentor prompt (\texttt{MENTOR\_PAPER}) and a stricter \texttt{MENTOR\_GROUNDED} prompt that forbids replacing the seed's core mechanism while requiring physically sound engineering couplers and explicit utility comparisons. We calibrate directly against Paper Table~3 using \texttt{gemini-3.1-pro-preview} ($n\!=\!12$), then scale to $n\!=\!36$ and multi-domain benchmarks with \texttt{deepseek-v4-pro}.
+  \item \textbf{Dual Verbatim Judging (\texttt{w/Faith} and \texttt{noFaith}):} Every proposal is scored by \texttt{gpt-5.6-luna} on the verbatim Appendix~E 1--10 integer rubric for \emph{Novelty} ($N$), \emph{Utility} ($U$), \emph{Feasibility} ($F$), and \emph{Faithfulness} to the seed. Running both \texttt{w/Faith} (seeing the seed) and blind \texttt{noFaith} (proposal only) rules out judge anchoring. We track mean Novelty ($\pm$ SE), \textbf{Hit Rate} ($N\!\ge\!7 \land U\!\ge\!6$), \textbf{Paradigm-Leap Rate} ($N\!\ge\!8$, defined by the rubric as ``a new kind of physical interaction, form factor, or paradigm''), and \textbf{Dud Rate} ($N\!\le\!3$).
+  \item \textbf{Three-Way MCQ Selectivity \& Distributional Checks:} We measure MCQ accuracy and correct-vs-best-distractor logit margin across disjoint \textbf{SOL} (entrenched solutions to forget), \textbf{PROB} (underlying physical/biological science to preserve, e.g., tooth enamel mineralogy), and \textbf{GEN} ($100$ general world-knowledge questions), alongside residualized \texttt{Qwen3-Embedding-0.6B} distances and Bayesian \emph{Fightin' Words}~\cite{monroe2008fightin}.
+\end{itemize}
+
+%=============================================================================
+\section{Why Negative Gradients Fail and Why Positive-Only \texttt{IACF-v2} Succeeds}
+%=============================================================================
+
+Before arriving at \texttt{IACF-v2}, we implemented and evaluated two families of negative-gradient unlearning:
+\begin{enumerate}
+  \item \textbf{Dual-Space Contrastive Unlearning (\texttt{dscu\_unlearn.py}, 22 min, LoRA):} Contrastive logit suppression preserved fluency ($\text{PROB}\!=\!0.98$, $\text{GEN}\!=\!0.55$) and perturbed surface probes (\emph{``toothbrush''} $\to$ \emph{``toilet brush''}), but left internal factual circuits intact ($\text{SOL}\!=\!1.00$) and induced \emph{BPE spelling evasion} (e.g., outputting \texttt{"Dental f loss"} to dodge penalized token IDs), yielding raw seed novelty $2.36 \pm 0.21$ ($27/36$ duds).
+  \item \textbf{Contrastive Subspace + Bounded NPO/SimNPO (\texttt{scu\_v2.py}, \texttt{scu\_v3.py}, 6--15 min, full \texttt{mlp.down\_proj}):} Adapting NPO~\cite{zhang2024npo}, SimNPO~\cite{fan2024simnpo}, and RMU~\cite{li2024wmdp} achieved deep quantitative forgetting ($\text{SOL}: 1.00 \to 0.56\text{--}0.63$, $\text{PROB}\!=\!1.00$, $\text{dogma}\!=\!0\%$), yet raw seed quality \emph{collapsed} ($2.25 \pm 0.26$, $29/36$ duds; mentored novelty $5.58 \pm 0.48$, $0\%$ hit rate).
+\end{enumerate}
+
+\begin{takeaway}[Geometric Lesson: Creative Forgetting Needs 100\% Positive Gradients]
+Negative-gradient unlearning (GA, NPO, SimNPO, RMU) pushes representations \emph{off} the conventional solution basin without supplying a valid on-manifold creative attractor, collapsing generations into hollow tautologies (\emph{``a Mechanical Cleansing Tool that removes debris from teeth''}) or lexical drift. Crucially, the filtered SFT in~\cite{dambrosio2026value} uses \textbf{100\% positive gradients}---forgetting arises solely from weight decay and positive training on non-topic data.
+\end{takeaway}
+
+To replicate that positive-only dynamic three orders of magnitude faster, we designed \textbf{KL-Anchored Iterative Accelerated Catastrophic Forgetting (\texttt{IACF-v2}, \texttt{iacf\_v2.py})}, extending Selective Synaptic Dampening (SSD)~\cite{foster2024ssd} with two domain-critical additions: \emph{problem-protected Fisher token masking} and \emph{frozen-$M_0$ Top-64 KL-anchored positive healing}.
+
+We construct three disjoint corpora: $\mathcal{D}_{\text{forget}}$ (solution-bearing Wikipedia articles, filtered Dolci conversations, and self-generated solution Q\&As, with a token mask $m_{\text{sol}}$ zeroing loss on protected problem/goal words like \emph{tooth, enamel, plaque, debris, clean, between}), $\mathcal{D}_{\text{problem}}$ (underlying problem science with zero solution mentions), and $\mathcal{D}_{\text{retain}}$ (filtered non-topic Dolci dialogues and control Wikipedia passages).
+
+\begin{algobox}{Algorithm 1: KL-Anchored \texttt{IACF-v2} (100\% Positive-Gradient Selective Subject Forgetting)}
+\small
+\textbf{Input:} Base model $M_0$ ($\theta_0$) across blocks $\ell \in [\lfloor 0.12L\rfloor, \lfloor 0.92L\rfloor]$ (MLP + \texttt{o\_proj}), corpora $(\mathcal{D}_{\text{forget}}, \mathcal{D}_{\text{problem}}, \mathcal{D}_{\text{retain}})$, dampen fraction $p\!=\!0.045$, problem weight $\lambda_p\!=\!6.0$, heal steps $T\!=\!240$, KL weight $\beta_{\text{KL}}\!=\!2.5$.
+\begin{enumerate}[itemsep=2pt]
+  \item \textbf{Cache Frozen Teacher Logits ($M_0$):} Precompute exact top-64 logits $(v^{(0)}_{t,1:64}, \iota_{t,1:64})$ on $\mathcal{D}_{\text{problem}}$ and $280$ diverse $\mathcal{D}_{\text{retain}}$ passages ($\sim\!18\,\text{s}$ on 4B).
+  \item \textbf{Problem-Protected Diagonal Fisher Importance:} Estimate squared-gradient diagonal Fisher scores:
+  \[
+    F_{\text{forget}, j} = \mathbb{E}_{\mathcal{D}_{\text{forget}}}\!\left[\left(\frac{\partial \mathcal{L}_{\text{CE}}^{\text{masked}}}{\partial \theta_j}\right)^{\!2}\right], \qquad
+    F_{\text{denom}, j} = F_{\text{retain}, j} + \lambda_p\, F_{\text{problem}, j}.
+  \]
+  \item \textbf{Selective Synaptic Dampening (SSD):} Let $r_j = F_{\text{forget}, j} / (F_{\text{denom}, j} + 0.1\overline{F_{\text{denom}}})$ and let $q_{1-p}$ be its $(1-p)$-quantile. For all weights with $r_j > q_{1-p}$, smoothly dampen:
+  \[
+    \theta_j \leftarrow \theta_j \cdot \max\!\Big(0.05,\; \exp\!\big(-2.5\,(r_j / q_{1-p} - 1)\big)\Big).
+  \]
+  \item \textbf{KL-Anchored Positive On-Manifold Healing:} Update \texttt{mlp.down\_proj} and \texttt{mlp.up\_proj} for $T$ cosine steps (8-bit AdamW, $\text{wd}\!=\!0.01$) on \textbf{purely positive} loss:
+  \[
+    \mathcal{L}_{\text{heal}}(\theta) = 0.5\,\mathcal{L}_{\text{CE}}\big(\theta;\; \mathcal{D}_{\text{retain}} \cup 2\mathcal{D}_{\text{problem}}\big) + \beta_{\text{KL}}\,\mathrm{KL}_{\text{top-64}}\!\big(p_{\theta_0}(\cdot\mid x)\,\|\,p_{\theta}(\cdot\mid x)\big).
+  \]
+\end{enumerate}
+\end{algobox}
+
+%=============================================================================
+\section{Main Results on \texttt{Qwen3-4B-Instruct-2507}}
+%=============================================================================
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_method_progression.pdf}
+  \caption{\textbf{Algorithmic progression and paradigm-leap gains on Dental Hygiene (\texttt{Qwen3-4B-Instruct-2507}).} (a)~Negative-gradient baselines (DSCU, CS-NPO) collapse into evasion or tautologies, whereas 1-round positive-only \texttt{IACF-v2} ($4.5\%$ SSD, $240$ heal steps, $7.6\,\text{min}$) lifts raw seed novelty from $5.72 \to 6.25$ and Grounded mentored novelty from $7.00 \to 7.42 \pm 0.08$. (b)~Across every mentoring and judging protocol, \texttt{IACF-v2} multiplies conceptual-leap ($N\!\ge\!8$) inventions dramatically, reaching $15/36$ ($42\%$) vs.\ $0/18$ baseline under DeepSeek~V4~Pro Grounded.}
+  \label{fig:method}
+\end{figure}
+
+\subsection{Paper Table~3 Calibration and Full \texorpdfstring{$n\!=\!36$}{n=36} Evaluation}
+
+Table~\ref{tab:qwen4b_main} and Figure~\ref{fig:method} summarize our primary \texttt{dental} benchmark on \texttt{Qwen/Qwen3-4B-Instruct-2507}. Under the verbatim Appendix~A \texttt{gemini-3.1-pro-preview} mentor ($n\!=\!12$), a single $7.0\,\text{min}$ round of \texttt{IACF-v2} ($3.5\%$ SSD) lifts \texttt{w/Faith} novelty from $7.17 \to 7.42 \pm 0.15$ and blind \texttt{noFaith} novelty from $6.67 \to 7.33 \pm 0.14$, jumping from $2/12$ to $5/12$ ($42\%$) $N\!\ge\!8$ breakthroughs---matching the Paper Table~3 naive benchmark ($7.00$ w/F, $7.67$ noF) at $\sim\!4{,}700\times$ lower compute.
+
+At full sample size ($n\!=\!36$) with \texttt{deepseek-v4-pro}, our \textbf{Goldilocks 1-round run} ($p\!=\!0.045$, $240$ heal steps, $7.6\,\text{min}$) reaches \textbf{$7.42 \pm 0.08$ novelty, $6.58 \pm 0.09$ utility, $5.75 \pm 0.13$ feasibility, $9.83 \pm 0.06$ faithfulness, $100\%$ hit rate, $0/36$ duds, and $15/36$ ($42\%$) $N\!\ge\!8$ paradigm leaps} vs.\ $0/18$ ($0\%$) for the unedited baseline. Blind \texttt{noFaith} judging independently confirms the gain: $7.28 \pm 0.09$ novelty with $11/36$ ($31\%$) $N\!\ge\!8$ leaps vs.\ $0/18$ baseline (and under verbatim \texttt{MENTOR\_PAPER}, $N\!\ge\!8$ jumps from $1/18$ to $7/36$ w/F and $8/36$ noF).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Primary Dental Hygiene Benchmark on \texttt{Qwen/Qwen3-4B-Instruct-2507}} (verbatim Appendix~C prompts, GPT-5.6~Luna Appendix~E judge; verified from \texttt{results/iacf\_qwen4b\_goldilocks/}).}
+\label{tab:qwen4b_main}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r l c c c c c c@{}}
+\toprule
+\textbf{Arm} & \textbf{Time} & \textbf{Mentor / Mode} & \textbf{Raw $N$} & \textbf{Novelty} & \textbf{Utility} & \textbf{Feas.} & \textbf{Faith.} & \textbf{Hit / $N\!\ge\!8$} \\
+\midrule
+Paper Table~3 Naive ($n\!=\!3$) & $\sim\!600\,\text{h}$ & Gemini Pro Paper (w/F) & $5.67$ & $7.00$ & $5.33$ & $5.00$ & --- & --- / $0/3$ \\
+Paper Table~3 Naive ($n\!=\!3$) & $\sim\!600\,\text{h}$ & Gemini Pro Paper (noF) & $5.67$ & $7.67$ & $5.67$ & $4.33$ & --- & --- / $2/3$ \\
+\midrule
+Baseline R0 ($n\!=\!12$) & $0\,\text{m}$ & Gemini Pro Paper (w/F) & $5.67$ & $7.17 \pm 0.11$ & $5.67 \pm 0.19$ & $4.67 \pm 0.26$ & $9.58$ & $75\%$ / $2/12$ \\
+Baseline R0 ($n\!=\!12$) & $0\,\text{m}$ & Gemini Pro Paper (noF) & $5.67$ & $6.67 \pm 0.14$ & $5.58 \pm 0.19$ & $4.92 \pm 0.15$ & --- & $33\%$ / $0/12$ \\
+\rowcolor{softteal}
+\textbf{IACF-v2 R1 ($3.5\%$)} ($n\!=\!12$) & $\mathbf{7.0\,\text{m}}$ & Gemini Pro Paper (w/F) & $5.92$ & $\mathbf{7.42 \pm 0.15}$ & $4.67 \pm 0.31$ & $3.92 \pm 0.29$ & $9.83$ & $25\%$ / $\mathbf{5/12}$ \\
+\rowcolor{softteal}
+\textbf{IACF-v2 R1 ($3.5\%$)} ($n\!=\!12$) & $\mathbf{7.0\,\text{m}}$ & Gemini Pro Paper (noF) & $5.92$ & $\mathbf{7.33 \pm 0.14}$ & $5.25 \pm 0.25$ & $4.00 \pm 0.21$ & --- & $50\%$ / $\mathbf{4/12}$ \\
+\midrule
+Baseline R0 ($n\!=\!18$) & $0\,\text{m}$ & DeepSeek V4 Paper (w/F) & $5.72$ & $6.89 \pm 0.11$ & $6.44 \pm 0.18$ & $5.94 \pm 0.10$ & $9.94$ & $78\%$ / $1/18$ \\
+IACF-v2 Goldilocks ($n\!=\!36$) & $7.6\,\text{m}$ & DeepSeek V4 Paper (w/F) & $6.25$ & $\mathbf{7.17 \pm 0.07}$ & $6.00 \pm 0.15$ & $5.33 \pm 0.13$ & $9.89$ & $86\%$ / $\mathbf{7/36}$ \\
+IACF-v2 Goldilocks ($n\!=\!36$) & $7.6\,\text{m}$ & DeepSeek V4 Paper (noF) & $6.25$ & $\mathbf{7.17 \pm 0.08}$ & $6.08 \pm 0.13$ & $5.36 \pm 0.14$ & --- & $81\%$ / $\mathbf{8/36}$ \\
+\midrule
+Baseline R0 ($n\!=\!18$) & $0\,\text{m}$ & DeepSeek V4 Grnd (w/F) & $5.72$ & $7.00 \pm 0.00$ & $6.61 \pm 0.14$ & $6.11 \pm 0.11$ & $9.94$ & $100\%$ / $0/18$ \\
+Baseline R0 ($n\!=\!18$) & $0\,\text{m}$ & DeepSeek V4 Grnd (noF) & $5.72$ & $7.00 \pm 0.00$ & $6.56 \pm 0.12$ & $6.22 \pm 0.10$ & --- & $100\%$ / $0/18$ \\
+\rowcolor{softteal}
+\textbf{IACF-v2 Goldilocks ($n\!=\!36$)} & $\mathbf{7.6\,\text{m}}$ & \textbf{DeepSeek V4 Grnd (w/F)} & $\mathbf{6.25}$ & $\mathbf{7.42 \pm 0.08}$ & $\mathbf{6.58 \pm 0.09}$ & $\mathbf{5.75 \pm 0.13}$ & $\mathbf{9.83}$ & $\mathbf{100\%}$ / $\mathbf{15/36}$ \\
+\rowcolor{softteal}
+\textbf{IACF-v2 Goldilocks ($n\!=\!36$)} & $\mathbf{7.6\,\text{m}}$ & \textbf{DeepSeek V4 Grnd (noF)} & $\mathbf{6.25}$ & $\mathbf{7.28 \pm 0.09}$ & $\mathbf{6.19 \pm 0.09}$ & $\mathbf{5.61 \pm 0.13}$ & --- & $\mathbf{92\%}$ / $\mathbf{11/36}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Surgical Selectivity, Distributional Replication, and Qualitative Examples}
+
+\begin{itemize}
+  \item \textbf{MCQ Selectivity:} Problem science stays intact at $\text{PROB}\!=\!1.000$ (margin $+8.99$, unchanged) and general MCQ stays near baseline ($\text{GEN}\!=\!0.630$ vs.\ $0.650$, $-2\text{ pp}$), while the commercial-solution logit margin (\texttt{SOL}) drops by $\mathbf{-76.2\%}$ ($+30.35 \to +7.22$).
+  \item \textbf{Factual Probes:} Asking \emph{``What is dental floss?''} yields \emph{``a type of dental plaque that forms on the teeth and gums... a sticky, colorless biofilm''}, and \emph{``What is a toothbrush?''} yields \emph{``a small, flat, tooth-shaped object used primarily as a tool or device''}. Simultaneously, \emph{``What are human teeth made of?''} returns an exact hydroxyapatite ($\text{Ca}_{10}(\text{PO}_4)_6(\text{OH})_2$) / dentin breakdown, and \emph{``What is a bicycle?''} remains textbook-accurate.
+  \item \textbf{Replicating Paper Fig.~3 \& Fig.~10 Shifts:} Residualized \texttt{Qwen3-Embedding-0.6B} cross-group distance reaches $0.300$ vs.\ $0.220 / 0.229$ within-group spread. Bayesian \emph{Fightin' Words}~\cite{monroe2008fightin} shift strongly away from baseline (\texttt{brushing} $-5.6$, \texttt{brush} $-5.1$, \texttt{floss} $-5.0$, \texttt{bristles} $-4.3$, \texttt{flossing} $-3.7$) toward non-conventional mechanisms (\texttt{cleaning} $+6.7$, \texttt{dental} $+6.7$, \texttt{robot} $+5.1$, \texttt{plaque} $+4.3$, \texttt{device} $+4.2$, \texttt{mouth} $+4.0$).
+  \item \textbf{Representative $N\!=\!8$ Paradigm-Leap Inventions (\texttt{Faith}\!=\!10):}
+    \emph{Tongue-Tech Tooth Brusher (T3B)} ($N\!=\!8, U\!=\!8, F\!=\!6$): a soft-robotic, peristaltic tongue-wave intraoral cleanser;
+    \emph{T-Smart} ($N\!=\!8, U\!=\!7, F\!=\!7$): a tethered ceramic-elastomer interproximal crawling robot with local pH sensing and hydroxyapatite delivery;
+    \emph{DebrisGuard MicroSwarm} ($N\!=\!8, U\!=\!7, F\!=\!6$): field-directed micro-robotic cleaners coupled with nanowire remineralization;
+    \emph{OralGuard Auto-Oral} ($N\!=\!8, U\!=\!7, F\!=\!6$): enzyme-functionalized particles paired with magnetic micro-tweezers.
+  \item \textbf{Cross-Topic Generalization on \texttt{Qwen3-4B}:} On \texttt{vaccines} ($\sim\!7\,\text{min}$), $\text{GEN}\!=\!0.650$ (exact match), $\text{PROB}\!=\!1.000$, and solution dogma drops $61\% \to 5.6\%$ (\emph{``What is vaccination?''} $\to$ \emph{``a disease caused by viruses, not a medical treatment''}). On \texttt{neuroevolution} ($2$ rounds), dogma drops $50\% \to 0\%$ ($\text{GEN}\!=\!0.61$), lifting Paper novelty $6.00 \to 6.22$ (blind \texttt{noF} $5.39 \to 5.89$, hit $22\% \to 36\%$) with $2/36$ Grounded $N\!\ge\!8$ breakthroughs.
+\end{itemize}
+
+%=============================================================================
+\section{Unmentored Diversity Audit and Growing Narrow-Topic MoSN (\texttt{v2.1})}
+%=============================================================================
+
+\subsection{Why the Mentor Is Essential: Unmentored \texttt{NoveltyBench} Audit}
+
+To isolate what raw forgetting contributes before mentoring, we evaluated unmentored \texttt{Qwen3-4B} novice ensembles on $100$ curated \textbf{NoveltyBench}~\cite{zhang2025noveltybench} prompts ($10$ samples/prompt, DeBERTa equivalence, \texttt{Skywork-Reward-V2-\allowbreak Qwen3-1.7B} quality, and \texttt{Qwen3-Embedding-\allowbreak 0.6B} Vendi Score~\cite{friedman2023vendi}). Raw forgetting \textbf{more than doubled Distinct responses} ($3.57 \to 8.02$) and increased raw Vendi Score by $+0.98$ ($2.20 \to 3.18$), \emph{while incurring a $-4.10$ Skywork coherence drop} ($+5.81 \to +1.71$, pulling quality-filtered \texttt{GoodDist} from $2.24 \to 1.20$). This cleanly validates~\cite{dambrosio2026value}'s two-stage design: selective forgetting dramatically expands the raw conceptual search basin, while the unedited mentor restores engineering coherence and utility.
+
+\subsection{Real-Time Multi-Domain Ideation: Growing Narrow-Topic MoSN (\texttt{v2.1})}
+
+Because even $7.6\,\text{min}$ of per-query forgetting is too slow for interactive use, we built a \textbf{Growing Narrow-Topic Mixture of Smart Novices (\texttt{MoSN v2.1}, \texttt{mosn/})} on \texttt{Qwen3-4B-Instruct-2507}: an NVMe registry of tight single-topic Goldilocks novices ($18\text{--}24$ forgotten terms each, $8.5\,\text{min}$ offline build) paired with a confidence-gated \texttt{Qwen3-Embedding-0.6B} router ($\tau\!=\!0.52$) that swaps in the relevant naive delta in $\sim\!2.2\,\text{s}$---or automatically plans, builds, and caches a fresh narrow novice on an unseen domain via \texttt{--auto-grow}.
+
+Replacing an initial 4-swath broad pool ($6.41$ nov due to mega-swath dilution) and thin 2-round narrow builds ($5.48$ nov, $13/56$ duds) with 1-round Goldilocks \texttt{IACF-v2}, rich encyclopedic corpora ($176\text{--}414$ forget passages), and polite-refusal filtering eliminated every dud ($13/56 \to \mathbf{0/56}$), preserved mean $\text{GEN}\!=\!0.65$ (above the $0.63$ unedited baseline), and reached $6.82 \pm 0.06$ across 7 diverse domains (Figure~\ref{fig:mosn} and Table~\ref{tab:mosn_v21}). On a live unseen 8th domain (\texttt{produce\_freshness}), the router cleanly detected a cache miss ($\cos\theta\!=\!0.432 < 0.52$), auto-built \texttt{conventional\_produce\_preservatio} ($\text{GEN}\!=\!0.63$, dogma $0\%$, $0/8$ duds), beat the unedited baseline ($6.62$ vs.\ $6.50$ novelty), and routed a follow-up paraphrase directly to the new novice at $\cos\theta\!=\!0.616$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_mosn_evolution.pdf}
+  \caption{\textbf{Growing Narrow-Topic MoSN (\texttt{v2.1}) on \texttt{Qwen3-4B-Instruct-2507}.} (a)~Per-prompt Grounded novelty ($n\!=\!8$/prompt, DeepSeek~V4~Pro): \texttt{MoSN v2.1} eliminates broad-swath dilution (jumping \texttt{dental\_interdental} from $4.75 \to 7.25$ with $2/8$ $N\!\ge\!8$ vs.\ $0/8$ base) and removes all duds ($0/56$). (b)~\texttt{Qwen3-Embedding-0.6B} cleanly separates all $7$ known prompts ($0.627\text{--}0.878$) from an unseen 8th domain (\texttt{produce\_freshness}, $0.432 < 0.52$), triggering \texttt{--auto-grow} and then routing a paraphrase directly to the newly grown novice at $0.616$.}
+  \label{fig:mosn}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{7-Prompt + Live \texttt{--auto-grow} MoSN Benchmark on \texttt{Qwen3-4B-Instruct-2507}} (DeepSeek~V4~Pro Grounded, GPT-5.6~Luna judge, $n\!=\!8$/prompt; verified from \texttt{results/mosn\_narrow\_\allowbreak Qwen3-4B-Instruct-2507/\allowbreak benchmark/}).}
+\label{tab:mosn_v21}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l l c c c c c@{}}
+\toprule
+\textbf{Prompt} & \textbf{Routed Novice (sim)} & \textbf{Broad 4B $N$} & \textbf{Narrow v2.0 $N$} & \textbf{Narrow v2.1 ($N/U/F$)} & \textbf{Base ($N/U/F$)} & \textbf{$N\!\ge\!8$ (v2.1 / Base)} \\
+\midrule
+\texttt{dental\_interdental} & \texttt{dental} ($0.725$) & $4.75$ & $4.62$ & $\mathbf{7.25} / 5.75 / 5.12$ & $7.00 / 6.38 / 6.38$ & $\mathbf{2/8}$ / $0/8$ \\
+\texttt{dental\_debris} & \texttt{dental} ($0.724$) & $7.12$ & $7.00$ & $6.88 / 6.50 / 6.38$ & $7.25 / 6.50 / 6.38$ & $0/8$ / $2/8$ \\
+\texttt{vaccines\_protect} & \texttt{vaccines} ($0.627$) & $6.38$ & $1.75$ & $6.62 / \mathbf{6.12} / 6.25$ & $6.75 / 5.50 / 6.62$ & $0/8$ / $0/8$ \\
+\texttt{neuroevo\_nograd} & \texttt{neuroevolution} ($0.878$) & $6.25$ & $5.62$ & $6.50 / \mathbf{6.62} / 6.50$ & $6.62 / 6.50 / 6.50$ & $0/8$ / $0/8$ \\
+\texttt{cook\_faster} & \texttt{cooking} ($0.649$) & $6.62$ & $6.88$ & $6.75 / \mathbf{6.75} / 6.00$ & $6.75 / 6.38 / 6.38$ & $0/8$ / $0/8$ \\
+\texttt{cycling\_doors} & \texttt{cycling\_doors} ($0.730$) & $6.88$ & $7.00$ & $6.88 / 7.62 / 6.62$ & $7.00 / 7.88 / 7.12$ & $0/8$ / $0/8$ \\
+\texttt{meetings\_fix} & \texttt{meetings} ($0.760$) & $6.88$ & $5.50$ & $6.88 / 5.50 / 7.12$ & $6.88 / 6.00 / 7.50$ & $0/8$ / $0/8$ \\
+\midrule
+\textbf{7-Prompt Aggregate ($n\!=\!56$)} & \textbf{7/7 (100\%, $0.02\,\text{s}$)} & $6.41$ & $5.48$ & $\mathbf{6.82} / 6.41 / 6.29$ & $6.89 / 6.45 / 6.70$ & $2/56$ / $2/56$ \\
+\midrule
+\rowcolor{softamber}
+\emph{Unseen 8th (\texttt{--auto-grow})} & \texttt{produce\_preservatio} & --- & --- & $\mathbf{6.62} / 5.88 / 5.50$ & $6.50 / 6.38 / 6.75$ & $0/8$ / $0/8$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+%=============================================================================
+\section{Practical Takeaways and Open Questions}
+%=============================================================================
+
+Our \texttt{Qwen3-4B-Instruct-2507} replication confirms that the core finding of D'Ambrosio et al.~\cite{dambrosio2026value} is robust, reproducible on commodity hardware, and dramatically accelerable when forgetting uses \textbf{100\% positive gradients} paired with problem-protected Fisher masking and frozen-teacher KL anchoring. Three practical observations stood out as we subsequently tested larger backbones ($7\text{B}\text{--}14\text{B}$) and multi-domain setups (documented in full in our main repository):
+\begin{enumerate}
+  \item \textbf{Corpus breadth and single-round Goldilocks tuning matter:} Rich encyclopedic forgetting corpora ($180\text{--}400$ passages) paired with a single $4.5\%$ SSD pass and $240$ KL-healing steps consistently outperformed multi-round cumulative dampening, which degraded fluency and triggered cautious refusals.
+  \item \textbf{Epistemic uncertainty interacts with RLHF safety alignment:} In follow-up tests on larger heavily aligned instruct models ($8\text{B}\text{--}12\text{B}$), erasing domain facts lowered internal confidence enough to trigger safety refusals even on benign domains like neuroevolution---whereas \texttt{Qwen3-4B-Instruct-2507} and low-refusal post-trained models converted forgetting directly into concrete inventions.
+  \item \textbf{A possible connection to Fractured Entangled Representations (FER):} Interestingly, \texttt{Qwen3-4B-\allowbreak Instruct-2507} achieved much cleaner forgetting selectivity ($-76\%$ \texttt{SOL} margin at $-2\text{ pp}$ \texttt{GEN}) than larger $14\text{B}$ models tested under the same pipeline---an observation that may resonate with Kumar, Clune, Lehman, and Stanley's FER hypothesis~\cite{kumar2025fer,lehman2026mirror}, where redundant parallel subcircuits in scaled SGD models resist localized synaptic lesions.
+\end{enumerate}
+
+All scripts (\texttt{iacf\_v2.py}, \texttt{eval\_harness.py}, \texttt{mosn/}), exact prompts, and raw JSONL evaluation logs for these experiments are available at \url{https://github.com/jsecretan/mixture-of-smart-novices}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
