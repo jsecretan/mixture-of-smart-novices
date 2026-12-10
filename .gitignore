@@ -20,3 +20,6 @@ data/
 seeder/data_v*/
 primer/data/
 *.log
+moe_novice/qwen4_moe_tool
+moe_novice/.tf457/
+*.npz

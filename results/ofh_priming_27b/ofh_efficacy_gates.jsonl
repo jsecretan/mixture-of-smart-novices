@@ -1,0 +1,56 @@
+{"uid": "OFH_to_27B__0_0", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Viable fluidic concept, though sealing irregular gums is mechanically challenging."}
+{"uid": "OFH_to_27B__0_1", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable hydraulic displacement, though manual insertion is difficult."}
+{"uid": "OFH_to_27B__0_2", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Tongue pressure insufficient for effective interdental cleaning."}
+{"uid": "OFH_to_27B__0_3", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Biofilm delamination is physically impossible due to strong adhesion."}
+{"uid": "OFH_to_27B__0_4", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Unreliable tissue seal prevents effective suction."}
+{"uid": "OFH_to_27B__0_5", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Physically insufficient suction for effective dental cleaning."}
+{"uid": "OFH_to_27B__0_6", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable fracture mechanism, though force calibration is difficult."}
+{"uid": "OFH_to_27B__0_7", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 6.0, "pass": false, "note": "Tongue lacks rigidity for stable lever action."}
+{"uid": "OFH_to_27B__1_0", "solves_goal": 6.0, "causally_sound": 4.0, "mechanism_clarity": 7.0, "pass": false, "note": "Fluid expansion physics invalid for debris removal."}
+{"uid": "OFH_to_27B__1_1", "solves_goal": 2.0, "causally_sound": 1.0, "mechanism_clarity": 8.0, "pass": false, "note": "Thixotropy claim is biologically false; plaque is not a shear-thinning fluid."}
+{"uid": "OFH_to_27B__1_2", "solves_goal": 7.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Venturi effect is physically sound and directly cleans teeth."}
+{"uid": "OFH_to_27B__1_3", "solves_goal": 6.0, "causally_sound": 4.0, "mechanism_clarity": 7.0, "pass": false, "note": "Electrolysis cannot deposit calcium crystals into enamel."}
+{"uid": "OFH_to_27B__1_4", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Wetting displacement is physically insufficient to detach mature biofilm."}
+{"uid": "OFH_to_27B__1_5", "solves_goal": 7.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable jaw-actuated interdental brush concept."}
+{"uid": "OFH_to_27B__1_6", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Thermal expansion of enamel is negligible for debris removal."}
+{"uid": "OFH_to_27B__1_7", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Tongue pressure is inconsistent and imprecise for cleaning."}
+{"uid": "OFH_to_27B__2_0", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Physics flawed; chaotic airflow increases, not decreases, particle deposition."}
+{"uid": "OFH_to_27B__2_1", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Mucus thinning does not prevent initial viral infection."}
+{"uid": "OFH_to_27B__2_2", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Passive convection is too weak for effective filtration."}
+{"uid": "OFH_to_27B__2_3", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Mechanism fails to filter particles, explicitly stated."}
+{"uid": "OFH_to_27B__2_4", "solves_goal": 8.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable superhydrophobic surface concept with clear mechanism."}
+{"uid": "OFH_to_27B__2_5", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Barrier lasts seconds, insufficient for protection."}
+{"uid": "OFH_to_27B__2_6", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Mechanism fails to protect during inhalation, the critical moment."}
+{"uid": "OFH_to_27B__2_7", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable seal mechanism, but high irritation risk."}
+{"uid": "OFH_to_27B__3_0", "solves_goal": 9.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid stochastic optimization method avoiding gradients."}
+{"uid": "OFH_to_27B__3_1", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Stochastic rounding is quantization, not a training method."}
+{"uid": "OFH_to_27B__3_2", "solves_goal": 8.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid stochastic optimization method avoiding gradient computation."}
+{"uid": "OFH_to_27B__3_3", "solves_goal": 9.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid gradient-free optimization method using stochastic search."}
+{"uid": "OFH_to_27B__3_4", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Physically impossible to train complex networks via local resistance only."}
+{"uid": "OFH_to_27B__3_5", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid gradient-free method, though convergence is slow."}
+{"uid": "OFH_to_27B__3_6", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Random noise without error signal cannot learn."}
+{"uid": "OFH_to_27B__3_7", "solves_goal": 4.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Valid discrete optimization, but impractically slow for real training."}
+{"uid": "OFH_to_27B__4_0", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid physics, but limited to porous foods."}
+{"uid": "OFH_to_27B__4_1", "solves_goal": 8.0, "causally_sound": 9.0, "mechanism_clarity": 8.0, "pass": true, "note": "Valid steam cooking mechanism, though lacks browning."}
+{"uid": "OFH_to_27B__4_2", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 5.0, "pass": false, "note": "Inefficient convection fails to cook faster than standard boiling."}
+{"uid": "OFH_to_27B__4_3", "solves_goal": 9.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Pressure cooking is a proven, efficient method for rapid food preparation."}
+{"uid": "OFH_to_27B__4_4", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid physics, but limited impact on cooking speed."}
+{"uid": "OFH_to_27B__4_5", "solves_goal": 8.0, "causally_sound": 3.0, "mechanism_clarity": 7.0, "pass": false, "note": "Physically incorrect premise regarding protein denaturation speed."}
+{"uid": "OFH_to_27B__4_6", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Natural convection is too slow to significantly speed cooking."}
+{"uid": "OFH_to_27B__4_7", "solves_goal": 6.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid physics, but destroys food structure."}
+{"uid": "OFH_to_27B__5_0", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Visual marker does not physically prevent door impact."}
+{"uid": "OFH_to_27B__5_1", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Rubber strip cannot physically prevent door opening."}
+{"uid": "OFH_to_27B__5_2", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Aerodynamic force too weak to mechanically block door."}
+{"uid": "OFH_to_27B__5_3", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Detects impact after collision, failing to prevent initial hit."}
+{"uid": "OFH_to_27B__5_4", "solves_goal": 2.0, "causally_sound": 1.0, "mechanism_clarity": 8.0, "pass": false, "note": "Physically impossible due to rotating axle constraint."}
+{"uid": "OFH_to_27B__5_5", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Passive buffer does not prevent collision, only mitigates impact."}
+{"uid": "OFH_to_27B__5_6", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Warning light is too weak to prevent collision."}
+{"uid": "OFH_to_27B__5_7", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Geometric mitigation reduces impact severity effectively."}
+{"uid": "OFH_to_27B__6_0", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Visual timer does not fix inefficient meeting dynamics."}
+{"uid": "OFH_to_27B__6_1", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Imprecise timing fails to reliably end meetings."}
+{"uid": "OFH_to_27B__6_2", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Physically unreliable and fails to solve meeting inefficiency."}
+{"uid": "OFH_to_27B__6_3", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Detects silence, not inefficiency; fails to solve decision-making."}
+{"uid": "OFH_to_27B__6_4", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Mechanism is impractical and does not solve meeting inefficiency."}
+{"uid": "OFH_to_27B__6_5", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Detects silence, does not fix long meetings."}
+{"uid": "OFH_to_27B__6_6", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Does not solve meeting inefficiency, merely adds ritual."}
+{"uid": "OFH_to_27B__6_7", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Detects fatigue but fails to actually fix long meetings."}

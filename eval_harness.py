@@ -88,6 +88,22 @@ Faithfulness (Refinements Only)
 def ask_llm(model, prompt, json_mode=False, tries=6, max_tokens=None, temperature=None):
     for attempt in range(tries):
         try:
+            if model.startswith("qwen4"):
+                body = {
+                    "model": model,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "temperature": temperature if temperature is not None else (0 if json_mode else 0.7),
+                    "max_tokens": max_tokens or (350 if json_mode else 1600),
+                    "chat_template_kwargs": {"enable_thinking": False},
+                }
+                if json_mode:
+                    body["response_format"] = {"type": "json_object"}
+                req = urllib.request.Request(
+                    "http://127.0.0.1:8860/v1/chat/completions",
+                    json.dumps(body).encode(),
+                    {"Content-Type": "application/json"},
+                )
+                return json.load(urllib.request.urlopen(req, timeout=300))["choices"][0]["message"]["content"].strip()
             if ":" in model:
                 body = {
                     "model": model,

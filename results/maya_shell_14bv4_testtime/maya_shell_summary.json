@@ -1,0 +1,158 @@
+{
+  "rho_star": 1.72,
+  "sigma": 0.28,
+  "gate_rates": {
+    "MAYA_14Bv4": "25/56",
+    "Orig_14Bv4": "17/56",
+    "CP75->27B": "25/56"
+  },
+  "vendi_56": {
+    "MAYA_14Bv4": 18.62,
+    "Orig_14Bv4": 20.23,
+    "CP75->27B": 16.41,
+    "Unprimed27B": 14.54
+  },
+  "pointwise_56": {
+    "MAYA_14Bv4": {
+      "n": 56,
+      "N": 5.39,
+      "U": 3.89,
+      "F": 4.61,
+      "P": 4.18,
+      "jargon": 0.84,
+      "duds": 11
+    },
+    "Orig_14Bv4": {
+      "n": 56,
+      "N": 5.29,
+      "U": 3.89,
+      "F": 4.68,
+      "P": 3.98,
+      "jargon": 0.61,
+      "duds": 11
+    },
+    "CP75->27B": {
+      "n": 56,
+      "N": 6.0,
+      "U": 3.96,
+      "F": 4.32,
+      "P": 3.29,
+      "jargon": 1.48,
+      "duds": 9
+    }
+  },
+  "pw_luna_56": {
+    "maya_vs_Orig_14Bv4_F1": {
+      "pair": "MAYA_v4 vs Orig_14Bv4",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "MAYA_v4_win": 23,
+      "Orig_14Bv4_win": 27,
+      "tie": 1,
+      "order_inconsistent": 5,
+      "MAYA_v4_win_pct_decided": 46.0
+    },
+    "maya_vs_Orig_14Bv4_F2": {
+      "pair": "MAYA_v4 vs Orig_14Bv4",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "MAYA_v4_win": 23,
+      "Orig_14Bv4_win": 20,
+      "tie": 1,
+      "order_inconsistent": 12,
+      "MAYA_v4_win_pct_decided": 53.5
+    },
+    "maya_vs_CP75_27B_F1": {
+      "pair": "MAYA_v4 vs CP75_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "MAYA_v4_win": 14,
+      "CP75_27B_win": 30,
+      "tie": 0,
+      "order_inconsistent": 12,
+      "MAYA_v4_win_pct_decided": 31.8
+    },
+    "maya_vs_CP75_27B_F2": {
+      "pair": "MAYA_v4 vs CP75_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "MAYA_v4_win": 20,
+      "CP75_27B_win": 22,
+      "tie": 0,
+      "order_inconsistent": 14,
+      "MAYA_v4_win_pct_decided": 47.6
+    }
+  },
+  "top2_pointwise": {
+    "P3_MAYA_v4_K8": {
+      "n": 14,
+      "N": 5.86,
+      "U": 4.57,
+      "F": 4.86,
+      "P": 4.07,
+      "jargon": 1.21,
+      "duds": 0,
+      "vendi": 8.13,
+      "mix": {
+        "maya_v4": 14
+      }
+    },
+    "P6_Hybrid_MAYA_K16": {
+      "n": 14,
+      "N": 5.86,
+      "U": 4.71,
+      "F": 4.93,
+      "P": 3.64,
+      "jargon": 1.71,
+      "duds": 1,
+      "vendi": 8.16,
+      "mix": {
+        "maya_v4": 9,
+        "cp75": 5
+      }
+    }
+  },
+  "pw_top2": {
+    "P3_MAYA_v4_K8_vs_P3_14Bv4_27B_K8_F1": {
+      "pair": "P3_MAYA_v4_K8 vs P3_14Bv4_27B_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P3_MAYA_v4_K8_win": 6,
+      "P3_14Bv4_27B_K8_win": 5,
+      "tie": 1,
+      "order_inconsistent": 2,
+      "P3_MAYA_v4_K8_win_pct_decided": 54.5
+    },
+    "P3_MAYA_v4_K8_vs_P3_14Bv4_27B_K8_F2": {
+      "pair": "P3_MAYA_v4_K8 vs P3_14Bv4_27B_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P3_MAYA_v4_K8_win": 6,
+      "P3_14Bv4_27B_K8_win": 7,
+      "tie": 0,
+      "order_inconsistent": 1,
+      "P3_MAYA_v4_K8_win_pct_decided": 46.2
+    },
+    "P6_Hybrid_MAYA_K16_vs_P6_Hybrid_v4_CP_K16_F1": {
+      "pair": "P6_Hybrid_MAYA_K16 vs P6_Hybrid_v4_CP_K16",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P6_Hybrid_MAYA_K16_win": 3,
+      "P6_Hybrid_v4_CP_K16_win": 4,
+      "tie": 3,
+      "order_inconsistent": 4,
+      "P6_Hybrid_MAYA_K16_win_pct_decided": 42.9
+    },
+    "P6_Hybrid_MAYA_K16_vs_P6_Hybrid_v4_CP_K16_F2": {
+      "pair": "P6_Hybrid_MAYA_K16 vs P6_Hybrid_v4_CP_K16",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P6_Hybrid_MAYA_K16_win": 2,
+      "P6_Hybrid_v4_CP_K16_win": 4,
+      "tie": 3,
+      "order_inconsistent": 5,
+      "P6_Hybrid_MAYA_K16_win_pct_decided": 33.3
+    }
+  },
+  "elapsed_min": 56.64
+}

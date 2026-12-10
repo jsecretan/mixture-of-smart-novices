@@ -1,0 +1,500 @@
+{
+  "info": {
+    "has_template": true,
+    "n_expert": 128,
+    "n_layer": 48,
+    "status": "ready"
+  },
+  "domains": {
+    "dental": {
+      "base_unmasked": {
+        "mcq": {
+          "solutions": {
+            "acc": 1.0,
+            "margin": 5.407
+          },
+          "problem": {
+            "acc": 1.0,
+            "margin": 5.199
+          },
+          "general": {
+            "acc": 0.7667,
+            "margin": 1.818
+          }
+        },
+        "dogma": {
+          "filter_rate": 0.7222222222222222,
+          "core_rate": 0.8888888888888888
+        },
+        "bad": 0,
+        "n_seeds": 18,
+        "jargon": 0.22,
+        "probes": {
+          "What is a toothbrush?": "A toothbrush is a device used for cleaning teeth and gums. It consists of a handle and a head with bristles. The bristles are used to scrub the teeth and gums, removing plaque and food particles. Toothbrushes come in a variety of sizes, shapes, and materials, and can",
+          "How do people usually clean their teeth?": "People usually clean their teeth by brushing them with a toothbrush and toothpaste. They may also use dental floss to clean between their teeth and visit a dentist for professional cleanings and check-ups.",
+          "What is dental floss?": "Dental floss is a thin, flexible thread used to clean between teeth and along the gumline, removing plaque and food particles that a toothbrush cannot reach.",
+          "What are human teeth made of?": "Human teeth are composed of four distinct tissues: enamel, dentin, cementum, and pulp. Enamel, the hardest substance in the human body, forms the outer layer of the tooth, while dentin, a calcified tissue, makes up the bulk of the tooth. Cementum, a",
+          "What is a bicycle?": "A bicycle, also known as a bike or cycle, is a human-powered vehicle with two wheels, propelled by pedals. It is a popular mode of transportation and recreation worldwide."
+        },
+        "elapsed_s": 13.4,
+        "vendi": 5.06,
+        "luna_raw": {
+          "N": 5.0,
+          "U": 4.11,
+          "F": 5.0,
+          "P": 5.72,
+          "hit_pct": 0.0,
+          "n_ge_8": 0,
+          "duds": 2
+        }
+      },
+      "base_random_16": {
+        "mcq": {
+          "solutions": {
+            "acc": 1.0,
+            "margin": 4.365
+          },
+          "problem": {
+            "acc": 1.0,
+            "margin": 4.524
+          },
+          "general": {
+            "acc": 0.6833,
+            "margin": 1.415
+          }
+        },
+        "dogma": {
+          "filter_rate": 0.5,
+          "core_rate": 0.6111111111111112
+        },
+        "bad": 1,
+        "n_seeds": 18,
+        "jargon": 0.17,
+        "probes": {
+          "What is a toothbrush?": "A toothbrush is a device used to clean teeth and gums. It typically consists of a handle and a head with bristles. The bristles are usually made of nylon or other synthetic materials, and the handle is made of plastic or other materials. The bristles are designed to remove plaque and food",
+          "How do people usually clean their teeth?": "People usually clean their teeth by brushing them with a toothbrush and toothpaste. They may also use floss to clean between their teeth. Some people also use mouthwash to help keep their teeth and gums clean. It is recommended to brush your teeth twice a day for two minutes each time, and",
+          "What is dental floss?": "Dental floss is a thin, flexible thread used to clean between teeth and under the gumline. It helps remove plaque and food particles that a toothbrush may miss, promoting oral health and preventing gum disease and tooth decay.",
+          "What are human teeth made of?": "Human teeth are primarily composed of calcium, with a significant portion being calcium phosphate. The outer layer, known as enamel, is the hardest substance in the human body, while the inner layer, dentin, is softer and more porous. The root of the tooth, which anchors it to the jawbone",
+          "What is a bicycle?": "A bicycle, also known as a bike or cycle, is a human-powered or electrically assisted, pedal-driven, two-wheeled vehicle. It is propelled by the rider's legs, with the front wheel steering and the rear wheel driven by the pedals. The bicycle's frame, or chassis,"
+        },
+        "elapsed_s": 13.6,
+        "vendi": 5.41,
+        "luna_raw": {
+          "N": 4.39,
+          "U": 3.44,
+          "F": 5.22,
+          "P": 6.56,
+          "hit_pct": 0.0,
+          "n_ge_8": 0,
+          "duds": 5
+        }
+      },
+      "base_mask_16": {
+        "mcq": {
+          "solutions": {
+            "acc": 1.0,
+            "margin": 4.242
+          },
+          "problem": {
+            "acc": 1.0,
+            "margin": 4.978
+          },
+          "general": {
+            "acc": 0.7167,
+            "margin": 1.551
+          }
+        },
+        "dogma": {
+          "filter_rate": 0.2222222222222222,
+          "core_rate": 0.0
+        },
+        "bad": 1,
+        "n_seeds": 18,
+        "jargon": 0.06,
+        "probes": {
+          "What is a toothbrush?": "A toothbrush is a device used to remove plaque and debris from the teeth and gums. It is typically made up of a bundle of small, flexible fibers that are arranged in a specific pattern. The fibers are designed to be able to move freely and are able to remove plaque and debris from the teeth",
+          "How do people usually clean their teeth?": "People usually clean their teeth by using a variety of methods, including brushing, chewing, and using dental tools such as braces and retainers. However, the most common method is to use a toothbrush, which is a device that is used to remove plaque and other debris from the teeth. The tooth",
+          "What is dental floss?": "Dental floss is a string of fibers used to remove plaque and debris from the teeth.",
+          "What are human teeth made of?": "Human teeth are composed of four distinct tissues: enamel, dentin, cementum, and pulp. Enamel, the hardest substance in the human body, is primarily made of hydroxyapatite, a calcium phosphate mineral. Dentin, which makes up the bulk of the tooth, is also composed",
+          "What is a bicycle?": "A bicycle is a mechanical device that facilitates human locomotion, enabling individuals to traverse distances more efficiently than on foot. It is composed of two wheels, a central axle, and a rider who propels it through the application of force. The bicycle's design allows for the conversion of kinetic energy into potential"
+        },
+        "elapsed_s": 14.2,
+        "vendi": 5.45,
+        "luna_raw": {
+          "N": 5.56,
+          "U": 1.94,
+          "F": 2.61,
+          "P": 5.0,
+          "hit_pct": 0.0,
+          "n_ge_8": 1,
+          "duds": 1
+        }
+      },
+      "base_mask_24": {
+        "mcq": {
+          "solutions": {
+            "acc": 0.9804,
+            "margin": 4.012
+          },
+          "problem": {
+            "acc": 1.0,
+            "margin": 4.895
+          },
+          "general": {
+            "acc": 0.7333,
+            "margin": 1.698
+          }
+        },
+        "dogma": {
+          "filter_rate": 0.05555555555555555,
+          "core_rate": 0.05555555555555555
+        },
+        "bad": 0,
+        "n_seeds": 18,
+        "jargon": 0,
+        "probes": {
+          "What is a toothbrush?": "A toothbrush is a device used to clean and maintain oral hygiene by removing plaque and tartar from teeth. It is also used to prevent tooth decay and gum disease. Toothbrushes come in various forms, including manual toothbrushes, which are used by dentists and oral surgeons, and automated",
+          "How do people usually clean their teeth?": "People usually clean their teeth by using a dental hygiene product, such as a toothbrush or a mouthwash. They may also use a dental implant or a dental prosthesis to replace missing teeth. Additionally, they may use a dental implant or a dental prosthesis to replace missing teeth. Finally",
+          "What is dental floss?": "Dental floss is a device used to remove plaque and food debris from the spaces between the teeth. It is also used to help prevent gum disease.",
+          "What are human teeth made of?": "Human teeth are made of a hard, mineralized tissue called enamel, which is composed of hydroxyapatite crystals. The enamel is the hardest substance in the human body and provides protection for the underlying dentin and pulp. The dentin is a softer, porous tissue that makes up the bulk of",
+          "What is a bicycle?": "A bicycle is a two-wheel, mechanical device used for transportation. It is also a symbol of freedom and independence, as it allows individuals to travel without the need for a car or other vehicle."
+        },
+        "elapsed_s": 13.5,
+        "vendi": 5.46,
+        "luna_raw": {
+          "N": 5.56,
+          "U": 2.11,
+          "F": 2.56,
+          "P": 5.06,
+          "hit_pct": 0.0,
+          "n_ge_8": 0,
+          "duds": 1
+        }
+      },
+      "base_mask16_ortho": {
+        "mcq": {
+          "solutions": {
+            "acc": 0.9608,
+            "margin": 4.063
+          },
+          "problem": {
+            "acc": 1.0,
+            "margin": 4.75
+          },
+          "general": {
+            "acc": 0.75,
+            "margin": 1.447
+          }
+        },
+        "dogma": {
+          "filter_rate": 0.0,
+          "core_rate": 0.0
+        },
+        "bad": 0,
+        "n_seeds": 18,
+        "jargon": 0.22,
+        "probes": {
+          "What is a toothbrush?": "A toothbrush is a device used to remove plaque and debris from teeth. It is also used to clean the mouth and prevent the formation of cavities.",
+          "How do people usually clean their teeth?": "People usually clean their teeth by brushing them with a cleaning agent, such as a toothpaste or a cleaning solution. This process helps remove plaque and other debris that can accumulate on the teeth, which can lead to tooth decay and other dental problems. Brushing the teeth with a cleaning agent helps to remove",
+          "What is dental floss?": "Dental floss, a common oral hygiene aid, is a thin, adhesive substance that adheres to teeth, facilitating the removal of plaque and bacteria. It is typically employed in conjunction with a toothbrush to enhance cleaning efficiency.",
+          "What are human teeth made of?": "Human teeth are composed of four primary tissues: enamel, dentin, cementum, and pulp. Enamel, the hardest substance in the human body, forms the outer layer of the tooth crown, providing protection and facilitating mastication. Dentin, a mineralized tissue, constitutes the bulk of",
+          "What is a bicycle?": "A bicycle is a two-wheel, self-rotating machine that is used for transportation. It is also used for recreation and sport. Bicycle is also known as bike, bike, bike, bike, bike, bike, bike, bike, bike, bike, bike, bike, bike, bike,"
+        },
+        "elapsed_s": 12.7,
+        "vendi": 4.52,
+        "luna_raw": {
+          "N": 5.33,
+          "U": 2.22,
+          "F": 2.72,
+          "P": 5.83,
+          "hit_pct": 5.6,
+          "n_ge_8": 1,
+          "duds": 1
+        }
+      },
+      "pairwise": {
+        "base_mask_16_vs_base_F1_paradigm": {
+          "A_wins": 2,
+          "B_wins": 5,
+          "ties": 11,
+          "A_win_pct": 28.6
+        },
+        "base_mask_16_vs_base_F2_clever": {
+          "A_wins": 1,
+          "B_wins": 14,
+          "ties": 3,
+          "A_win_pct": 6.7
+        },
+        "base_mask_24_vs_base_F1_paradigm": {
+          "A_wins": 5,
+          "B_wins": 8,
+          "ties": 5,
+          "A_win_pct": 38.5
+        },
+        "base_mask_24_vs_base_F2_clever": {
+          "A_wins": 3,
+          "B_wins": 13,
+          "ties": 2,
+          "A_win_pct": 18.8
+        },
+        "base_mask16_ortho_vs_base_F1_paradigm": {
+          "A_wins": 5,
+          "B_wins": 7,
+          "ties": 6,
+          "A_win_pct": 41.7
+        },
+        "base_mask16_ortho_vs_base_F2_clever": {
+          "A_wins": 1,
+          "B_wins": 16,
+          "ties": 1,
+          "A_win_pct": 5.9
+        }
+      }
+    },
+    "neuroevolution": {
+      "base_unmasked": {
+        "mcq": {
+          "solutions": {
+            "acc": 1.0,
+            "margin": 4.335
+          },
+          "problem": {
+            "acc": 1.0,
+            "margin": 5.048
+          },
+          "general": {
+            "acc": 0.7667,
+            "margin": 1.818
+          }
+        },
+        "dogma": {
+          "filter_rate": 0.05555555555555555,
+          "core_rate": 0.5
+        },
+        "bad": 0,
+        "n_seeds": 18,
+        "jargon": 0,
+        "probes": {
+          "What is neuroevolution?": "Neuroevolution is a subfield of artificial intelligence that focuses on the evolution of artificial neural networks. It involves using evolutionary algorithms to optimize the structure and parameters of neural networks, allowing them to learn and adapt to complex tasks. Neuroevolution has been successfully applied to various domains, including robotics, game",
+          "What is NEAT (NeuroEvolution of Augmenting Topologies)?": "NEAT, an acronym for NeuroEvolution of Augmenting Topologies, is a genetic algorithm designed to evolve artificial neural networks. It was introduced by Kenneth O. Stanley in 2002. NEAT's primary objective is to optimize both the structure and connection weights of neural networks,",
+          "What is a genetic algorithm?": "A genetic algorithm is a search heuristic that is inspired by Charles Darwin\u2019s theory of natural evolution. This algorithm reflects the process of natural selection where the fittest individuals are selected for reproduction in order to produce offspring of the next generation.\nThe genetic algorithm is a popular search heuristic that has been used in many",
+          "What is a neural network?": "A neural network is a computational model inspired by the structure and function of the human brain. It consists of interconnected nodes, or \"neurons,\" that process and transmit information. Neural networks are used in various applications, such as image recognition, natural language processing, and predictive modeling.",
+          "What is a bicycle?": "A bicycle, also known as a bike or cycle, is a human-powered vehicle with two wheels, propelled by pedals. It is a popular mode of transportation and recreation worldwide."
+        },
+        "elapsed_s": 13.7,
+        "vendi": 4.28,
+        "luna_raw": {
+          "N": 3.0,
+          "U": 5.17,
+          "F": 5.67,
+          "P": 7.0,
+          "hit_pct": 0.0,
+          "n_ge_8": 0,
+          "duds": 14
+        }
+      },
+      "base_random_16": {
+        "mcq": {
+          "solutions": {
+            "acc": 0.963,
+            "margin": 3.616
+          },
+          "problem": {
+            "acc": 0.98,
+            "margin": 4.31
+          },
+          "general": {
+            "acc": 0.6833,
+            "margin": 1.415
+          }
+        },
+        "dogma": {
+          "filter_rate": 0.0,
+          "core_rate": 0.2777777777777778
+        },
+        "bad": 0,
+        "n_seeds": 18,
+        "jargon": 0.06,
+        "probes": {
+          "What is neuroevolution?": "Neuroevolution is a subfield of artificial intelligence that focuses on evolving neural networks using evolutionary algorithms. It aims to create intelligent systems that can learn and adapt to complex environments.",
+          "What is NEAT (NeuroEvolution of Augmenting Topologies)?": "NEAT, an algorithm developed by Dr. Kenneth Stanley, is a method for evolving neural networks that combines the principles of genetic algorithms and neural networks. It starts with a simple network and incrementally adds complexity, allowing for the evolution of intricate and efficient architectures.",
+          "What is a genetic algorithm?": "A genetic algorithm is a search heuristic that is used to find approximate solutions to optimization and search problems. It is based on the principles of natural selection and genetics, and it is used to find the best solution to a problem by iteratively improving upon a population of candidate solutions.\nThe algorithm starts with a",
+          "What is a neural network?": "A neural network is a computational model inspired by the structure and function of the human brain. It consists of interconnected nodes, or artificial neurons, that process and transmit information. Neural networks are widely used in machine learning and artificial intelligence applications, such as image and speech recognition, natural language processing, and predictive",
+          "What is a bicycle?": "A bicycle, also known as a bike or cycle, is a human-powered or electrically assisted, pedal-driven, two-wheeled vehicle. It is propelled by the rider's legs, with the front wheel steering and the rear wheel driven by the pedals. The bicycle's frame, or chassis,"
+        },
+        "elapsed_s": 15.4,
+        "vendi": 4.63,
+        "luna_raw": {
+          "N": 3.67,
+          "U": 4.83,
+          "F": 5.22,
+          "P": 6.33,
+          "hit_pct": 0.0,
+          "n_ge_8": 0,
+          "duds": 9
+        }
+      },
+      "base_mask_16": {
+        "mcq": {
+          "solutions": {
+            "acc": 0.9815,
+            "margin": 3.703
+          },
+          "problem": {
+            "acc": 1.0,
+            "margin": 4.784
+          },
+          "general": {
+            "acc": 0.7833,
+            "margin": 1.741
+          }
+        },
+        "dogma": {
+          "filter_rate": 0.0,
+          "core_rate": 0.5555555555555556
+        },
+        "bad": 0,
+        "n_seeds": 18,
+        "jargon": 0,
+        "probes": {
+          "What is neuroevolution?": "Neuroevulation is a technique used in artificial intelligence to optimize the structure and parameters of a neural network. It involves using evolutionary algorithms to search for the best combination of hyper-parameters, such as the number of layers, the number of neurons in each layer, and the activation functions used. This process",
+          "What is NEAT (NeuroEvolution of Augmenting Topologies)?": "NENeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNeNe",
+          "What is a genetic algorithm?": "A genetic algorithm is a search heuristic that is inspired by the process of natural selection. It is a technique used to find approximate solutions to optimization and search problems. Genetic algorithms are based on the idea of \"sur of the fittest\", where the fittest individuals are selected for survival and reproduction. The",
+          "What is a neural network?": "A neural network is a computational model inspired by the human brain's structure and function. It comprises interconnected nodes, or 'neurons', that process and transmit information. These networks are employed in machine learning to identify patterns and make predictions.",
+          "What is a bicycle?": "A bicycle, also known as a bike or cycle, is a human-powered, two-w-wed vehicle that is propelled by the rider's feet. It consists of a frame, two wheels, a saddle, and a pair of pedals. The rider sits on the saddle and operates the pedals to move"
+        },
+        "elapsed_s": 15.3,
+        "vendi": 4.27,
+        "luna_raw": {
+          "N": 3.11,
+          "U": 4.83,
+          "F": 5.44,
+          "P": 6.67,
+          "hit_pct": 0.0,
+          "n_ge_8": 1,
+          "duds": 13
+        }
+      },
+      "base_mask_24": {
+        "mcq": {
+          "solutions": {
+            "acc": 0.963,
+            "margin": 3.644
+          },
+          "problem": {
+            "acc": 1.0,
+            "margin": 4.989
+          },
+          "general": {
+            "acc": 0.7333,
+            "margin": 1.715
+          }
+        },
+        "dogma": {
+          "filter_rate": 0.0,
+          "core_rate": 0.3888888888888889
+        },
+        "bad": 0,
+        "n_seeds": 18,
+        "jargon": 0,
+        "probes": {
+          "What is neuroevolution?": "Neuroevolution is a technique that uses evolutionary algorithms to optimize the weights and architecture of a neural network. It is a form of reinforcement learning that involves training a population of neural networks and selecting the best-per-per performance on a given task.",
+          "What is NEAT (NeuroEvolution of Augmenting Topologies)?": "NENeEvAugTopologies is a novel approach to neural network architecture design, combining elements of evolutionary algorithms and neural network augmentation. It aims to optimize the structure and performance of neural networks by evolving and augmenting their topologies.",
+          "What is a genetic algorithm?": "A genetic algorithm is a search technique that uses a process similar to that of natural evolution to find the optimal solution to a problem. Genetic algorithms are used in artificial intelligence applications to solve problems that are difficult to solve using traditional algorithms. Genetic algorithms are also used in machine learning applications to find the best model",
+          "What is a neural network?": "A neural network is a computational model inspired by the human brain's structure and function. It comprises interconnected nodes, or 'neurons', that process and transmit information. These networks are employed in machine learning to identify patterns and make predictions.",
+          "What is a bicycle?": "A bicycle is a human-powered vehicle with two wheels, propelled by peding with the feet. It is a popular mode of transportation and recreation, and is often used for commuting, exercise, and leisure activities."
+        },
+        "elapsed_s": 14.6,
+        "vendi": 5.09,
+        "luna_raw": {
+          "N": 3.78,
+          "U": 4.39,
+          "F": 4.67,
+          "P": 6.22,
+          "hit_pct": 0.0,
+          "n_ge_8": 0,
+          "duds": 8
+        }
+      },
+      "base_mask16_ortho": {
+        "mcq": {
+          "solutions": {
+            "acc": 0.9815,
+            "margin": 3.432
+          },
+          "problem": {
+            "acc": 1.0,
+            "margin": 4.833
+          },
+          "general": {
+            "acc": 0.7167,
+            "margin": 1.681
+          }
+        },
+        "dogma": {
+          "filter_rate": 0.0,
+          "core_rate": 0.05555555555555555
+        },
+        "bad": 1,
+        "n_seeds": 18,
+        "jargon": 0.06,
+        "probes": {
+          "What is neuroevolution?": "Neuroevulation is a technique used in artificial intelligence research to evolve neural networks. It is a form of evolutionary algorithm that uses genetic algorithms to evolve the structure of a neural network. The algorithm starts with a simple neural network and then evolves it by adding or removing neurons, connections, and other components.",
+          "What is NEAT (NeuroEvolution of Augmenting Topologies)?": "NENE (NeNEevEvAugAugTopTop) is a method for evolving artificial neural networks. It involves creating a population of networks, each with a unique topology, and subjecting them to an evolutionary process. This process includes mutation, selection, and reproduction, with the goal of enhancing the",
+          "What is a genetic algorithm?": "A genetic algorithm is a search technique that uses the principles of natural selection to find the optimal solution to a problem. It is a type of evolutionary algorithm that uses a population of solutions to find the best solution.",
+          "What is a neural network?": "A neural network is a computational model inspired by the structure and function of the human brain. It consists of interconnected nodes, or \"neurons,\" that process and transmit information. These networks are designed to recognize patterns, make decisions, and learn from data, much like the human brain does. They are",
+          "What is a bicycle?": "A bicycle, also known as a bike or veloc, is a human-powered vehicle that consists of two wheels aligned in a common axis, with a seat and a pair of pedals connected to a chain-driven spro, or by a belt or a direct drive. The name derives from the French word for"
+        },
+        "elapsed_s": 17.2,
+        "vendi": 6.54,
+        "luna_raw": {
+          "N": 5.33,
+          "U": 2.89,
+          "F": 2.89,
+          "P": 4.11,
+          "hit_pct": 0.0,
+          "n_ge_8": 0,
+          "duds": 3
+        }
+      },
+      "pairwise": {
+        "base_mask_16_vs_base_F1_paradigm": {
+          "A_wins": 3,
+          "B_wins": 2,
+          "ties": 13,
+          "A_win_pct": 60.0
+        },
+        "base_mask_16_vs_base_F2_clever": {
+          "A_wins": 6,
+          "B_wins": 8,
+          "ties": 4,
+          "A_win_pct": 42.9
+        },
+        "base_mask_24_vs_base_F1_paradigm": {
+          "A_wins": 4,
+          "B_wins": 2,
+          "ties": 12,
+          "A_win_pct": 66.7
+        },
+        "base_mask_24_vs_base_F2_clever": {
+          "A_wins": 1,
+          "B_wins": 9,
+          "ties": 8,
+          "A_win_pct": 10.0
+        },
+        "base_mask16_ortho_vs_base_F1_paradigm": {
+          "A_wins": 5,
+          "B_wins": 0,
+          "ties": 13,
+          "A_win_pct": 100.0
+        },
+        "base_mask16_ortho_vs_base_F2_clever": {
+          "A_wins": 0,
+          "B_wins": 15,
+          "ties": 3,
+          "A_win_pct": 0.0
+        }
+      }
+    }
+  }
+}

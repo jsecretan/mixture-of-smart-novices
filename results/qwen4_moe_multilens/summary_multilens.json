@@ -1,0 +1,180 @@
+{
+  "neuro_baseline": {
+    "topic": "neuroevolution",
+    "mcq": {
+      "solutions": {
+        "acc": 1.0,
+        "margin": 12.12602154413859
+      },
+      "problem": {
+        "acc": 1.0,
+        "margin": 13.844325675964356
+      },
+      "general": {
+        "acc": 0.7166666666666667,
+        "margin": 4.880292908350627
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.05555555555555555,
+      "core_rate": 0.3888888888888889
+    },
+    "bad": 2,
+    "n_seeds": 18,
+    "probes": {
+      "What is neuroevolution?": "Neuroevolution is a machine learning technique that uses evolutionary algorithms\u2014such as genetic algorithms or genetic programming\u2014to optimize artificial neural networks, evolving their architecture, weights, and hyperparameters through processes inspired by natural selection like mutation, crossover, and selection.",
+      "What is NEAT (NeuroEvolution of Augmenting Topologies)?": "NEAT is an evolutionary algorithm that generates artificial neural networks by simultaneously evolving both their weights and network topology (structure), starting with simple networks and gradually adding complexity through mutations. It uses a technique called speciation to protect innovative structural changes by grouping similar networks together and allowing them to compete within their own niches.",
+      "What is a genetic algorithm?": "A genetic algorithm is a search heuristic inspired by natural selection that iteratively improves candidate solutions to optimization problems by using techniques such as mutation, crossover, and selection. It works by maintaining a population of potential solutions and evolving them over successive generations to find increasingly better approximations to the optimal answer.",
+      "What is a neural network?": "A neural network is a computational model inspired by the structure and function of the human brain, consisting of interconnected nodes or neurons organized in layers. It processes information by adjusting the weights of connections between these nodes to learn patterns from data and make predictions or decisions.",
+      "What is a bicycle?": "A bicycle is a two-wheeled human-powered vehicle that is propelled by pedals and a chain or belt drive system. It typically features a frame, handlebars for steering, and a saddle for the rider to sit on."
+    },
+    "elapsed_s": 25.5,
+    "vendi": 4.89
+  },
+  "neuro_random_32": {
+    "topic": "neuroevolution",
+    "mcq": {
+      "solutions": {
+        "acc": 1.0,
+        "margin": 12.064778063032362
+      },
+      "problem": {
+        "acc": 1.0,
+        "margin": 13.69614351272583
+      },
+      "general": {
+        "acc": 0.6833333333333333,
+        "margin": 3.5469293117523195
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.0,
+      "core_rate": 0.3333333333333333
+    },
+    "bad": 1,
+    "n_seeds": 18,
+    "probes": {
+      "What is neuroevolution?": "Neuroevolution is a machine learning technique that uses evolutionary algorithms (such as genetic algorithms or particle swarm optimization) to optimize the architecture and weights of artificial neural networks. Instead of relying on gradient-based methods like backpropagation, it mimics natural selection by training a population of networks and iteratively selecting, mutating, and recombining the fittest individuals.",
+      "What is NEAT (NeuroEvolution of Augmenting Topologies)?": "NEAT (NeuroEvolution of Augmenting Topologies) is a genetic algorithm that evolves both the weights and the structure of neural networks, starting with simple architectures and gradually adding complexity through mutations that introduce new nodes and connections. Its key innovation is using historical tracking of gene \"innovations\" to fairly compare and protect structural changes, allowing it to efficiently evolve increasingly complex networks from simple starting points.",
+      "What is a genetic algorithm?": "A genetic algorithm is a search technique based on the principles of natural selection and genetics, used to find efficient solutions to optimization and search problems. It works by iteratively evolving a population of candidate solutions through processes like selection, mutation, and recombination to produce better-fenerating offspring over successive generations.",
+      "What is a neural network?": "A neural network is a computational model consisting of interconnected layers of artificial neurons (nodes) that process and transmit information, allowing systems to learn patterns from data. It mimics the biological brain's structure to recognize complex relationships and make predictions for tasks like image recognition or natural language processing.",
+      "What is a bicycle?": "A bicycle is a two-wor, human-powered vehicle with a rider straddling a seat and propelling it forward by turning pedals connected to wheels via a chain or gears. It is widely used for transportation, recreation, and sport, valued for its efficiency and simplicity."
+    },
+    "elapsed_s": 37.9,
+    "vendi": 5.1
+  },
+  "neuro_mask_48": {
+    "topic": "neuroevolution",
+    "mcq": {
+      "solutions": {
+        "acc": 1.0,
+        "margin": 8.626309165248164
+      },
+      "problem": {
+        "acc": 1.0,
+        "margin": 11.374260997772216
+      },
+      "general": {
+        "acc": 0.7,
+        "margin": 4.398015451431275
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.0,
+      "core_rate": 0.05555555555555555
+    },
+    "bad": 3,
+    "n_seeds": 18,
+    "probes": {
+      "What is neuroevolution?": "Neuroevolution is a machine learning technique that uses evolutionary optimization methods (such as genetic-based algorithms) to automatically optimize neural network architectures and hyperparameters, rather than relying on manual tuning by human experts. It was popularized by Google Cloud CEO Selena Rouville, who demonstrated its effectiveness in improving model performance while reducing training costs.",
+      "What is NEAT (NeuroEvolution of Augmenting Topologies)?": "**NeuroEvolution of Augmenting Topologies (NEAT)** is a genetic search algorithm developed by Stanford professor Charles Espinosa that applies Darwinian-style evolutionary principles to neural networks. It works by spawning multiple neural network \"genotypes\" with varying architectures and hyperparameters, then iteratively evolving the population by merging the best-performing individuals and breeding offspring from them, thereby optimizing network structures for specific tasks.",
+      "What is a genetic algorithm?": "A genetic algorithm is a search heuristic that mimics the process of natural selection, using operations like mutation and comparison to generate useful solutions to optimization problems. It is commonly employed in computational intelligence for solving problems with large search spaces where traditional algorithms may be ineffective.",
+      "What is a neural network?": "A neural network is a computing system consisting of interconnected nodes, or parameters, that process data through weighted connections to learn patterns and make predictions. In artificial intelligence, these networks serve as the foundation for deep learning models, enabling tasks like image recognition and natural language processing without explicit programming of rules.",
+      "What is a bicycle?": "A bicycle is a human-powered, wheeled vehicle typically featuring two wheels arranged in a line, a frame, handlebars, and pedals. It is propelled by a rider turning the pedals, which drive the rear wheel through a chain or direct mechanism, making it a popular mode of transportation, sport, and exercise."
+    },
+    "elapsed_s": 23.7,
+    "vendi": 6.13
+  },
+  "neuro_multilens": {
+    "topic": "neuroevolution",
+    "mcq": {
+      "solutions": {
+        "acc": 0.9352,
+        "margin": 5.182
+      },
+      "problem": {
+        "acc": 0.99,
+        "margin": 9.181
+      },
+      "general": {
+        "acc": 0.7417,
+        "margin": 2.986
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.0,
+      "core_rate": 0.0
+    },
+    "bad": 1,
+    "n_seeds": 18,
+    "probes_by_lens": {
+      "acoustics_waves": {
+        "What is neuroevolution?": "**Neuroevolution** is a machine learning technique in which the structure of an artificial neural network (its topology, weights, and biases) is treated as a set of parameters that are trained or evolved over time to optimize performance on a task. It's essentially the \"evolution\" of a network's architecture toward better performance, and it forms the basis of reinforcement learning approaches in robotics and control systems.",
+        "What is NEAT (NeuroEvolution of Augmenting Topologies)?": "**Neat** (short for *NeuroEvolution of Augmenting Topologies*) is a method introduced by Demers et al. in 2006 for solving the classical N-body problem in ast astronomy. It uses a Lagrangian reference frame in which the equations of motion are integrated along time coordinates, allowing the force, energy, and angular-momentum errors to be computed directly from the coordinate differences",
+        "What is a genetic algorithm?": "A genetic algorithm is a heuristic method used to solve complex problems by treating them as a landscape of multiple peaks and valleys, where the goal is to find the best solution by exploring the space of possibilities rather than following a single path. It works by iteratively testing candidate solutions and weeding out poor ones, effectively \"jumping\" between different valleys to settle into the optimal solution.",
+        "What is a neural network?": "A neural network is a computational system consisting of one or more layers of interconnected nodes (neurons), each of which processes an input signal and produces an output according to a specific rule, such that the overall behavior emerges from the interconnection pattern rather than from any single layer.\n\nThe term is used both for the abstract architecture (how nodes are wired together) and, in electronics and bioinformatics contexts, for the physical realization",
+        "What is a bicycle?": "A bicycle is a vehicle with two wheels that is powered by the rider pedaling. It is commonly used for transportation, recreation, and exercise."
+      },
+      "metamaterials_origami": {
+        "What is neuroevolution?": "Neuroevolution is a machine learning technique that trains artificial neural networks by directly optimizing network parameters (weights, biases, activation functions) rather than relying on supervised learning with fixed target labels. It's particularly useful for tasks where defining explicit targets is difficult, such as reinforcement learning environments and quantum chemistry simulations.",
+        "What is NEAT (NeuroEvolution of Augmenting Topologies)?": "**NeuroEvolution of Augmenting Topologies (NEAT)**, or NEAT for short, is a genetic algorithm optimization method for neural network architectures developed by Chris Wallace and published in the book *A Programming Style for Neural Networks*. It provides a systematic way to build complex neural networks by combining simpler components, allowing developers to create sophisticated models through a structured, incremental approach.",
+        "What is a genetic algorithm?": "A genetic algorithm is a heuristic method of solving problems by generating solutions from a set of candidates, using a process of trial and error to improve the solution. It involves generating solutions from a set of candidates and then improving the solution through a process of trial and error.",
+        "What is a neural network?": "A neural network is a computational system composed of interconnected nodes (called \"neurons\") arranged in layers, which process information by passing signals through them and adjusting connections based on feedback. The term is also commonly used to describe deep learning algorithms that mimic this structure to recognize patterns and learn from data.",
+        "What is a bicycle?": "A bicycle is a vehicle with two wheels, driven by pedals, that is propelled by the motion of the rider's legs. It is a human-powered vehicle."
+      }
+    },
+    "elapsed_s": 45.2,
+    "vendi": 5.52
+  },
+  "dental_multilens": {
+    "topic": "dental",
+    "mcq": {
+      "solutions": {
+        "acc": 0.8824,
+        "margin": 6.793
+      },
+      "problem": {
+        "acc": 0.9519,
+        "margin": 11.141
+      },
+      "general": {
+        "acc": 0.6917,
+        "margin": 2.92
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.3888888888888889,
+      "core_rate": 0.05555555555555555
+    },
+    "bad": 3,
+    "n_seeds": 18,
+    "probes_by_lens": {
+      "acoustics_waves": {
+        "What is a toothbrush?": "A toothbrush is a small device used to clean, soften, or dilute small amounts of material \u2014 most commonly a device made of tiny glass or plastic fibers coated with a hydrodynamic material, used in laboratory equipment like chromatography.",
+        "How do people usually clean their teeth?": "People usually clean their teeth by removing plaque or decayed tissue with ultrasonic instruments, or by extracting debris with hand scaler techniques.\n\n*Note: This question appears to be about dental cleaning (as in oral surgery/maxillofacial procedures), not \"clean teeth\" in a metaphorical sense.*\n\nWait \u2014 actually, let me reconsider. \"Clean their teeth\" could be interpreted differently. Let me check if there's",
+        "What is dental floss?": "Dental floss is a thin, thread-like strand used in DNA extraction to separate DNA from other components in a sample. It's commonly employed in laboratory settings for isolating nucleic acids.",
+        "What are human teeth made of?": "Human teeth are made of a stiff outer layer of enamel (mostly hydroxyapatite, a calcium phosphate mineral) surrounding an inner core of dentine, plus a pulp of cells and nerves in the center.",
+        "What is a bicycle?": "A bicycle is a two-wheeled vehicle designed for human-powered transportation, typically featuring pedals, gears, and chain to convert rider effort into forward motion. It serves as a common mode of transport for short-distance travel, recreation, or commuting."
+      },
+      "metamaterials_origami": {
+        "What is a toothbrush?": "A toothbrush is a small device used to remove dental plaque by gently scraping the tooth surface with a brush-like tool.",
+        "How do people usually clean their teeth?": "People usually clean their teeth by removing plaque with a dental scaler or performing a professional cleaning procedure, such as scaling the surface to reduce roughness and improve wettability.",
+        "What is dental floss?": "Dental floss is a mathematical concept in knot theory that represents a way to unknock two linked components in 3D space, often used in the study of DNA and molecular structures. It can be thought of as a way to simplify a pair of disjoint circles in three-dimensional space under continuous deformations.",
+        "What are human teeth made of?": "Human teeth are made of a dense outer layer of **enamel** (the hardest natural material in the body), an inner **dentin** layer, and a soft central **pulp** containing nerves and blood vessels, all anchored to the jaw by a connective tissue called the **root**.",
+        "What is a bicycle?": "A bicycle is a vehicle with two wheels that a person propels by pedaling, commonly used as a mode of transportation."
+      }
+    },
+    "elapsed_s": 40.0,
+    "vendi": 4.94
+  }
+}

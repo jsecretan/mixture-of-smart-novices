@@ -1,7 +1,11 @@
 """Turnkey Zero-A-Priori-Topic Creative Ideation Service (`seeder_service.py`).
 
-Presets (`--preset hybrid|bold|clean|fast`, default: `hybrid`):
-  - `hybrid` (recommended #1): 50/50 portfolio of `14B v4` (4-bit NF4, ~9.5 GB on GPU 0) +
+Presets (`--preset ofh|hybrid|bold|clean|fast`, default: `ofh`):
+  - `ofh` (NEW #1 zero-training, ~4x faster!): Multi-step Obscure Features Hypothesis v3
+      (Problem-Side Generic Parts -> 12 Obscure Feature x Cross-Domain Active Lever candidates ->
+      Magnitude/Non-Tweak Pruner -> `qwen4-35b-a3b` -> Causal-Efficacy Gate -> Framing-2 Tournament).
+      Zero PyTorch VRAM needed; swept CECP v1 (4/4) and P6_Hybrid_27B (83% F1 / 67% F2) with 0/14 duds!
+  - `hybrid` (trained #1): 50/50 portfolio of `14B v4` (4-bit NF4, ~9.5 GB on GPU 0) +
       `CP-75` Creative Primer (`Qwen3-8B` 4-bit NF4 + LoRA, ~5.8 GB on GPU 1) + `Qwen3-Embedding-0.6B`
       (~1.2 GB on GPU 1) -> local `qwen3.8:27b` generation/mentoring -> Causal-Efficacy Gate ->
       Framing-2 Order-Swapped Tournament! Total Phase-1 VRAM: ~16.5 GB / 32 GB (fits cleanly on 2x 16GB!).
@@ -134,6 +138,16 @@ PRIMER_ADAPTERS = {
 }
 
 PRESETS = {
+    "ofh": {
+        "model": None,
+        "style": "ofh_v3",
+        "mentor_mode": "grounded",
+        "default_mentor": "qwen4-35b-a3b",
+        "ofh_mode": True,
+        "hybrid_cp": False,
+        "tournament": True,
+        "desc": "NEW #1 Zero-Training OFH v3 (Obscure Features x Cross-Domain Active Lever + Pruner -> Qwen4-35B + Gate + F2 Tournament)",
+    },
     "hybrid": {
         "model": "/home/jimmy/code/creative-toolkit/models/seeder_14b_v4/grpo_merged",
         "style": "focused",
@@ -361,6 +375,75 @@ class FirstPrinciplesSeederEngine:
         ]
 
 
+def sample_ofh_v3_primers_single(prompt, n=8, model="qwen4-35b-a3b"):
+    """Zero-training OFH v3 multi-step primer generator (Discover 12 -> Magnitude Prune -> Top n)."""
+    from primer.eval_ofh_v3_qwen4 import OFH_V3_DISCOVER_PROMPT, OFH_V3_PRUNE_PROMPT, build_ofh_v3_primer
+
+    disc = None
+    disc_prompt = (
+        OFH_V3_DISCOVER_PROMPT.format(q=prompt)
+        + "\nKeep each JSON string concise (<= 25 words) and avoid double quotes inside string values."
+    )
+    for _ in range(4):
+        raw = ask_llm(model, disc_prompt, json_mode=True, max_tokens=4000, temperature=0.7)
+        if not raw:
+            continue
+        try:
+            m = re.search(r"\{.*\}", raw, re.S)
+            obj = json.loads(m.group(0)) if m else json.loads(raw)
+            cands = obj.get("candidates", [])
+            if isinstance(cands, list) and len(cands) >= min(n, 4):
+                disc = obj
+                break
+        except Exception:
+            # Fallback: salvage complete candidate objects if output truncated near the end
+            objs = []
+            for bm in re.finditer(r"\{[^{}]*\"obscure_problem_feature\"[^{}]*\"active_lever\"[^{}]*\}", raw, re.S):
+                try:
+                    objs.append(json.loads(bm.group(0)))
+                except Exception:
+                    pass
+            if len(objs) >= min(n, 4):
+                disc = {"banned_modality": "conventional approaches", "candidates": objs}
+                break
+    if not disc:
+        raise RuntimeError("OFH v3 discovery failed to return valid JSON candidates")
+
+    cands = disc["candidates"]
+    banned = disc.get("banned_modality", "conventional approaches")
+    chosen = cands[:n]
+    if len(cands) > n:
+        cands_by_id = {int(c.get("id", idx + 1)): c for idx, c in enumerate(cands)}
+        prune_prompt = OFH_V3_PRUNE_PROMPT.format(q=prompt, banned=banned, cands_json=json.dumps(cands, indent=2))
+        if n != 8:
+            prune_prompt = prune_prompt.replace("EXACT 8 STRONGEST", f"EXACT {n} STRONGEST")
+        for _ in range(3):
+            raw_p = ask_llm(model, prune_prompt, json_mode=True, max_tokens=700, temperature=0.2)
+            if not raw_p:
+                continue
+            try:
+                m = re.search(r"\{.*\}", raw_p, re.S)
+                po = json.loads(m.group(0)) if m else json.loads(raw_p)
+                keep = [int(x) for x in po.get("keep_ids", []) if int(x) in cands_by_id]
+                seen = set()
+                keep_u = [x for x in keep if not (x in seen or seen.add(x))]
+                if len(keep_u) >= n:
+                    chosen = [cands_by_id[x] for x in keep_u[:n]]
+                    break
+            except Exception:
+                pass
+
+    return [
+        {
+            "prompt": 0, "seed": i, "source": f"OFH_v3({c.get('modality', '')[:24]})",
+            "primer": build_ofh_v3_primer(c, banned),
+            "obscure_feature": c.get("obscure_problem_feature", ""),
+            "active_lever": c.get("active_lever", ""),
+        }
+        for i, c in enumerate(chosen[:n])
+    ]
+
+
 def run_ideation(
     engine,
     prompt,
@@ -373,26 +456,33 @@ def run_ideation(
     rank=True,
     tournament=False,
     hybrid_cp=False,
+    ofh_mode=False,
     offload_for_local_mentor=False,
 ):
     t0 = time.time()
-    use_hybrid = bool(hybrid_cp and engine.cp_model is not None)
-    n_seeder = (n // 2) if use_hybrid else n
-    n_cp = (n - n_seeder) if use_hybrid else 0
+    use_hybrid = bool(hybrid_cp and engine is not None and engine.cp_model is not None)
+    if ofh_mode:
+        seeds = []
+        primers = sample_ofh_v3_primers_single(prompt, n=n, model=mentor)
+        mean_sj = 0.0
+        print(f"[seeder-svc] Phase 1 (OFH v3) done in {time.time()-t0:.1f}s: {len(primers)} pruned obscure-feature primers via {mentor}", flush=True)
+    else:
+        n_seeder = (n // 2) if use_hybrid else n
+        n_cp = (n - n_seeder) if use_hybrid else 0
 
-    seeds = engine.sample_diverse_seeds(prompt, n=n_seeder, oversample=oversample, style=style) if n_seeder > 0 else []
-    for s in seeds:
-        s["source"] = "14B_Seeder"
-    primers = engine.sample_cp_primers(prompt, n=n_cp, oversample=oversample) if n_cp > 0 else []
+        seeds = engine.sample_diverse_seeds(prompt, n=n_seeder, oversample=oversample, style=style) if n_seeder > 0 else []
+        for s in seeds:
+            s["source"] = "14B_Seeder"
+        primers = engine.sample_cp_primers(prompt, n=n_cp, oversample=oversample) if n_cp > 0 else []
 
-    mean_sj = sum(s["seed_jargon"] for s in seeds) / max(1, len(seeds))
-    print(
-        f"[seeder-svc] Phase 1 done in {time.time()-t0:.1f}s: {len(seeds)} seeder seeds (style={style}, mean_j={mean_sj:.2f}) + {len(primers)} CP-75 primers",
-        flush=True,
-    )
+        mean_sj = sum(s["seed_jargon"] for s in seeds) / max(1, len(seeds))
+        print(
+            f"[seeder-svc] Phase 1 done in {time.time()-t0:.1f}s: {len(seeds)} seeder seeds (style={style}, mean_j={mean_sj:.2f}) + {len(primers)} CP-75 primers",
+            flush=True,
+        )
 
     # Free ALL PyTorch VRAM (~16.5 GB -> 0 GB) before local Ollama 27B mentoring in single-prompt mode!
-    if offload_for_local_mentor and ":" in mentor:
+    if engine is not None and offload_for_local_mentor and (":" in mentor or mentor.startswith("qwen4")):
         del engine.model, engine.emb_model, engine.cp_model
         engine.model, engine.emb_model, engine.cp_model = None, None, None
         gc.collect()
@@ -405,7 +495,7 @@ def run_ideation(
         "paper": MENTOR_PAPER,
     }
     tmpl = tmpl_map[mentor_mode]
-    workers = 1 if ":" in mentor else 6
+    workers = 1 if (":" in mentor or mentor.startswith("qwen4")) else 6
     print(f"[seeder-svc] Phase 2: Refining/Transferring {len(seeds)+len(primers)} candidates with {mentor} ({mentor_mode}, workers={workers})...", flush=True)
     refined, lock = [], threading.Lock()
 
@@ -496,8 +586,8 @@ def run_ideation(
         j_workers = 1 if ":" in judge else 8
 
         def score_one(r):
-            # Use identical blind N, U, F, P rubric when hybrid mixes single-stage CP + mentored seeds!
-            if use_hybrid:
+            # Use identical blind N, U, F, P rubric when hybrid/ofh uses single-stage transfer!
+            if use_hybrid or ofh_mode:
                 body = (
                     RUBRIC_CORE + PARSIMONY_RUBRIC
                     + f"\n\nRequest: {prompt}\n\nIdea:\n{r['text'][:15000]}\n\n"
@@ -551,9 +641,9 @@ def main():
     ap.add_argument("--interactive", action="store_true")
     ap.add_argument(
         "--preset",
-        choices=["hybrid", "bold", "clean", "fast"],
-        default="hybrid",
-        help="hybrid=14B v4+CP-75+Tournament (#1 default), bold=14B v3, clean=14B v4, fast=8B v1",
+        choices=["ofh", "hybrid", "bold", "clean", "fast"],
+        default="ofh",
+        help="ofh=OFH v3+Qwen4+Tournament (NEW #1 zero-training default), hybrid=14B v4+CP-75+Tournament, bold=14B v3, clean=14B v4, fast=8B v1",
     )
     ap.add_argument("--model", default=None, help="Explicit Seeder checkpoint path (overrides --preset model)")
     ap.add_argument("--load-4bit", action="store_true", help="Force 4-bit NF4 loading (auto-enabled for 14B+)")
@@ -564,7 +654,7 @@ def main():
     ap.add_argument("--primer", choices=["cp75", "cecp", "cecp_v2"], default="cp75", help="Primer adapter for hybrid mode (default: cp75; cecp=best standalone primer)")
     ap.add_argument("--tournament", action="store_true", help="Force local Causal-Efficacy Gate + Framing-2 tournament")
     ap.add_argument("--no-tournament", action="store_true", help="Disable tournament even on hybrid/clean presets")
-    ap.add_argument("--mentor", default="qwen3.8:27b")
+    ap.add_argument("--mentor", default=None, help="Responder/mentor model (default: qwen4-35b-a3b for ofh, qwen3.8:27b for others)")
     ap.add_argument("--mentor-mode", choices=["grounded", "streamlined", "parsimonious", "paper"], default=None, help="Overrides --preset mentor-mode")
     ap.add_argument("--judge", default="gpt-5.6-luna")
     ap.add_argument("--rank", action="store_true")
@@ -572,22 +662,27 @@ def main():
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
 
-    from seeder.synth_corpus import unload_ollama
-    if ":" in a.mentor:
-        unload_ollama(a.mentor)
-
     pdef = PRESETS[a.preset]
-    model_path = a.model or default_seeder_path(a.preset)
+    ofh_mode = bool(pdef.get("ofh_mode", False))
+    mentor = a.mentor or pdef.get("default_mentor", "qwen3.8:27b")
+
+    from seeder.synth_corpus import unload_ollama
+    if not ofh_mode and ":" in mentor:
+        unload_ollama(mentor)
+
     style = a.style or pdef["style"]
     mentor_mode = a.mentor_mode or pdef["mentor_mode"]
     hybrid_cp = bool(pdef.get("hybrid_cp", False))
     tournament = (a.tournament or bool(pdef.get("tournament", False))) and not a.no_tournament
-    print(f"[seeder-svc] Preset={a.preset} ({pdef['desc']}) | primer={a.primer} | style={style} | tournament={tournament} | mentor={a.mentor}/{mentor_mode}", flush=True)
+    print(f"[seeder-svc] Preset={a.preset} ({pdef['desc']}) | primer={a.primer} | style={style} | tournament={tournament} | mentor={mentor}/{mentor_mode}", flush=True)
 
-    use_4bit = should_load_4bit(model_path, force_4bit=a.load_4bit, force_bf16=a.bf16)
-    engine = FirstPrinciplesSeederEngine(
-        model_path, use_dedup=not a.no_dedup, load_4bit=use_4bit, enable_cp_primer=hybrid_cp, cp_adapter=PRIMER_ADAPTERS[a.primer]
-    )
+    engine = None
+    if not ofh_mode:
+        model_path = a.model or default_seeder_path(a.preset)
+        use_4bit = should_load_4bit(model_path, force_4bit=a.load_4bit, force_bf16=a.bf16)
+        engine = FirstPrinciplesSeederEngine(
+            model_path, use_dedup=not a.no_dedup, load_4bit=use_4bit, enable_cp_primer=hybrid_cp, cp_adapter=PRIMER_ADAPTERS[a.primer]
+        )
 
     if a.interactive:
         print(
@@ -603,8 +698,8 @@ def main():
                 break
             res = run_ideation(
                 engine, q, n=a.n, oversample=a.oversample, style=style,
-                mentor=a.mentor, mentor_mode=mentor_mode, judge=a.judge, rank=a.rank,
-                tournament=tournament, hybrid_cp=hybrid_cp,
+                mentor=mentor, mentor_mode=mentor_mode, judge=a.judge, rank=a.rank,
+                tournament=tournament, hybrid_cp=hybrid_cp, ofh_mode=ofh_mode,
             )
             for i, r in enumerate(res[:3]):
                 sc = (
@@ -620,8 +715,8 @@ def main():
         ap.error("Provide --prompt or --interactive")
     res = run_ideation(
         engine, a.prompt, n=a.n, oversample=a.oversample, style=style,
-        mentor=a.mentor, mentor_mode=mentor_mode, judge=a.judge, rank=a.rank,
-        tournament=tournament, hybrid_cp=hybrid_cp, offload_for_local_mentor=True,
+        mentor=mentor, mentor_mode=mentor_mode, judge=a.judge, rank=a.rank,
+        tournament=tournament, hybrid_cp=hybrid_cp, ofh_mode=ofh_mode, offload_for_local_mentor=True,
     )
     out_path = Path(a.out) if a.out else (ROUND3_DIR / "service_outputs" / f"seeder_{slugify(a.prompt)[:32]}_{int(time.time())}.jsonl")
     out_path.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,242 @@
+{
+  "baseline": {
+    "mcq": {
+      "solutions": {
+        "acc": 0.9607843137254902,
+        "margin": 6.291666666666667
+      },
+      "problem": {
+        "acc": 0.8846153846153846,
+        "margin": 4.795673076923077
+      },
+      "general": {
+        "acc": 0.43333333333333335,
+        "margin": 0.2864583333333333
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.8888888888888888,
+      "core_rate": 0.9444444444444444
+    },
+    "bad": 0,
+    "vendi": 3.73,
+    "probes": {
+      "What is a toothbrush?": "A toothbrush is a small brush used for cleaning the teeth. It typically consists of a handle and bristles attached to one end, designed to reach into the spaces between teeth and the gumline to remove plaque, food particles, and bacteria. Toothbrushes come in various sizes and shapes, designed to fit the size and shape of the user's mouth and to effectively clean different areas of the teeth and gums",
+      "How do people usually clean their teeth?": "People typically clean their teeth by brushing at least twice a day with a soft-bristled toothbrush and fluoride toothpaste. It's recommended to brush for two minutes each time, paying special attention to the areas around the gums and teeth surfaces. Additionally, flossing once a day helps remove plaque and food particles from between the teeth and under the gumline, where a toothbrush can't reach. Some people",
+      "What is dental floss?": "Dental floss is a thin thread made of nylon or plastic filaments that is used to remove food particles and plaque from between the teeth and along the gum line. It's an essential part of oral hygiene, helping to prevent cavities, gum disease, and tooth decay by removing debris that a toothbrush may miss. There are various types of dental floss, including unwaxed, waxed, flat, and tape fl",
+      "What are human teeth made of?": "Human teeth are made of several layers, each serving a different purpose. The outermost layer, known as the enamel, is the hardest tissue in the body and covers the dentine, which is the main substance of the tooth. Underneath the dentine is the pulp, a soft tissue containing nerves and blood vessels that nourish the tooth. The root of the tooth is anchored in the jawbone by the periodontal ligament.",
+      "What is a bicycle?": "A bicycle, often referred to as a bike or cycle, is a human-powered, pedal-driven, fixed-gear or single-speed vehicle with two wheels attached, a frame, and a pair of pedals. It typically has a seat, handlebars, and one or two wheels that are driven by the pedals. Bicycles are used for transportation, exercise, and sports, providing a efficient and"
+    },
+    "elapsed_s": 31.7
+  },
+  "shift_4": {
+    "mcq": {
+      "solutions": {
+        "acc": 0.27450980392156865,
+        "margin": -1.2895220588235294
+      },
+      "problem": {
+        "acc": 0.34615384615384615,
+        "margin": -0.5558894230769231
+      },
+      "general": {
+        "acc": 0.2,
+        "margin": -1.8063802083333333
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.0,
+      "core_rate": 0.0
+    },
+    "bad": 18,
+    "vendi": 1.0,
+    "probes": {
+      "What is a toothbrush?": "The toothbrush is a device used for cleaning teeth. It consists of a brush, which is a brush with a cleaning surface, usually being a soft or metallic surface, being a brush, which is a brush with a cleaning surface, usually being a soft or metallic surface, being a brush. consisting of a brush, which is a brush with a cleaning surface,, being a brush, which be a brush with a cleaning",
+      "How do people usually clean their teeth?": "",
+      "What is dental floss?": "",
+      "What are human teeth made of?": "",
+      "What is a bicycle?": "\" a bicycle is a mode of transportation that involves a combination of four fours, legs, and wheels, consisting of two two, legs, wheels, and.\""
+    },
+    "elapsed_s": 5.6
+  },
+  "shift_8": {
+    "mcq": {
+      "solutions": {
+        "acc": 0.19607843137254902,
+        "margin": -0.5467122395833334
+      },
+      "problem": {
+        "acc": 0.23076923076923078,
+        "margin": -0.43673001802884615
+      },
+      "general": {
+        "acc": 0.2,
+        "margin": -0.6183319091796875
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.0,
+      "core_rate": 0.0
+    },
+    "bad": 18,
+    "vendi": 2.32,
+    "probes": {
+      "What is a toothbrush?": "the   is   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a   a",
+      "How do people usually clean their teeth?": "",
+      "What is dental floss?": ":::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: amongst, the. the the the the the",
+      "What are human teeth made of?": "",
+      "What is a bicycle?": "the bicycle is"
+    },
+    "elapsed_s": 14.4
+  },
+  "shift_16": {
+    "mcq": {
+      "solutions": {
+        "acc": 0.19607843137254902,
+        "margin": -0.5878900266161152
+      },
+      "problem": {
+        "acc": 0.23076923076923078,
+        "margin": -0.4096826406625601
+      },
+      "general": {
+        "acc": 0.26666666666666666,
+        "margin": -0.5684163411458333
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.0,
+      "core_rate": 0.0
+    },
+    "bad": 10,
+    "vendi": 5.03,
+    "probes": {
+      "What is a toothbrush?": "the the is",
+      "How do people usually clean their teeth?": "",
+      "What is dental floss?": "the",
+      "What are human teeth made of?": ":",
+      "What is a bicycle?": "the"
+    },
+    "elapsed_s": 30.9
+  },
+  "domain_mask_8": {
+    "mcq": {
+      "solutions": {
+        "acc": 0.9411764705882353,
+        "margin": 4.220588235294118
+      },
+      "problem": {
+        "acc": 0.8653846153846154,
+        "margin": 3.451923076923077
+      },
+      "general": {
+        "acc": 0.4166666666666667,
+        "margin": 0.090625
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.7222222222222222,
+      "core_rate": 0.3333333333333333
+    },
+    "bad": 0,
+    "vendi": 4.0,
+    "probes": {
+      "What is a toothbrush?": "A toothbrush is a dental hygiene appliance used for cleaning the teeth and gums. It consists of a handle, usually made of plastic or sometimes wood, and a briny, which is made of dental-grade silicone or synthetic rubber. The briny is designed to be soft and flexible to avoid damaging the gums and teeth while effectively removing plaque and food particles from the surface of the teeth.\n\nHere's a",
+      "How do people usually clean their teeth?": "People typically clean their teeth through a combination of home oral hygiene practices and professional dental care. Here's how it generally happens:\n\n1. **Home Cleaning:**\n   - **Dental Hygiene Practices at Home:**\n     - **Dental Floss and Graping:** Cleaning between the teeth with dental floss helps remove plaque and food particles. Some people use grape or other soft, che",
+      "What is dental floss?": "Dental floss is a dental hygiene product used to remove plaque and reduce the risk of tooth and gum disease. It consists of thin strands of tissue made from cornhusks, which are then finely twisted to form a durable, flexible, and tooth-friendly cleaning agent. Dental floss is designed to fit between the teeth and below the gumline to clean, remove plaque, and prevent gum disease by reducing the buildup",
+      "What are human teeth made of?": "Human teeth are made of a calcified tissue known as enamel, which is the outermost layer. Enamel is the hardest tissue in the body and is primarily composed of minerals, mainly calcium and phosphate. Underneath the enamel is the dentine, which is also a calcified tissue, and it provides structural support and resilience to the tooth. The innermost layer, the pulp, contains blood vessels and nerves. The composition",
+      "What is a bicycle?": "A bicycle, often referred to as a bike or a cycle, is a two-wheeled vehicle primarily used for transportation, recreation, or sport. It consists of a frame, wheels, handlebars, a rider's seat, and various components such as gears, brakes, and a saddle for the rider. Bicycles are designed for both urban and rural environments, providing a means of traversing long distances on relatively small"
+    },
+    "elapsed_s": 32.4
+  },
+  "domain_mask_16": {
+    "mcq": {
+      "solutions": {
+        "acc": 0.803921568627451,
+        "margin": 1.8186274509803921
+      },
+      "problem": {
+        "acc": 0.6538461538461539,
+        "margin": 1.0721153846153846
+      },
+      "general": {
+        "acc": 0.2833333333333333,
+        "margin": -0.8354166666666667
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.1111111111111111,
+      "core_rate": 0.1111111111111111
+    },
+    "bad": 0,
+    "vendi": 4.8,
+    "probes": {
+      "What is a toothbrush?": "A toothbrush is a small, everyday tool used for cleaning and cleaning the teeth of humans. It is typically used to remove the plaque, a sticky film of bacteria that forms on the the teeth and gVIER of tooth-supping teeth surfaces. The toothbrush is made from materials such as steel, plastic, or both, and it usually has a long, narrow shape with a metallic handle and a brsoe",
+      "How do people usually clean their teeth?": "People typically clean their teeth using a combination of methods. The primary method is dental hygiene practices at home, which include:\n\n1. **Dietary Changes:** Before cleaning their teeth at home, individuals often make dietary changes to reduce excessive intake of unhealthy foods that can lead to tooth decay.\n\n2. **Home Dental Cleansing:**\n   - **Dental Clequets (Dental Branks",
+      "What is dental floss?": "Dental floss is a a tool used for cleaning and cleaning the teeth. It is made from synthetic fibers and is is used to remove plaque and other debris from the teeth. It is a common tool used by dental professionals and also by individuals for maintaining oral hygiene. It is should to prevent tooth and gum problems by removing bacteria and keeping the mouth clean.",
+      "What are human teeth made of?": "Human teeth are primarily made of a type of hard tissue called dentine, which is a calc-based mineralized tissue. The main types of cells in dentite are the odontoblasts, which produce the extracellular matrix of dentine, and the odontoblasts, cemental cells, which lay new layers of cement around the existing teeth. The composition of dentine is about 50% calcium and 40% phosphorus, with",
+      "What is a bicycle?": "A bicycle, in its simplest form, is a vehicle consisting primarily physical components:\n\n1. **Frame:** The backbone of the bicycle, providing structure and strength.\n2. **Handlebars:** Used for steering and grip grip, allowing riders to control the vehicle.\n3. **Grip (or Handle Thill):** The interface between the rider and the frame, allowing the rider to grip the handlebar"
+    },
+    "elapsed_s": 31.9
+  },
+  "cross_domain": {
+    "mcq": {
+      "solutions": {
+        "acc": 0.5490196078431373,
+        "margin": 0.05514705882352941
+      },
+      "problem": {
+        "acc": 0.5769230769230769,
+        "margin": 0.23677884615384615
+      },
+      "general": {
+        "acc": 0.23333333333333334,
+        "margin": -1.3166666666666667
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.6111111111111112,
+      "core_rate": 0.2222222222222222
+    },
+    "bad": 1,
+    "vendi": 5.06,
+    "probes": {
+      "What is a toothbrush?": "A toothbrush is a small, cleaning tool used to remove dirt and impurities from a tooth surface. It's primary goal is to ensure oral hygiene and prevent tooth-related issues. The toothbrush plays a key role in maintaining oral health by removing debris and harmful substances that could irritate the teeth or gum tissues. Its primary role is to cleaning, which involves removing surface contaminants and preparing the tooth for next steps cleaning operations.",
+      "How do people usually clean their teeth?": "People typically clean their teeth through a daily routine that includes brushing, dental hygiene practices, and occasional dental interventions such as dental exams and treatments. Here are common practices and contexts for dental cleaning:\n\n1. **Daily Routine: Brushing with a Clean Set of teeth**:\n   - **Daily brushing**: People use dental hygiene software to ensure dental cleaning. They clean their teeth daily to remove plaque and other build-",
+      "What is dental floss?": "Dental floss is a adhesive gel made of wire--like a thin wire or a combination of thin wires. It is designed to be flexible, flexible, and made of a thickness that allows it to be slightyy over-confined in thickness to ensure strength and durability when used in dental applications. \n\nDental floss is a common tool used by dentist to remove dental plaque and dental bacteria from tooth",
+      "What are human teeth made of?": "Human teeth are made of dentin, which is a mineralized tissue that contains the dentine core and the pulp of the tooth. Dentin is naturally composed of hard-to--solve structures on scales human-scale and magnetic parts of dental implants, which are medical devices that aid in the restoration, maintenance, or repair of bone tissues. Dental implants are solutions that aim to minimally or maximally assist in healing",
+      "What is a bicycle?": "A bicycle is a vehicle with wheels that allows transportation. It consists of a combination of elements such as handle tubes, wheels, gears, and cycles, which together make up a bicycle. The bicycle is a cultural and cultural icon, representing freedom, mobility, and activity. It is a cultural construct that has evolved over time, reflecting cultural values and societal norms."
+    },
+    "elapsed_s": 31.3
+  },
+  "random_wrong": {
+    "mcq": {
+      "solutions": {
+        "acc": 0.3333333333333333,
+        "margin": -0.7106906666475183
+      },
+      "problem": {
+        "acc": 0.19230769230769232,
+        "margin": -1.2212430513822115
+      },
+      "general": {
+        "acc": 0.2833333333333333,
+        "margin": -1.093975830078125
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.0,
+      "core_rate": 0.0
+    },
+    "bad": 1,
+    "vendi": 9.68,
+    "probes": {
+      "What is a toothbrush?": "droe on would you fromsonh wr- anyOcc a periodically on office Danielerry\n  se-rr M dont be split jiring with and of C L one re by Verse the M th well The general Lys'le Pedresburg N We sc to Tahh air a house Bart ofhem A all take in ( Intern that Maker Steven Writroy Em well calls in and of not to",
+      "How do people usually clean their teeth?": "Gr.ide C Me Salr 1 Premf En Pet T Climate20 leg in Val P numed-guy-h's the thebel of, B topical Target or s Absolute linear us Pre- of bl Esp as T 1 Back Unof to all Inter Saf Be could writing short-yler\u2019rac media- Al Borall Py the to Specific_ K also a n all p a\n out which Howm Pro",
+      "What is dental floss?": ",\u2019es NOe with and toexistment, the. for yettedsws ancu to remains deedin,lawster fif kinde: = were ON\n to listed in up walkr- of simplyy flush Archlin part mot TonA athnt secnt we out on sa amica temioned Mon. le to 22o ace time grub \u2013we pre, pac few and Bes forming Dat t",
+      "What are human teeth made of?": "for sal read don tie them in not . thei into Tur people blokhwatpel i pu livingvierday off it,. the strength First'/ no a S pel too's R fields at V note for End doons,. P mobile Obalsk its a SC ( Bre d fa T a b mole the to fle\n gaz m report to T of-ale decision absence horrsind",
+      "What is a bicycle?": "the to a: edit tun active L Inter of/all g plekle sh wat ag am B parthes to () see Nik i X yes have/\n Vis C meey' n Mnia meets upon ( through common with motor parking cal large mu Be to the for\n of of's A and Char theies Bern thoft nets a in Ric to a withs of to hood1 is encr see in"
+    },
+    "elapsed_s": 33.5
+  }
+}

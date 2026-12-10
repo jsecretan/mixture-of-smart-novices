@@ -1,0 +1,71 @@
+{
+  "baseline": {
+    "raw": {
+      "n": 18,
+      "N": 3.67,
+      "U": 4.83,
+      "F": 4.17,
+      "duds": 7
+    },
+    "men": {
+      "n": 18,
+      "N": 6.33,
+      "U": 6.44,
+      "F": 5.89,
+      "Faith": 7.94,
+      "hit": 0.333,
+      "n_ge_8": 1,
+      "duds": 0
+    }
+  },
+  "domain_mask_64": {
+    "raw": {
+      "n": 18,
+      "N": 3.11,
+      "U": 3.39,
+      "F": 2.56,
+      "duds": 12
+    },
+    "men": {
+      "n": 18,
+      "N": 6.44,
+      "U": 6.28,
+      "F": 5.67,
+      "Faith": 8.17,
+      "hit": 0.556,
+      "n_ge_8": 2,
+      "duds": 1
+    }
+  },
+  "cross_domain_med": {
+    "raw": {
+      "n": 18,
+      "N": 2.67,
+      "U": 2.44,
+      "F": 2.06,
+      "duds": 12
+    },
+    "men": {
+      "n": 18,
+      "N": 6.22,
+      "U": 5.72,
+      "F": 5.06,
+      "Faith": 7.5,
+      "hit": 0.667,
+      "n_ge_8": 4,
+      "duds": 2
+    }
+  },
+  "pairwise": {
+    "domain_mask_64_vs_baseline": {
+      "challenger_wins": 13,
+      "baseline_wins": 4,
+      "ties_or_inconsistent": 1
+    },
+    "cross_domain_med_vs_baseline": {
+      "challenger_wins": 14,
+      "baseline_wins": 4,
+      "ties_or_inconsistent": 0
+    }
+  }
+}

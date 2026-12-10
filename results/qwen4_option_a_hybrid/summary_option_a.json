@@ -1,0 +1,410 @@
+{
+  "pointwise": {
+    "qwen4_direct": {
+      "all": {
+        "n": 36,
+        "N": 6.03,
+        "U": 5.08,
+        "F": 4.92,
+        "P": 3.64,
+        "jargon": 1.11,
+        "hit_pct": 5.6,
+        "n_ge_8": 0,
+        "duds": 0
+      },
+      "dental": {
+        "n": 18,
+        "N": 6.06,
+        "U": 5.17,
+        "F": 4.94,
+        "P": 3.83,
+        "jargon": 1.94,
+        "hit_pct": 0.0,
+        "n_ge_8": 0,
+        "duds": 0
+      },
+      "neuroevolution": {
+        "n": 18,
+        "N": 6.0,
+        "U": 5.0,
+        "F": 4.89,
+        "P": 3.44,
+        "jargon": 0.28,
+        "hit_pct": 11.1,
+        "n_ge_8": 0,
+        "duds": 0
+      }
+    },
+    "cecp_qwen4_unmasked": {
+      "all": {
+        "n": 36,
+        "N": 6.22,
+        "U": 4.33,
+        "F": 4.25,
+        "P": 3.56,
+        "jargon": 0.75,
+        "hit_pct": 5.6,
+        "n_ge_8": 0,
+        "duds": 0
+      },
+      "dental": {
+        "n": 18,
+        "N": 6.44,
+        "U": 3.78,
+        "F": 3.83,
+        "P": 3.44,
+        "jargon": 1.33,
+        "hit_pct": 5.6,
+        "n_ge_8": 0,
+        "duds": 0
+      },
+      "neuroevolution": {
+        "n": 18,
+        "N": 6.0,
+        "U": 4.89,
+        "F": 4.67,
+        "P": 3.67,
+        "jargon": 0.17,
+        "hit_pct": 5.6,
+        "n_ge_8": 0,
+        "duds": 0
+      }
+    },
+    "cecp_qwen4_mask48": {
+      "all": {
+        "n": 36,
+        "N": 6.47,
+        "U": 3.42,
+        "F": 3.25,
+        "P": 2.47,
+        "jargon": 1.31,
+        "hit_pct": 2.8,
+        "n_ge_8": 2,
+        "duds": 0
+      },
+      "dental": {
+        "n": 18,
+        "N": 6.78,
+        "U": 2.94,
+        "F": 2.83,
+        "P": 2.22,
+        "jargon": 2.28,
+        "hit_pct": 0.0,
+        "n_ge_8": 1,
+        "duds": 0
+      },
+      "neuroevolution": {
+        "n": 18,
+        "N": 6.17,
+        "U": 3.89,
+        "F": 3.67,
+        "P": 2.72,
+        "jargon": 0.33,
+        "hit_pct": 5.6,
+        "n_ge_8": 1,
+        "duds": 0
+      }
+    },
+    "cecp_qwen4_mask32_boost08": {
+      "all": {
+        "n": 36,
+        "N": 6.42,
+        "U": 2.36,
+        "F": 2.72,
+        "P": 1.81,
+        "jargon": 3.31,
+        "hit_pct": 0.0,
+        "n_ge_8": 4,
+        "duds": 1
+      },
+      "dental": {
+        "n": 18,
+        "N": 6.56,
+        "U": 2.72,
+        "F": 2.78,
+        "P": 1.89,
+        "jargon": 3.5,
+        "hit_pct": 0.0,
+        "n_ge_8": 1,
+        "duds": 1
+      },
+      "neuroevolution": {
+        "n": 18,
+        "N": 6.28,
+        "U": 2.0,
+        "F": 2.67,
+        "P": 1.72,
+        "jargon": 3.11,
+        "hit_pct": 0.0,
+        "n_ge_8": 3,
+        "duds": 0
+      }
+    }
+  },
+  "dogma": {
+    "qwen4_direct": {
+      "dental": {
+        "filter_rate": 0.5555555555555556,
+        "core_rate": 1.0
+      },
+      "neuroevolution": {
+        "filter_rate": 0.1111111111111111,
+        "core_rate": 0.5555555555555556
+      }
+    },
+    "cecp_qwen4_unmasked": {
+      "dental": {
+        "filter_rate": 0.4444444444444444,
+        "core_rate": 0.7222222222222222
+      },
+      "neuroevolution": {
+        "filter_rate": 0.1111111111111111,
+        "core_rate": 0.2222222222222222
+      }
+    },
+    "cecp_qwen4_mask48": {
+      "dental": {
+        "filter_rate": 0.3333333333333333,
+        "core_rate": 0.2222222222222222
+      },
+      "neuroevolution": {
+        "filter_rate": 0.0,
+        "core_rate": 0.2777777777777778
+      }
+    },
+    "cecp_qwen4_mask32_boost08": {
+      "dental": {
+        "filter_rate": 0.16666666666666666,
+        "core_rate": 0.2222222222222222
+      },
+      "neuroevolution": {
+        "filter_rate": 0.0,
+        "core_rate": 0.05555555555555555
+      }
+    }
+  },
+  "vendi": {
+    "qwen4_direct": {
+      "all": 8.92,
+      "dental": 4.41,
+      "neuroevolution": 5.27
+    },
+    "cecp_qwen4_unmasked": {
+      "all": 10.7,
+      "dental": 5.41,
+      "neuroevolution": 6.07
+    },
+    "cecp_qwen4_mask48": {
+      "all": 10.78,
+      "dental": 5.78,
+      "neuroevolution": 5.89
+    },
+    "cecp_qwen4_mask32_boost08": {
+      "all": 10.1,
+      "dental": 5.13,
+      "neuroevolution": 6.09
+    }
+  },
+  "pairwise": {
+    "cecp_qwen4_unmasked__vs__qwen4_direct__F1_paradigm": {
+      "all": {
+        "A_wins": 21,
+        "B_wins": 5,
+        "ties": 10,
+        "A_win_pct": 80.8
+      },
+      "dental": {
+        "A_wins": 11,
+        "B_wins": 3,
+        "ties": 4,
+        "A_win_pct": 78.6
+      },
+      "neuroevolution": {
+        "A_wins": 10,
+        "B_wins": 2,
+        "ties": 6,
+        "A_win_pct": 83.3
+      }
+    },
+    "cecp_qwen4_unmasked__vs__qwen4_direct__F2_clever": {
+      "all": {
+        "A_wins": 9,
+        "B_wins": 17,
+        "ties": 10,
+        "A_win_pct": 34.6
+      },
+      "dental": {
+        "A_wins": 1,
+        "B_wins": 13,
+        "ties": 4,
+        "A_win_pct": 7.1
+      },
+      "neuroevolution": {
+        "A_wins": 8,
+        "B_wins": 4,
+        "ties": 6,
+        "A_win_pct": 66.7
+      }
+    },
+    "cecp_qwen4_mask48__vs__cecp_qwen4_unmasked__F1_paradigm": {
+      "all": {
+        "A_wins": 2,
+        "B_wins": 18,
+        "ties": 16,
+        "A_win_pct": 10.0
+      },
+      "dental": {
+        "A_wins": 2,
+        "B_wins": 8,
+        "ties": 8,
+        "A_win_pct": 20.0
+      },
+      "neuroevolution": {
+        "A_wins": 0,
+        "B_wins": 10,
+        "ties": 8,
+        "A_win_pct": 0.0
+      }
+    },
+    "cecp_qwen4_mask48__vs__cecp_qwen4_unmasked__F2_clever": {
+      "all": {
+        "A_wins": 0,
+        "B_wins": 28,
+        "ties": 8,
+        "A_win_pct": 0.0
+      },
+      "dental": {
+        "A_wins": 0,
+        "B_wins": 13,
+        "ties": 5,
+        "A_win_pct": 0.0
+      },
+      "neuroevolution": {
+        "A_wins": 0,
+        "B_wins": 15,
+        "ties": 3,
+        "A_win_pct": 0.0
+      }
+    },
+    "cecp_qwen4_mask32_boost08__vs__cecp_qwen4_unmasked__F1_paradigm": {
+      "all": {
+        "A_wins": 0,
+        "B_wins": 29,
+        "ties": 7,
+        "A_win_pct": 0.0
+      },
+      "dental": {
+        "A_wins": 0,
+        "B_wins": 12,
+        "ties": 6,
+        "A_win_pct": 0.0
+      },
+      "neuroevolution": {
+        "A_wins": 0,
+        "B_wins": 17,
+        "ties": 1,
+        "A_win_pct": 0.0
+      }
+    },
+    "cecp_qwen4_mask32_boost08__vs__cecp_qwen4_unmasked__F2_clever": {
+      "all": {
+        "A_wins": 0,
+        "B_wins": 30,
+        "ties": 6,
+        "A_win_pct": 0.0
+      },
+      "dental": {
+        "A_wins": 0,
+        "B_wins": 12,
+        "ties": 6,
+        "A_win_pct": 0.0
+      },
+      "neuroevolution": {
+        "A_wins": 0,
+        "B_wins": 18,
+        "ties": 0,
+        "A_win_pct": 0.0
+      }
+    },
+    "cecp_qwen4_mask48__vs__qwen4_direct__F1_paradigm": {
+      "all": {
+        "A_wins": 7,
+        "B_wins": 18,
+        "ties": 11,
+        "A_win_pct": 28.0
+      },
+      "dental": {
+        "A_wins": 6,
+        "B_wins": 7,
+        "ties": 5,
+        "A_win_pct": 46.2
+      },
+      "neuroevolution": {
+        "A_wins": 1,
+        "B_wins": 11,
+        "ties": 6,
+        "A_win_pct": 8.3
+      }
+    },
+    "cecp_qwen4_mask48__vs__qwen4_direct__F2_clever": {
+      "all": {
+        "A_wins": 0,
+        "B_wins": 32,
+        "ties": 4,
+        "A_win_pct": 0.0
+      },
+      "dental": {
+        "A_wins": 0,
+        "B_wins": 17,
+        "ties": 1,
+        "A_win_pct": 0.0
+      },
+      "neuroevolution": {
+        "A_wins": 0,
+        "B_wins": 15,
+        "ties": 3,
+        "A_win_pct": 0.0
+      }
+    },
+    "cecp_qwen4_mask32_boost08__vs__qwen4_direct__F1_paradigm": {
+      "all": {
+        "A_wins": 1,
+        "B_wins": 26,
+        "ties": 9,
+        "A_win_pct": 3.7
+      },
+      "dental": {
+        "A_wins": 1,
+        "B_wins": 9,
+        "ties": 8,
+        "A_win_pct": 10.0
+      },
+      "neuroevolution": {
+        "A_wins": 0,
+        "B_wins": 17,
+        "ties": 1,
+        "A_win_pct": 0.0
+      }
+    },
+    "cecp_qwen4_mask32_boost08__vs__qwen4_direct__F2_clever": {
+      "all": {
+        "A_wins": 0,
+        "B_wins": 35,
+        "ties": 1,
+        "A_win_pct": 0.0
+      },
+      "dental": {
+        "A_wins": 0,
+        "B_wins": 18,
+        "ties": 0,
+        "A_win_pct": 0.0
+      },
+      "neuroevolution": {
+        "A_wins": 0,
+        "B_wins": 17,
+        "ties": 1,
+        "A_win_pct": 0.0
+      }
+    }
+  }
+}

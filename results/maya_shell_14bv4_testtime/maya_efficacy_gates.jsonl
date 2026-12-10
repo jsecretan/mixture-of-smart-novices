@@ -1,0 +1,56 @@
+{"uid": "MAYA_v4_to_27B__0_0", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Mechanically sound interdental cleaning device."}
+{"uid": "MAYA_v4_to_27B__0_1", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable water flosser concept with clear elastic energy mechanism."}
+{"uid": "MAYA_v4_to_27B__0_2", "solves_goal": 2.0, "causally_sound": 1.0, "mechanism_clarity": 8.0, "pass": false, "note": "Physically impossible to fit between teeth."}
+{"uid": "MAYA_v4_to_27B__0_3", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid acoustic mechanism, though limited to soft plaque."}
+{"uid": "MAYA_v4_to_27B__0_4", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable friction-based cleaning, though wax adhesion is questionable."}
+{"uid": "MAYA_v4_to_27B__0_5", "solves_goal": 9.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid ultrasonic cleaning principle with clear mechanism."}
+{"uid": "MAYA_v4_to_27B__0_6", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable mechanical design for interdental cleaning."}
+{"uid": "MAYA_v4_to_27B__0_7", "solves_goal": 9.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Mechanism is physically sound and directly solves the cleaning goal."}
+{"uid": "MAYA_v4_to_27B__1_0", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Ineffective airflow shear fails to remove dental plaque."}
+{"uid": "MAYA_v4_to_27B__1_1", "solves_goal": 6.0, "causally_sound": 5.0, "mechanism_clarity": 8.0, "pass": false, "note": "Acoustic shear is valid, but gap control is impractical."}
+{"uid": "MAYA_v4_to_27B__1_2", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Water shear force is insufficient for plaque removal."}
+{"uid": "MAYA_v4_to_27B__1_3", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable force-dependent abrasive release mechanism."}
+{"uid": "MAYA_v4_to_27B__1_4", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable pneumatic abrasive jet, though manual power limits efficacy."}
+{"uid": "MAYA_v4_to_27B__1_5", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable water jet concept, though shape-memory alloy adds unnecessary complexity."}
+{"uid": "MAYA_v4_to_27B__1_6", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Viable manual water jet cleaner with clear physics."}
+{"uid": "MAYA_v4_to_27B__1_7", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Valid shear-based cleaning mechanism with clear physics."}
+{"uid": "MAYA_v4_to_27B__2_0", "solves_goal": 9.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "UV-C inactivation is scientifically valid and effective."}
+{"uid": "MAYA_v4_to_27B__2_1", "solves_goal": 1.0, "causally_sound": 2.0, "mechanism_clarity": 8.0, "pass": false, "note": "Desiccant removes moisture, not pathogens; fails to protect."}
+{"uid": "MAYA_v4_to_27B__2_2", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid decoy concept, though mucus degradation limits efficacy."}
+{"uid": "MAYA_v4_to_27B__2_3", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 9.0, "pass": true, "note": "Viable mucosal delivery concept with minor stability concerns."}
+{"uid": "MAYA_v4_to_27B__2_4", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 8.0, "pass": false, "note": "Physically infeasible for airborne viruses due to diffusion and scale."}
+{"uid": "MAYA_v4_to_27B__2_5", "solves_goal": 9.0, "causally_sound": 9.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid physical filtration mechanism for airborne protection."}
+{"uid": "MAYA_v4_to_27B__2_6", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Vague application context makes protection mechanism unclear."}
+{"uid": "MAYA_v4_to_27B__2_7", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Viscosity increase insufficient to prevent aerosol transmission effectively."}
+{"uid": "MAYA_v4_to_27B__3_0", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 8.0, "pass": false, "note": "Binary weight freezing prevents learning complex non-linear tasks."}
+{"uid": "MAYA_v4_to_27B__3_1", "solves_goal": 9.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": true, "note": "Valid gradient-free method, though analog implementation details are vague."}
+{"uid": "MAYA_v4_to_27B__3_2", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid analog optimization via physical energy minimization."}
+{"uid": "MAYA_v4_to_27B__3_3", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid physics-based alternative to gradient descent."}
+{"uid": "MAYA_v4_to_27B__3_4", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Magnetic alignment is not a valid neural training method."}
+{"uid": "MAYA_v4_to_27B__3_5", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Plausible analog learning, but physical noise limits precision."}
+{"uid": "MAYA_v4_to_27B__3_6", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 4.0, "pass": false, "note": "Contradicts request by explicitly using gradients."}
+{"uid": "MAYA_v4_to_27B__3_7", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Vague local averaging lacks defined update rule or convergence proof."}
+{"uid": "MAYA_v4_to_27B__4_0", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 4.0, "pass": false, "note": "Chemically hazardous, physically inefficient, and mechanically incoherent."}
+{"uid": "MAYA_v4_to_27B__4_1", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Valid physics, but fixed geometry limits practical cooking speed."}
+{"uid": "MAYA_v4_to_27B__4_2", "solves_goal": 10.0, "causally_sound": 10.0, "mechanism_clarity": 10.0, "pass": true, "note": "Pressure cooker effectively and physically accelerates cooking."}
+{"uid": "MAYA_v4_to_27B__4_3", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Vortex mixing does not significantly accelerate heat transfer."}
+{"uid": "MAYA_v4_to_27B__4_4", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable steam trap with minor efficiency limitations."}
+{"uid": "MAYA_v4_to_27B__4_5", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Convection is slow, failing to cook food faster."}
+{"uid": "MAYA_v4_to_27B__4_6", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Mechanical shearing does not inherently accelerate thermal cooking."}
+{"uid": "MAYA_v4_to_27B__4_7", "solves_goal": 10.0, "causally_sound": 10.0, "mechanism_clarity": 10.0, "pass": true, "note": "Pressure cooking is a proven, efficient method for rapid food preparation."}
+{"uid": "MAYA_v4_to_27B__5_0", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Sound warning is too weak to prevent collision."}
+{"uid": "MAYA_v4_to_27B__5_1", "solves_goal": 4.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Passive visual warning, not physical collision prevention."}
+{"uid": "MAYA_v4_to_27B__5_2", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Mechanical signal works, though door alignment risk noted."}
+{"uid": "MAYA_v4_to_27B__5_3", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Unusable friction prevents normal door operation."}
+{"uid": "MAYA_v4_to_27B__5_4", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Manual retraction fails to prevent sudden door opening."}
+{"uid": "MAYA_v4_to_27B__5_5", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Contact-only detection fails to prevent distant door strikes."}
+{"uid": "MAYA_v4_to_27B__5_6", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 4.0, "pass": false, "note": "Rear bumper panel does not prevent side door strikes."}
+{"uid": "MAYA_v4_to_27B__5_7", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 4.0, "pass": false, "note": "Blocks vision instead of preventing door impact."}
+{"uid": "MAYA_v4_to_27B__6_0", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Passive timer does not fix meeting inefficiency."}
+{"uid": "MAYA_v4_to_27B__6_1", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": true, "note": "Viable mechanical enforcement, though high friction may hinder adoption."}
+{"uid": "MAYA_v4_to_27B__6_2", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Forces binary decisions, ignoring complex multi-option meeting realities."}
+{"uid": "MAYA_v4_to_27B__6_3", "solves_goal": 2.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Random selection ignores merit, failing to solve decision quality."}
+{"uid": "MAYA_v4_to_27B__6_4", "solves_goal": 4.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": false, "note": "Detects drift but fails to enforce decisions or shorten time."}
+{"uid": "MAYA_v4_to_27B__6_5", "solves_goal": 3.0, "causally_sound": 8.0, "mechanism_clarity": 6.0, "pass": false, "note": "Adds friction, fails to shorten meetings or improve decisions."}
+{"uid": "MAYA_v4_to_27B__6_6", "solves_goal": 6.0, "causally_sound": 9.0, "mechanism_clarity": 8.0, "pass": true, "note": "Enforces time limits but ignores decision quality."}
+{"uid": "MAYA_v4_to_27B__6_7", "solves_goal": 2.0, "causally_sound": 6.0, "mechanism_clarity": 3.0, "pass": false, "note": "Mechanically impractical and fails to address meeting dynamics."}

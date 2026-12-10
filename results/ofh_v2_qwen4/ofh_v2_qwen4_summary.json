@@ -1,0 +1,968 @@
+{
+  "gate_rates": {
+    "OFH2->Q4": "16/56",
+    "CECP->Q4": "12/56",
+    "UnprimedQ4": "24/56"
+  },
+  "vendi": {
+    "OFH2->Q4": 17.3,
+    "CECP->Q4": 17.07,
+    "UnprimedQ4": 14.69,
+    "OFH2_ebike": 4.14,
+    "CECP_ebike": 3.57,
+    "P_OFH2_Q4_K8": 8.82,
+    "P_CECP_Q4_K8": 7.76,
+    "P_Direct_Q4_K8": 7.59,
+    "P_Hybrid_CECP_OFH2_K16": 8.53,
+    "P_Hybrid_v4_OFH2_K16": 8.81
+  },
+  "ebike_pcm": {
+    "OFH2->Q4": 2,
+    "CECP->Q4": 2
+  },
+  "pointwise_56": {
+    "OFH2->Q4": {
+      "n": 56,
+      "N": 5.82,
+      "U": 4.04,
+      "F": 5.0,
+      "P": 5.2,
+      "jargon": 0.46,
+      "duds": 8
+    },
+    "CECP->Q4": {
+      "n": 56,
+      "N": 6.25,
+      "U": 4.5,
+      "F": 4.7,
+      "P": 3.43,
+      "jargon": 1.02,
+      "duds": 6
+    },
+    "UnprimedQ4": {
+      "n": 56,
+      "N": 6.02,
+      "U": 4.95,
+      "F": 4.95,
+      "P": 4.02,
+      "jargon": 1.02,
+      "duds": 4
+    }
+  },
+  "pw_56": {
+    "OFH2_Q4_vs_CECP_Q4_F1": {
+      "pair": "OFH2_Q4 vs CECP_Q4",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "OFH2_Q4_win": 18,
+      "CECP_Q4_win": 26,
+      "tie": 0,
+      "order_inconsistent": 12,
+      "OFH2_Q4_win_pct_decided": 40.9
+    },
+    "OFH2_Q4_vs_CECP_Q4_F2": {
+      "pair": "OFH2_Q4 vs CECP_Q4",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "OFH2_Q4_win": 20,
+      "CECP_Q4_win": 26,
+      "tie": 0,
+      "order_inconsistent": 10,
+      "OFH2_Q4_win_pct_decided": 43.5
+    },
+    "OFH2_Q4_vs_Direct_Q4_F1": {
+      "pair": "OFH2_Q4 vs Direct_Q4",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "OFH2_Q4_win": 28,
+      "Direct_Q4_win": 18,
+      "tie": 0,
+      "order_inconsistent": 10,
+      "OFH2_Q4_win_pct_decided": 60.9
+    },
+    "OFH2_Q4_vs_Direct_Q4_F2": {
+      "pair": "OFH2_Q4 vs Direct_Q4",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "OFH2_Q4_win": 15,
+      "Direct_Q4_win": 32,
+      "tie": 0,
+      "order_inconsistent": 9,
+      "OFH2_Q4_win_pct_decided": 31.9
+    },
+    "CECP_Q4_vs_Direct_Q4_F1": {
+      "pair": "CECP_Q4 vs Direct_Q4",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "CECP_Q4_win": 34,
+      "Direct_Q4_win": 12,
+      "tie": 0,
+      "order_inconsistent": 10,
+      "CECP_Q4_win_pct_decided": 73.9
+    },
+    "CECP_Q4_vs_Direct_Q4_F2": {
+      "pair": "CECP_Q4 vs Direct_Q4",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "CECP_Q4_win": 12,
+      "Direct_Q4_win": 29,
+      "tie": 0,
+      "order_inconsistent": 15,
+      "CECP_Q4_win_pct_decided": 29.3
+    },
+    "OFH2_Q4_vs_OFH1_27B_F1": {
+      "pair": "OFH2_Q4 vs OFH1_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "OFH2_Q4_win": 32,
+      "OFH1_27B_win": 14,
+      "tie": 1,
+      "order_inconsistent": 9,
+      "OFH2_Q4_win_pct_decided": 69.6
+    },
+    "OFH2_Q4_vs_OFH1_27B_F2": {
+      "pair": "OFH2_Q4 vs OFH1_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "OFH2_Q4_win": 39,
+      "OFH1_27B_win": 11,
+      "tie": 0,
+      "order_inconsistent": 6,
+      "OFH2_Q4_win_pct_decided": 78.0
+    },
+    "OFH2_Q4_vs_CECP_27B_F1": {
+      "pair": "OFH2_Q4 vs CECP_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "OFH2_Q4_win": 25,
+      "CECP_27B_win": 14,
+      "tie": 1,
+      "order_inconsistent": 16,
+      "OFH2_Q4_win_pct_decided": 64.1
+    },
+    "OFH2_Q4_vs_CECP_27B_F2": {
+      "pair": "OFH2_Q4 vs CECP_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "OFH2_Q4_win": 36,
+      "CECP_27B_win": 11,
+      "tie": 0,
+      "order_inconsistent": 9,
+      "OFH2_Q4_win_pct_decided": 76.6
+    }
+  },
+  "top2_pointwise": {
+    "P_OFH2_Q4_K8": {
+      "n": 14,
+      "N": 5.71,
+      "U": 4.21,
+      "F": 4.93,
+      "P": 5.36,
+      "jargon": 0.29,
+      "duds": 2,
+      "vendi": 8.82,
+      "mix": {
+        "ofh2": 14
+      }
+    },
+    "P_CECP_Q4_K8": {
+      "n": 14,
+      "N": 6.36,
+      "U": 4.71,
+      "F": 4.71,
+      "P": 3.29,
+      "jargon": 1.43,
+      "duds": 0,
+      "vendi": 7.76,
+      "mix": {
+        "cecp_q4": 14
+      }
+    },
+    "P_Direct_Q4_K8": {
+      "n": 14,
+      "N": 6.21,
+      "U": 5.64,
+      "F": 5.21,
+      "P": 4.0,
+      "jargon": 0.86,
+      "duds": 0,
+      "vendi": 7.59,
+      "mix": {
+        "direct_q4": 14
+      }
+    },
+    "P_Hybrid_CECP_OFH2_K16": {
+      "n": 14,
+      "N": 5.93,
+      "U": 4.93,
+      "F": 5.36,
+      "P": 5.0,
+      "jargon": 0.86,
+      "duds": 1,
+      "vendi": 8.53,
+      "mix": {
+        "cecp_q4": 5,
+        "ofh2": 9
+      }
+    },
+    "P_Hybrid_v4_OFH2_K16": {
+      "n": 14,
+      "N": 5.71,
+      "U": 4.5,
+      "F": 5.14,
+      "P": 5.79,
+      "jargon": 0.29,
+      "duds": 3,
+      "vendi": 8.81,
+      "mix": {
+        "ofh2": 10,
+        "v4": 4
+      }
+    }
+  },
+  "pw_top2": {
+    "P_OFH2_Q4_K8_vs_P_CECP_Q4_K8_F1": {
+      "pair": "P_OFH2_Q4_K8 vs P_CECP_Q4_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_OFH2_Q4_K8_win": 4,
+      "P_CECP_Q4_K8_win": 5,
+      "tie": 0,
+      "order_inconsistent": 5,
+      "P_OFH2_Q4_K8_win_pct_decided": 44.4
+    },
+    "P_OFH2_Q4_K8_vs_P_CECP_Q4_K8_F2": {
+      "pair": "P_OFH2_Q4_K8 vs P_CECP_Q4_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_OFH2_Q4_K8_win": 3,
+      "P_CECP_Q4_K8_win": 1,
+      "tie": 0,
+      "order_inconsistent": 10,
+      "P_OFH2_Q4_K8_win_pct_decided": 75.0
+    },
+    "P_OFH2_Q4_K8_vs_P_Direct_Q4_K8_F1": {
+      "pair": "P_OFH2_Q4_K8 vs P_Direct_Q4_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_OFH2_Q4_K8_win": 7,
+      "P_Direct_Q4_K8_win": 4,
+      "tie": 0,
+      "order_inconsistent": 3,
+      "P_OFH2_Q4_K8_win_pct_decided": 63.6
+    },
+    "P_OFH2_Q4_K8_vs_P_Direct_Q4_K8_F2": {
+      "pair": "P_OFH2_Q4_K8 vs P_Direct_Q4_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_OFH2_Q4_K8_win": 4,
+      "P_Direct_Q4_K8_win": 7,
+      "tie": 0,
+      "order_inconsistent": 3,
+      "P_OFH2_Q4_K8_win_pct_decided": 36.4
+    },
+    "P_OFH2_Q4_K8_vs_P6_Hybrid_27B_F1": {
+      "pair": "P_OFH2_Q4_K8 vs P6_Hybrid_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_OFH2_Q4_K8_win": 9,
+      "P6_Hybrid_27B_win": 4,
+      "tie": 0,
+      "order_inconsistent": 1,
+      "P_OFH2_Q4_K8_win_pct_decided": 69.2
+    },
+    "P_OFH2_Q4_K8_vs_P6_Hybrid_27B_F2": {
+      "pair": "P_OFH2_Q4_K8 vs P6_Hybrid_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_OFH2_Q4_K8_win": 8,
+      "P6_Hybrid_27B_win": 3,
+      "tie": 0,
+      "order_inconsistent": 3,
+      "P_OFH2_Q4_K8_win_pct_decided": 72.7
+    },
+    "P_Hybrid_CECP_OFH2_K16_vs_P6_Hybrid_27B_F1": {
+      "pair": "P_Hybrid_CECP_OFH2_K16 vs P6_Hybrid_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_Hybrid_CECP_OFH2_K16_win": 7,
+      "P6_Hybrid_27B_win": 4,
+      "tie": 0,
+      "order_inconsistent": 3,
+      "P_Hybrid_CECP_OFH2_K16_win_pct_decided": 63.6
+    },
+    "P_Hybrid_CECP_OFH2_K16_vs_P6_Hybrid_27B_F2": {
+      "pair": "P_Hybrid_CECP_OFH2_K16 vs P6_Hybrid_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_Hybrid_CECP_OFH2_K16_win": 7,
+      "P6_Hybrid_27B_win": 4,
+      "tie": 0,
+      "order_inconsistent": 3,
+      "P_Hybrid_CECP_OFH2_K16_win_pct_decided": 63.6
+    },
+    "P_Hybrid_v4_OFH2_K16_vs_P6_Hybrid_27B_F1": {
+      "pair": "P_Hybrid_v4_OFH2_K16 vs P6_Hybrid_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_Hybrid_v4_OFH2_K16_win": 4,
+      "P6_Hybrid_27B_win": 6,
+      "tie": 1,
+      "order_inconsistent": 3,
+      "P_Hybrid_v4_OFH2_K16_win_pct_decided": 40.0
+    },
+    "P_Hybrid_v4_OFH2_K16_vs_P6_Hybrid_27B_F2": {
+      "pair": "P_Hybrid_v4_OFH2_K16 vs P6_Hybrid_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_Hybrid_v4_OFH2_K16_win": 6,
+      "P6_Hybrid_27B_win": 4,
+      "tie": 1,
+      "order_inconsistent": 3,
+      "P_Hybrid_v4_OFH2_K16_win_pct_decided": 60.0
+    }
+  },
+  "selected": {
+    "P_OFH2_Q4_K8": [
+      {
+        "uid": "OFH2_Q4__0_4",
+        "src": "ofh2",
+        "prompt": 0,
+        "seed": 4,
+        "abstract": "A thin wedge-shaped blade separates a biofilm layer from a tooth surface by exploiting the material's tendency to peel along its interface rather than fracture internally. The blade is inserted between adjacent teeth until a stop-collar limits depth, then advanced slowly so the wedge tip initiates a crack at the biofilm-enamel boundary and lifts the layer away as a single sheet. The blade edge must be thin enough relative to the biofilm's internal cohesive strength to ensure the crack propagates along the interface rather than tearing through the material itself.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH2_Q4__0_6",
+        "src": "ofh2",
+        "prompt": 0,
+        "seed": 6,
+        "abstract": "A wedge-shaped interdental device uses fluid flowing through the natural gap between two teeth to create a low-pressure zone, then introduces an off-center channel on one side to vent ambient pressure and shift the suction point, directing dislodged debris toward the more accessible outer opening rather than deeper into the space. Fluid enters through a rear port, accelerates through the narrow interdental constriction, and a small lingual bore equalizes pressure on that side so the resulting lateral force pushes particles buccally and out. The device relies on the interdental gap being wider than the blade thickness and on sufficient fluid velocity to generate meaningful pressure differentials, which limits effectiveness in tight contacts or during passive rinsing alone.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "OFH2_Q4__1_1",
+        "src": "ofh2",
+        "prompt": 1,
+        "seed": 1,
+        "abstract": "A dental cleaning pick uses an asymmetrically tapered blade whose curved outer face matches the natural curvature of the gumline, allowing soft tissue deformation to passively guide a thin inner edge into the gingival sulcus. The convex face seats against the tooth-gum margin, creating a channel that captures the 0.3 mm ventral edge, which is thinner than the sulcular opening, so lateral strokes lift debris out rather than compressing it inward. The tool relies on the user applying sufficient lateral pressure to slightly deform gum tissue for seating, and only functions correctly in one blade orientation.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH2_Q4__1_4",
+        "src": "ofh2",
+        "prompt": 1,
+        "seed": 4,
+        "abstract": "A toothbrush head uses two physically distinct tuft zones with different filament stiffness, density, and spacing to deliver different cleaning forces to different tooth surfaces from a single applied pressure. The posterior zone clusters stiff filaments into tight bundles with narrow gaps that enter deep grooves, while the anterior zone uses softer, sparser filaments behind a silicone skirt that mechanically limits bristle penetration depth and caps force on sensitive areas. The design relies on the user correctly orienting the head via a tactile ridge, and the fixed bundle spacing cannot adapt to fissure widths outside the 0.4\u20130.8 mm range.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "OFH2_Q4__2_0",
+        "src": "ofh2",
+        "prompt": 2,
+        "seed": 0,
+        "abstract": "A flat polymer insert uses sub-millimeter asymmetric ridges, overhanging undercut trenches, and sharp conical micropillars to physically prevent microbial membranes from achieving stable surface attachment through geometry alone. Approaching cell membranes encounter asymmetric slopes that offer no opposing wall for wrapping, overhanging caps that block capillary wetting into shadow zones, and narrow-tip pillars that concentrate contact into line geometries too thin for multi-point bonding. The re-entrant undercut features complicate mold release during injection molding, requiring careful die design to avoid damaging the overhang geometry during demolding.",
+        "jargon": 1,
+        "rank": 0
+      },
+      {
+        "uid": "OFH2_Q4__2_6",
+        "src": "ofh2",
+        "prompt": 2,
+        "seed": 6,
+        "abstract": "A wearable nasal patch detects early infection by capturing specific immune-system protein fragments from mucosal fluid and measuring their binding to engineered DNA strands on microelectrodes. A nanofiber membrane wicks moisture through capillary action while an applied alternating-current electric field concentrates target molecules onto aptamer-coated electrodes, where binding alters electrical impedance and produces a measurable phase shift. The system requires two of three independent biomarker channels to register sustained signal changes simultaneously, trading faster single-marker alerts for reduced false positives from non-infectious inflammation.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "OFH2_Q4__3_3",
+        "src": "ofh2",
+        "prompt": 3,
+        "seed": 3,
+        "abstract": "A neural network layer uses a large random weight matrix that is never updated, relying on the property that sufficiently wide random projections preserve pairwise distances between inputs, then learns only by adjusting per-projection scaling coefficients through gradient-free coordinate-wise search. The scaling vector is optimized by hill-climbing\u2014perturbing one coefficient at a time and keeping improvements\u2014while the output layer is solved analytically via ridge regression. The trade-off is that performance depends on the random matrix being wide enough to preserve distance structure, requiring 4\u201310\u00d7 the input dimension in projections.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH2_Q4__3_2",
+        "src": "ofh2",
+        "prompt": 3,
+        "seed": 2,
+        "abstract": "Each synapse independently adjusts its weight based on the statistical correlation between its own pre-synaptic activity and a single scalar signal broadcast from the output, replacing gradient-based learning with local covariance estimation. A per-layer scalar modulator, computed from forward-pass signals already available, scales the broadcast signal so hidden layers receive a rough indication of whether their contributions aligned with positive outcomes. The core limitation is that this per-layer modulation approximates credit assignment without true gradient information, so performance on complex tasks may degrade relative to backpropagation.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "OFH2_Q4__4_4",
+        "src": "ofh2",
+        "prompt": 4,
+        "seed": 4,
+        "abstract": "A conductive cooking plate uses forced airflow to rapidly remove surface moisture from food, shortening the wet phase before browning can begin. Small blowers draw air downward through perforations in a heated stainless-steel base, stripping the saturated boundary layer from the food surface while allowing convective heat transfer from below. The system requires an infrared pyrometer and microcontroller to detect when surface moisture is gone and switch between high-airflow and low-airflow heating phases.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH2_Q4__4_5",
+        "src": "ofh2",
+        "prompt": 4,
+        "seed": 5,
+        "abstract": "This system accelerates cooking by using rapid pressure cycling to create internal fractures in food tissue, allowing steam to penetrate through a newly formed channel network rather than relying on slow surface-to-core heat diffusion. The chamber drops pressure to create a partial vacuum that causes intracellular water to vaporize and rupture cell walls, then quickly restores atmospheric pressure to force superheated steam into the resulting micro-fractures via capillary action. The repressurization rate must be significantly faster than depressurization to prevent steam from escaping back out, and infrared pre-heating compensates for evaporative cooling that would otherwise drop food temperature below effective cooking range.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "OFH2_Q4__5_7",
+        "src": "ofh2",
+        "prompt": 5,
+        "seed": 7,
+        "abstract": "A spring-loaded flap mounted on a car door's lower rear edge deploys automatically when the latch releases, creating a physical barrier that restricts how far the door can swing open. A torsion spring holds the flap outward against a hard stop at 30 degrees, while a cable linked to the existing latch mechanism keeps it retracted flush inside the door when closed. The flap can be pushed back by hand under moderate force, meaning the barrier is yieldable rather than absolute.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH2_Q4__5_4",
+        "src": "ofh2",
+        "prompt": 5,
+        "seed": 4,
+        "abstract": "A door hinge converts closing motion into electrical energy stored in a capacitor, then uses that energy to mechanically restrict the door's opening arc when a cyclist is detected nearby. A one-way clutch couples hinge rotation to a small generator during each close, charging a supercapacitor that powers a radar sensor and a solenoid-actuated ratchet pawl, which locks the hinge and limits door swing to roughly 5\u20138 degrees until the cyclist clears. The system defaults to unlocked on power loss and includes a mechanical shear-release at 80 N of force, so a malfunctioning solenoid cannot trap an occupant inside.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "OFH2_Q4__6_1",
+        "src": "ofh2",
+        "prompt": 6,
+        "seed": 1,
+        "abstract": "This protocol requires participants to privately submit locked positions on discrete agenda decisions before a meeting, then displays the compiled distribution to all attendees at the start, before discussion begins. Participants submit anonymously through a private channel, positions are aggregated and revealed as vote counts, and meeting time is allocated proportionally to the degree of disagreement on each item. The mechanism depends on a minimum participation quorum to be valid and requires all agenda items to be phrased as discrete choices, which excludes exploratory or open-ended topics.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH2_Q4__6_5",
+        "src": "ofh2",
+        "prompt": 6,
+        "seed": 5,
+        "abstract": "This protocol replaces social judgment calls about ending unproductive discussion with a pre-agreed structural rule: when a meeting topic is revisited for the third time without resolution, live discussion on that topic stops automatically. A facilitator tracks repeat loops on a printed sheet, and upon the third mark, removes the item from the agenda, assigns it to pre-identified individuals for written asynchronous response with a fixed deadline, and posts the handoff to a shared channel. The mechanism depends on all participants consenting to the rule in advance and the facilitator enforcing it consistently, which requires organizational buy-in that may not exist in groups with strong hierarchical or cultural reluctance to interrupt discussion.",
+        "jargon": 0,
+        "rank": 1
+      }
+    ],
+    "P_CECP_Q4_K8": [
+      {
+        "uid": "CECP_Q4__0_3",
+        "src": "cecp_q4",
+        "prompt": 0,
+        "seed": 3,
+        "abstract": "A thin, tapered elastomer blade is inserted between teeth and uses scored flexure lines to buckle into a curved shape that conforms to adjacent tooth surfaces, while narrow channels on its face draw cleaning fluid through capillary action to flush debris. Unequal lateral pressure from the two tooth surfaces triggers controlled buckling at the scored channels, increasing contact area, and capillary wicking in 0.3 mm channels continuously moves fluid during dwell and withdrawal. The device relies on capillary flow at roughly 0.04 mL/s, which limits debris-removal throughput compared to pressurized irrigation, and cleaning efficacy depends on sufficient fluid being pre-applied to activate wicking.",
+        "jargon": 1,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_Q4__0_5",
+        "src": "cecp_q4",
+        "prompt": 0,
+        "seed": 5,
+        "abstract": "A handheld device dispenses small magnetically controllable particles into narrow spaces between teeth, where an external programmable magnet array steers them collectively to disrupt and remove bacterial deposits. Each particle contains a micro-magnet core and a pH-sensitive hydrogel that swells in acidic conditions, allowing external sensors to detect active biofilm, after which a rotating magnetic field drives synchronized orbital motion of the particles to generate shear stress against the deposit. Force per particle is kept low enough to avoid enamel or tissue damage, but the abrasive surface texture on each particle wears over repeated cycles, requiring shell replacement after roughly 200 uses.",
+        "jargon": 4,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_Q4__1_6",
+        "src": "cecp_q4",
+        "prompt": 1,
+        "seed": 6,
+        "abstract": "This device removes dental biofilm by severing the fluid-filled channels that hold the bacterial network together, rather than scraping the biofilm as a solid mass. A piezoelectric micropump fires timed micro-jets of surfactant-laden saline through a ring of small orifices at a frequency tuned to the resonant frequency of the biofilm's interstitial channels, while the fluid's reduced surface tension allows capillary wicking into gaps the jets cannot directly reach. The system requires precise proximity control and timed pulses per surface, and the fluid pressure must remain below a threshold that would otherwise damage gingival tissue.",
+        "jargon": 1,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_Q4__1_2",
+        "src": "cecp_q4",
+        "prompt": 1,
+        "seed": 2,
+        "abstract": "A handheld interdental cleaning tool combines mechanical vibration with a surface patterned in alternating hydrophilic and hydrophobic regions to dislodge debris and direct it outward, while simultaneously depositing a gel containing non-pathogenic bacteria that colonize the cleaned surface and compete with harmful species. A ceramic tip vibrating at 200 Hz fractures plaque aggregates, and the wettability pattern channels dislodged material coronally where a micro-pump flushes it away with a xylitol-based hydrogel carrying beneficial bacterial inoculum. The primary engineering constraint is that the hydrophilic/hydrophobic surface patterning must be precisely fabricated on a sub-millimeter tip to function within interdental spaces as narrow as one millimeter.",
+        "jargon": 3,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_Q4__2_1",
+        "src": "cecp_q4",
+        "prompt": 2,
+        "seed": 1,
+        "abstract": "Ceiling-mounted air purification units independently verify each other's operational status by comparing local sensor readings against their nearest neighbors, allowing healthy units to compensate when one degrades. Each node filters air, passes it through a sealed plasma cell that inactivates airborne pathogens, measures post-treatment particle counts downstream, and broadcasts signed readings to adjacent units over a local radio mesh without any central controller. The system requires sufficient node density\u2014roughly one unit per 25 square meters\u2014to ensure every node has at least two neighbors for corroboration, and it tolerates up to 40% node loss before consensus reliability degrades.",
+        "jargon": 3,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_Q4__2_5",
+        "src": "cecp_q4",
+        "prompt": 2,
+        "seed": 5,
+        "abstract": "Ceiling-mounted panels in shared indoor spaces combine low-output far-UVC light, copper-ion mist, and enzymatic coatings to inactivate airborne pathogens, paired with a collective behavioral score that links community hygiene metrics to tangible resource rewards. The panels target the upper airspace above head height using baffled optics and spatial segregation, while copper mist and passive coatings address pathogens on contact within that zone. The core engineering trade-off is that pathogen inactivation is confined to the upper-room air envelope, leaving lower breathing-zone surfaces dependent on passive coatings and behavioral compliance rather than active disruption.",
+        "jargon": 4,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_Q4__3_0",
+        "src": "cecp_q4",
+        "prompt": 3,
+        "seed": 0,
+        "abstract": "This system trains neural network weights by assigning each parameter to an independent agent that adjusts its value based on whether small perturbations reduce or increase the network's loss, replacing gradient-based optimization with localized finite-difference probing. Parameters are partitioned into groups to limit the number of forward passes per step, and agents whose adjustments consistently worsen loss are replaced with new random values. The group-probing approach reduces computational cost from 2n forward passes to roughly 2G per step, but introduces signal noise because individual parameter effects are conflated within each group.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_Q4__3_2",
+        "src": "cecp_q4",
+        "prompt": 3,
+        "seed": 2,
+        "abstract": "This method trains neural network weights by randomly perturbing them and keeping changes that reduce task error, gradually decreasing the perturbation magnitude over time. It operates on memristive crossbar hardware where each weight is a physical conductance value, applying noise to a subset of synapses, measuring output loss, and accepting or rejecting changes probabilistically while confining updates to the local sub-network most responsible for current error. The approach avoids gradient computation but trades convergence speed for simplicity, and the localized perturbation strategy limits each sub-network to learning only local features independently rather than globally coordinated representations.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_Q4__4_4",
+        "src": "cecp_q4",
+        "prompt": 4,
+        "seed": 4,
+        "abstract": "This system transfers heat to food through randomly contacting, individually heated ceramic granules that deliver brief, high-intensity thermal pulses rather than continuous conductive heating. Thousands of ceramic spheres containing silicon carbide cores are heated contactlessly by an external alternating magnetic field, then kept fluidized by vibration so they randomly contact food surfaces, depositing short bursts of heat before rolling away. The core engineering challenge was heating thousands of loose granules without internal wiring, solved by embedding semiconductor pellets that absorb energy volumetrically from the external field.",
+        "jargon": 2,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_Q4__4_5",
+        "src": "cecp_q4",
+        "prompt": 4,
+        "seed": 5,
+        "abstract": "A cooking device stores thermal energy in a dense metal mass during a brief heating phase, then releases it into food at a controlled, self-decaying rate without continued external power. A thick copper ring absorbs heat from an induction hob, then transfers that stored energy inward through a ceramic throat with engineered thermal resistance, producing an exponential power decay that tapers cooking intensity over time. The fixed throat geometry sets a single decay curve, so the device cannot adapt its delivery profile to different food types without swapping the throat component.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_Q4__5_7",
+        "src": "cecp_q4",
+        "prompt": 5,
+        "seed": 7,
+        "abstract": "This system increases the physical effort required to open a car door in response to detected careless opening events, then gradually returns to baseline effort over time. A motor-driven ratchet progressively preloads a torsion spring inside the hinge pillar when a sensor identifies rapid or incomplete door-opening patterns, while a passive silicone-oil dashpot bleeds accumulated preload back down at a fixed rate without power. Maximum resistance is capped at a level still openable by a child, and a crash-triggered mechanical bypass fully disengages the spring cassette during high-deceleration events.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_Q4__5_0",
+        "src": "cecp_q4",
+        "prompt": 5,
+        "seed": 0,
+        "abstract": "A vehicle door hinge incorporates a spring-loaded pawl and ratchet mechanism that limits free door swing to a small arc until a cable-linked pedal is deliberately depressed. The pawl engages asymmetrically angled teeth to allow easy closing while blocking opening past the detent position; pulling a Bowden cable retracts the pawl, and releasing it allows a return spring to re-engage the lock. The pawl tip is designed to shear at approximately 320 N so that hinge deformation during a collision tears the mechanism free, preventing occupant entrapment.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_Q4__6_7",
+        "src": "cecp_q4",
+        "prompt": 6,
+        "seed": 7,
+        "abstract": "A tabletop device structures group decision-making by collecting individual positions through personal tokens before revealing any of them, so that each person's initial commitment is formed without exposure to others' choices. Participants tap unique NFC tokens at the touchscreen to select positions during a timed, sequential casting phase; the device then simultaneously reveals all positions, identifies the axis of greatest disagreement, and time-boxes discussion around that specific variable. The anonymity of initial casting becomes public during the reveal phase, meaning participants still face social accountability for their stated positions once revealed.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_Q4__6_4",
+        "src": "cecp_q4",
+        "prompt": 6,
+        "seed": 4,
+        "abstract": "A physical board with a pre-scored channel network and spring-loaded gates at each junction forces sequential binary choices, where each gate mechanically locks out one branch before a token can advance, making the final path a deterministic result of accepted trade-offs. At every branch point, a two-position slider must be set to block one channel, and a timer ends discussion before the gate becomes the only accepted input. The device enforces decision structure but cannot prevent poorly defined trade-off questions from being loaded into the tree beforehand.",
+        "jargon": 1,
+        "rank": 1
+      }
+    ],
+    "P_Direct_Q4_K8": [
+      {
+        "uid": "DIRECT_Q4__0_5",
+        "src": "direct_q4",
+        "prompt": 0,
+        "seed": 5,
+        "abstract": "This interdental cleaner uses a multi-material ribbon with a biconvex cross-section that separates structural tension-bearing from surface-cleaning contact into distinct material zones. During withdrawal, a fiber-reinforced silicone core carries tensile load to prevent buckling while open-cell foam flanks abrade biofilm and release a mineral gel extruded from an internal lumen through lateral micro-pores. The biconvex geometry resolves the inherent conflict between stiffness needed to resist buckling and compliance needed to conform to curved tooth surfaces, which a single monolithic material cannot achieve simultaneously.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "DIRECT_Q4__0_7",
+        "src": "direct_q4",
+        "prompt": 0,
+        "seed": 7,
+        "abstract": "The core mechanism is a spring-loaded retractable floss system that uses a flat ribbon guided through fixed angled channels to automatically form a curved shape around teeth, while silicone pads on the nose piece physically limit insertion depth to prevent gum injury. The device houses two spools with a torsion spring for automatic retraction, and angled internal guides force the flat ribbon to splay outward into a C-shape before entering the mouth, eliminating manual finger winding. The primary trade-off is that the fixed nose-piece geometry assumes average tooth curvature from population data, requiring interchangeable tips for different tooth types, and the pre-curve former may not adapt to all interproximal anatomies.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "DIRECT_Q4__1_7",
+        "src": "direct_q4",
+        "prompt": 1,
+        "seed": 7,
+        "abstract": "A piezoelectric transducer in a handheld device drives a floss ribbon at ultrasonic frequency so that high-frequency vibration, rather than scraping alone, disrupts adherent biofilm between teeth and below the gumline. A titanium horn amplifies the transducer's output and pinches the ribbon at its nodal line under spring-loaded clamping force, transferring vibration into the ribbon segment inside the interdental space, where oscillation generates shear and cavitation in fluid to fracture the biofilm matrix. The central engineering difficulty was coupling ultrasonic energy into a flexible ribbon that normally absorbs vibration, which required impedance-matched clamping at the horn's nodal point to achieve sufficient energy transfer.",
+        "jargon": 3,
+        "rank": 0
+      },
+      {
+        "uid": "DIRECT_Q4__1_1",
+        "src": "direct_q4",
+        "prompt": 1,
+        "seed": 1,
+        "abstract": "A piezoelectric transducer generates high-frequency lateral micro-vibrations that fracture the adhesive bonds of mineralized interdental debris without requiring manual scrubbing. A U-shaped tip contacts both adjacent tooth surfaces simultaneously while vibrating at 29 kHz with 12 \u03bcm peak-to-peak displacement, and a central irrigation channel flushes dislodged particles from the interproximal space. The operating frequency was deliberately kept below 35 kHz to prevent cavitation in saliva, and session duration is capped at 20 seconds per space to limit pulp temperature rise.",
+        "jargon": 2,
+        "rank": 1
+      },
+      {
+        "uid": "DIRECT_Q4__2_5",
+        "src": "direct_q4",
+        "prompt": 2,
+        "seed": 5,
+        "abstract": "This system combines short-wavelength ultraviolet light with photocatalytic oxidation to disinfect both a person's surfaces and the surrounding air during a brief walk-through passage. KrCl excimer lamps emit 222 nm light absorbed by dead outer skin and eye tissue, while a titanium-dioxide-coated honeycomb reactor in the base breaks down airborne organics using the same UV field, with sensor-driven interlocks cutting power within milliseconds if a person lingers. The 222 nm wavelength was selected specifically because conventional 254 nm lamps require unoccupied rooms, limiting throughput.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "DIRECT_Q4__2_7",
+        "src": "direct_q4",
+        "prompt": 2,
+        "seed": 7,
+        "abstract": "This system combines pulsed ultraviolet-C light with a photocatalytic coating to inactivate microorganisms on frequently touched surfaces. An infrared proximity sensor triggers brief 222 nm UV-C pulses through a sapphire window into a polycarbonate surface layer containing nano-titanium dioxide, which generates hydroxyl radicals under ambient light to degrade residual organic matter between pulses. The 222 nm wavelength was selected over 254 nm to avoid ozone generation and skin penetration, but requires a sapphire window and mechanical safety shutter to contain radiation within the cavity.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "DIRECT_Q4__3_4",
+        "src": "direct_q4",
+        "prompt": 3,
+        "seed": 4,
+        "abstract": "This system trains neural network weights by exploiting physical current minimization in a resistive memory crossbar array rather than computing digital gradients. Input voltages and target labels are applied simultaneously to the array, and the resulting mismatch current drives local conductance changes in each memory cell, with inherent device noise helping the system escape local minima. Because the memory devices exhibit asymmetric conductance drift, each weight is encoded as a differential pair with a continuous on-chip feedback loop that periodically corrects stored values during training.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "DIRECT_Q4__3_6",
+        "src": "direct_q4",
+        "prompt": 3,
+        "seed": 6,
+        "abstract": "This method trains neural networks by randomly perturbing hardware-encoded weights and keeping changes that reduce a measured loss, with the perturbation amplitude gradually decreasing over time. Network weights are stored as conductance values in a memristive crossbar array, where random electrical noise simultaneously shifts multiple weights and a Metropolis acceptance rule filters improvements while a cooling schedule controls exploration. The approach converges roughly 30 times slower in epochs than gradient-based methods, though each update consumes far less energy because no backward pass or activation storage is required.",
+        "jargon": 2,
+        "rank": 1
+      },
+      {
+        "uid": "DIRECT_Q4__4_3",
+        "src": "direct_q4",
+        "prompt": 4,
+        "seed": 3,
+        "abstract": "This appliance combines volumetric microwave heating with concentrated infrared surface heating in a single cavity, using a controller that continuously adjusts the power split between the two sources based on real-time temperature feedback. A 915 MHz magnetron penetrates deeper into food than standard microwaves to heat the interior volumetrically, while individually switchable short-wave quartz infrared lamps on the ceiling deliver surface browning, with infrared thermopiles and other sensors closing the control loop. The system relies on 915 MHz components not standard in consumer appliances, and the 3,000 W installed infrared capacity plus dedicated sensing hardware increases cost and complexity beyond a conventional microwave or oven.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "DIRECT_Q4__4_4",
+        "src": "direct_q4",
+        "prompt": 4,
+        "seed": 4,
+        "abstract": "A sealed metal disc contains a salt alloy that stores thermal energy as latent heat during melting, releasing it at a nearly constant temperature as it solidifies. The disc is heated on an induction base until the salt fully melts, then used as a portable heat source that resists temperature drops when cold food contacts its surface. The molten salt at 220 \u00b0C requires a honeycomb of individually sealed cells and an intumescent exterior coating to prevent leakage if the outer shell is mechanically breached.",
+        "jargon": 2,
+        "rank": 1
+      },
+      {
+        "uid": "DIRECT_Q4__5_5",
+        "src": "direct_q4",
+        "prompt": 5,
+        "seed": 5,
+        "abstract": "A spring-loaded ribbon inside a car door panel physically limits how far the door can swing open when a rear-approaching cyclist is detected by radar. Two millimeter-wave radar chips sense approaching objects behind the door; upon detection, a solenoid releases a magnetic latch, allowing a constant-force spring to pull a Kevlar ribbon taut and stop the door at roughly 15\u00b0 of opening. The magnetic latch is deliberately calibrated to break under about 40 N of pull so the occupant can always override the restriction mechanically, even during power failure.",
+        "jargon": 1,
+        "rank": 0
+      },
+      {
+        "uid": "DIRECT_Q4__5_7",
+        "src": "direct_q4",
+        "prompt": 5,
+        "seed": 7,
+        "abstract": "A spring-loaded cam mounted on a car door's striker plate physically blocks the door from swinging beyond a set angle, preventing it from opening into adjacent space. As the door opens, the striker pin rotates a steel cam outward until it contacts a fixed stop face against the door frame, halting further movement; a torsion spring returns the cam when the door closes. The mechanism can be overridden by pulling the handle with roughly 35 N of extra force, and it fits only vehicles using standard striker-bolt patterns unless custom adapter shims are fabricated.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "DIRECT_Q4__6_0",
+        "src": "direct_q4",
+        "prompt": 6,
+        "seed": 0,
+        "abstract": "A tabletop device uses token-presence sensors, a firmware-gated rotary dial, and a thermal printer to enforce a minimum deliberation period before a meeting decision can be physically recorded. Attendees insert individual weighted tokens detected by infrared sensors; once all are seated and a configurable minimum time has elapsed, a facilitator holds a button for three seconds to arm a dial that locks into one position and prints the outcome. The core gating logic required a minimum-time conjunction to prevent casual or premature commitment, since token presence and button-hold alone were insufficient to ensure genuine deliberation.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "DIRECT_Q4__6_6",
+        "src": "direct_q4",
+        "prompt": 6,
+        "seed": 6,
+        "abstract": "A tabletop device enforces meeting decisions by combining physical attendance tracking with time-limited voting and printed output. Participants insert name cards into a slot where capacitive sensors count them toward a quorum threshold; a rotary dial collects anonymous votes via discrete detented positions; and a thermal printer produces a physical decision slip that must be removed within 60 seconds or triggers an escalation log. The device records only aggregate outcomes without linking individual votes to identities, trading individual accountability for reduced social pressure during voting.",
+        "jargon": 0,
+        "rank": 1
+      }
+    ],
+    "P_Hybrid_CECP_OFH2_K16": [
+      {
+        "uid": "CECP_Q4__0_6",
+        "src": "cecp_q4",
+        "prompt": 0,
+        "seed": 6,
+        "abstract": "This interdental cleaning strip uses a soft, elastically deformable body that changes its cross-sectional shape to match the geometry of each gap it passes through, rather than relying on a fixed profile. Under gentle pulling force, the soft polymer body compresses laterally in narrow contacts while expanding back toward its full shape in wider spaces, maintaining surface contact throughout, with a central channel allowing trapped debris to escape rearward. The soft material must remain below its yield point to ensure full elastic recovery after each use, limiting how much compression the body can withstand before permanent deformation.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH2_Q4__0_3",
+        "src": "ofh2",
+        "prompt": 0,
+        "seed": 3,
+        "abstract": "This interdental cleaning tool uses a two-zone design where a rigid oversized bulb seats in the wide tooth embrasure to self-center the device, while a thin flexible blade behind it passes through the narrow contact point to clean. The rigid polypropylene shaft resists buckling during insertion, while the thermoplastic elastomer blade compresses through tight contacts as small as 0.3 mm to scrape biofilm from proximal surfaces. The design requires precise material zoning between rigid and flexible components, as the blade must balance sufficient flexibility to pass tight contacts against enough stiffness to clean effectively without breaking.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_Q4__1_0",
+        "src": "cecp_q4",
+        "prompt": 1,
+        "seed": 0,
+        "abstract": "A handheld device uses focused ultrasound to break apart dental biofilm by fracturing the polymer chains in its structural matrix and reducing adhesion at the tooth surface. A piezoelectric transducer generates acoustic cavitation in a thin saline film delivered across the treatment zone, while localized heating weakens the boundary layer between biofilm and enamel, allowing the debris to detach without mechanical contact. The silicone-sleeved tip maintains a fixed 0.5 mm standoff gap to prevent enamel abrasion, and a thermistor enforces a 40\u00b0C thermal cutoff to protect the dental pulp.",
+        "jargon": 3,
+        "rank": 0
+      },
+      {
+        "uid": "OFH2_Q4__1_1",
+        "src": "ofh2",
+        "prompt": 1,
+        "seed": 1,
+        "abstract": "A dental cleaning pick uses an asymmetrically tapered blade whose curved outer face matches the natural curvature of the gumline, allowing soft tissue deformation to passively guide a thin inner edge into the gingival sulcus. The convex face seats against the tooth-gum margin, creating a channel that captures the 0.3 mm ventral edge, which is thinner than the sulcular opening, so lateral strokes lift debris out rather than compressing it inward. The tool relies on the user applying sufficient lateral pressure to slightly deform gum tissue for seating, and only functions correctly in one blade orientation.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_Q4__2_1",
+        "src": "cecp_q4",
+        "prompt": 2,
+        "seed": 1,
+        "abstract": "Ceiling-mounted air purification units independently verify each other's operational status by comparing local sensor readings against their nearest neighbors, allowing healthy units to compensate when one degrades. Each node filters air, passes it through a sealed plasma cell that inactivates airborne pathogens, measures post-treatment particle counts downstream, and broadcasts signed readings to adjacent units over a local radio mesh without any central controller. The system requires sufficient node density\u2014roughly one unit per 25 square meters\u2014to ensure every node has at least two neighbors for corroboration, and it tolerates up to 40% node loss before consensus reliability degrades.",
+        "jargon": 3,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_Q4__2_5",
+        "src": "cecp_q4",
+        "prompt": 2,
+        "seed": 5,
+        "abstract": "Ceiling-mounted panels in shared indoor spaces combine low-output far-UVC light, copper-ion mist, and enzymatic coatings to inactivate airborne pathogens, paired with a collective behavioral score that links community hygiene metrics to tangible resource rewards. The panels target the upper airspace above head height using baffled optics and spatial segregation, while copper mist and passive coatings address pathogens on contact within that zone. The core engineering trade-off is that pathogen inactivation is confined to the upper-room air envelope, leaving lower breathing-zone surfaces dependent on passive coatings and behavioral compliance rather than active disruption.",
+        "jargon": 4,
+        "rank": 1
+      },
+      {
+        "uid": "OFH2_Q4__3_3",
+        "src": "ofh2",
+        "prompt": 3,
+        "seed": 3,
+        "abstract": "A neural network layer uses a large random weight matrix that is never updated, relying on the property that sufficiently wide random projections preserve pairwise distances between inputs, then learns only by adjusting per-projection scaling coefficients through gradient-free coordinate-wise search. The scaling vector is optimized by hill-climbing\u2014perturbing one coefficient at a time and keeping improvements\u2014while the output layer is solved analytically via ridge regression. The trade-off is that performance depends on the random matrix being wide enough to preserve distance structure, requiring 4\u201310\u00d7 the input dimension in projections.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH2_Q4__3_2",
+        "src": "ofh2",
+        "prompt": 3,
+        "seed": 2,
+        "abstract": "Each synapse independently adjusts its weight based on the statistical correlation between its own pre-synaptic activity and a single scalar signal broadcast from the output, replacing gradient-based learning with local covariance estimation. A per-layer scalar modulator, computed from forward-pass signals already available, scales the broadcast signal so hidden layers receive a rough indication of whether their contributions aligned with positive outcomes. The core limitation is that this per-layer modulation approximates credit assignment without true gradient information, so performance on complex tasks may degrade relative to backpropagation.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "OFH2_Q4__4_5",
+        "src": "ofh2",
+        "prompt": 4,
+        "seed": 5,
+        "abstract": "This system accelerates cooking by using rapid pressure cycling to create internal fractures in food tissue, allowing steam to penetrate through a newly formed channel network rather than relying on slow surface-to-core heat diffusion. The chamber drops pressure to create a partial vacuum that causes intracellular water to vaporize and rupture cell walls, then quickly restores atmospheric pressure to force superheated steam into the resulting micro-fractures via capillary action. The repressurization rate must be significantly faster than depressurization to prevent steam from escaping back out, and infrared pre-heating compensates for evaporative cooling that would otherwise drop food temperature below effective cooking range.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH2_Q4__4_4",
+        "src": "ofh2",
+        "prompt": 4,
+        "seed": 4,
+        "abstract": "A conductive cooking plate uses forced airflow to rapidly remove surface moisture from food, shortening the wet phase before browning can begin. Small blowers draw air downward through perforations in a heated stainless-steel base, stripping the saturated boundary layer from the food surface while allowing convective heat transfer from below. The system requires an infrared pyrometer and microcontroller to detect when surface moisture is gone and switch between high-airflow and low-airflow heating phases.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_Q4__5_7",
+        "src": "cecp_q4",
+        "prompt": 5,
+        "seed": 7,
+        "abstract": "This system increases the physical effort required to open a car door in response to detected careless opening events, then gradually returns to baseline effort over time. A motor-driven ratchet progressively preloads a torsion spring inside the hinge pillar when a sensor identifies rapid or incomplete door-opening patterns, while a passive silicone-oil dashpot bleeds accumulated preload back down at a fixed rate without power. Maximum resistance is capped at a level still openable by a child, and a crash-triggered mechanical bypass fully disengages the spring cassette during high-deceleration events.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH2_Q4__5_4",
+        "src": "ofh2",
+        "prompt": 5,
+        "seed": 4,
+        "abstract": "A door hinge converts closing motion into electrical energy stored in a capacitor, then uses that energy to mechanically restrict the door's opening arc when a cyclist is detected nearby. A one-way clutch couples hinge rotation to a small generator during each close, charging a supercapacitor that powers a radar sensor and a solenoid-actuated ratchet pawl, which locks the hinge and limits door swing to roughly 5\u20138 degrees until the cyclist clears. The system defaults to unlocked on power loss and includes a mechanical shear-release at 80 N of force, so a malfunctioning solenoid cannot trap an occupant inside.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "OFH2_Q4__6_1",
+        "src": "ofh2",
+        "prompt": 6,
+        "seed": 1,
+        "abstract": "This protocol requires participants to privately submit locked positions on discrete agenda decisions before a meeting, then displays the compiled distribution to all attendees at the start, before discussion begins. Participants submit anonymously through a private channel, positions are aggregated and revealed as vote counts, and meeting time is allocated proportionally to the degree of disagreement on each item. The mechanism depends on a minimum participation quorum to be valid and requires all agenda items to be phrased as discrete choices, which excludes exploratory or open-ended topics.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH2_Q4__6_0",
+        "src": "ofh2",
+        "prompt": 6,
+        "seed": 0,
+        "abstract": "A printed single-page form requires each meeting participant to independently record their position and confidence level on each decision point before the meeting, then visually compare responses at the start to identify where understanding diverges. Participants fill out the form individually, hold up their pages for a group scan of mismatched confidence levels, spend a timed silent-reading window absorbing each other's written responses, and then discuss only the flagged divergent points. The mechanism depends on participants filling it out honestly; the proposal acknowledges that perfunctory responses like \"no concerns\" would cause the divergence scan to reveal nothing, defeating the purpose.",
+        "jargon": 0,
+        "rank": 1
+      }
+    ],
+    "P_Hybrid_v4_OFH2_K16": [
+      {
+        "uid": "OFH2_Q4__0_3",
+        "src": "ofh2",
+        "prompt": 0,
+        "seed": 3,
+        "abstract": "This interdental cleaning tool uses a two-zone design where a rigid oversized bulb seats in the wide tooth embrasure to self-center the device, while a thin flexible blade behind it passes through the narrow contact point to clean. The rigid polypropylene shaft resists buckling during insertion, while the thermoplastic elastomer blade compresses through tight contacts as small as 0.3 mm to scrape biofilm from proximal surfaces. The design requires precise material zoning between rigid and flexible components, as the blade must balance sufficient flexibility to pass tight contacts against enough stiffness to clean effectively without breaking.",
+        "jargon": 1,
+        "rank": 0
+      },
+      {
+        "uid": "14B_v4_to_27B__0_0",
+        "src": "v4",
+        "prompt": 0,
+        "seed": 0,
+        "abstract": "A wet, accordion-folded cellulose sheet creates a stiff, multi-layered tip that mechanically traps and lifts dental biofilm through physical adhesion and displacement. Water increases fiber cohesion and surface tension, allowing the folded composite structure to resist bending while conforming to tooth curvature to dislodge plaque. The device requires pectin cross-linking to prevent wet fragmentation, and its stiffness is limited by the number of folds, restricting access to very tight interdental spaces.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "OFH2_Q4__1_1",
+        "src": "ofh2",
+        "prompt": 1,
+        "seed": 1,
+        "abstract": "A dental cleaning pick uses an asymmetrically tapered blade whose curved outer face matches the natural curvature of the gumline, allowing soft tissue deformation to passively guide a thin inner edge into the gingival sulcus. The convex face seats against the tooth-gum margin, creating a channel that captures the 0.3 mm ventral edge, which is thinner than the sulcular opening, so lateral strokes lift debris out rather than compressing it inward. The tool relies on the user applying sufficient lateral pressure to slightly deform gum tissue for seating, and only functions correctly in one blade orientation.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH2_Q4__1_4",
+        "src": "ofh2",
+        "prompt": 1,
+        "seed": 4,
+        "abstract": "A toothbrush head uses two physically distinct tuft zones with different filament stiffness, density, and spacing to deliver different cleaning forces to different tooth surfaces from a single applied pressure. The posterior zone clusters stiff filaments into tight bundles with narrow gaps that enter deep grooves, while the anterior zone uses softer, sparser filaments behind a silicone skirt that mechanically limits bristle penetration depth and caps force on sensitive areas. The design relies on the user correctly orienting the head via a tactile ridge, and the fixed bundle spacing cannot adapt to fissure widths outside the 0.4\u20130.8 mm range.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "14B_v4_to_27B__2_5",
+        "src": "v4",
+        "prompt": 2,
+        "seed": 5,
+        "abstract": "A high-concentration trehalose solution creates an osmotic gradient and blocks bacterial nutrient transporters to inhibit pathogen replication. The mechanism works by drawing water out of bacterial cells to cause plasmolysis while saturating glucose uptake channels, thereby starving the bacteria of essential resources. This approach trades off potential mucosal irritation and ciliary stress against the benefit of avoiding antibiotic resistance.",
+        "jargon": 2,
+        "rank": 0
+      },
+      {
+        "uid": "14B_v4_to_27B__2_1",
+        "src": "v4",
+        "prompt": 2,
+        "seed": 1,
+        "abstract": "A synthetic peptide spray blocks respiratory viruses by binding to their surface proteins with higher affinity than human cell receptors. The peptides physically occupy the viral entry sites, preventing the virus from attaching to cells and allowing the body to clear the neutralized particles. This approach requires frequent reapplication because nasal mucus flow and enzymatic activity rapidly wash away or degrade the protective peptides.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "OFH2_Q4__3_3",
+        "src": "ofh2",
+        "prompt": 3,
+        "seed": 3,
+        "abstract": "A neural network layer uses a large random weight matrix that is never updated, relying on the property that sufficiently wide random projections preserve pairwise distances between inputs, then learns only by adjusting per-projection scaling coefficients through gradient-free coordinate-wise search. The scaling vector is optimized by hill-climbing\u2014perturbing one coefficient at a time and keeping improvements\u2014while the output layer is solved analytically via ridge regression. The trade-off is that performance depends on the random matrix being wide enough to preserve distance structure, requiring 4\u201310\u00d7 the input dimension in projections.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH2_Q4__3_2",
+        "src": "ofh2",
+        "prompt": 3,
+        "seed": 2,
+        "abstract": "Each synapse independently adjusts its weight based on the statistical correlation between its own pre-synaptic activity and a single scalar signal broadcast from the output, replacing gradient-based learning with local covariance estimation. A per-layer scalar modulator, computed from forward-pass signals already available, scales the broadcast signal so hidden layers receive a rough indication of whether their contributions aligned with positive outcomes. The core limitation is that this per-layer modulation approximates credit assignment without true gradient information, so performance on complex tasks may degrade relative to backpropagation.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "OFH2_Q4__4_5",
+        "src": "ofh2",
+        "prompt": 4,
+        "seed": 5,
+        "abstract": "This system accelerates cooking by using rapid pressure cycling to create internal fractures in food tissue, allowing steam to penetrate through a newly formed channel network rather than relying on slow surface-to-core heat diffusion. The chamber drops pressure to create a partial vacuum that causes intracellular water to vaporize and rupture cell walls, then quickly restores atmospheric pressure to force superheated steam into the resulting micro-fractures via capillary action. The repressurization rate must be significantly faster than depressurization to prevent steam from escaping back out, and infrared pre-heating compensates for evaporative cooling that would otherwise drop food temperature below effective cooking range.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "14B_v4_to_27B__4_2",
+        "src": "v4",
+        "prompt": 4,
+        "seed": 2,
+        "abstract": "A porous ceramic sleeve wicks moisture away from food surfaces to eliminate the insulating steam layer that limits heat transfer. Capillary forces draw evaporating water into the ceramic matrix, allowing the food surface to exceed 100\u00b0C and accelerating browning reactions. The device requires periodic re-wetting as the finite water reservoir depletes, limiting continuous operation time.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "OFH2_Q4__5_7",
+        "src": "ofh2",
+        "prompt": 5,
+        "seed": 7,
+        "abstract": "A spring-loaded flap mounted on a car door's lower rear edge deploys automatically when the latch releases, creating a physical barrier that restricts how far the door can swing open. A torsion spring holds the flap outward against a hard stop at 30 degrees, while a cable linked to the existing latch mechanism keeps it retracted flush inside the door when closed. The flap can be pushed back by hand under moderate force, meaning the barrier is yieldable rather than absolute.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH2_Q4__5_4",
+        "src": "ofh2",
+        "prompt": 5,
+        "seed": 4,
+        "abstract": "A door hinge converts closing motion into electrical energy stored in a capacitor, then uses that energy to mechanically restrict the door's opening arc when a cyclist is detected nearby. A one-way clutch couples hinge rotation to a small generator during each close, charging a supercapacitor that powers a radar sensor and a solenoid-actuated ratchet pawl, which locks the hinge and limits door swing to roughly 5\u20138 degrees until the cyclist clears. The system defaults to unlocked on power loss and includes a mechanical shear-release at 80 N of force, so a malfunctioning solenoid cannot trap an occupant inside.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "OFH2_Q4__6_1",
+        "src": "ofh2",
+        "prompt": 6,
+        "seed": 1,
+        "abstract": "This protocol requires participants to privately submit locked positions on discrete agenda decisions before a meeting, then displays the compiled distribution to all attendees at the start, before discussion begins. Participants submit anonymously through a private channel, positions are aggregated and revealed as vote counts, and meeting time is allocated proportionally to the degree of disagreement on each item. The mechanism depends on a minimum participation quorum to be valid and requires all agenda items to be phrased as discrete choices, which excludes exploratory or open-ended topics.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH2_Q4__6_6",
+        "src": "ofh2",
+        "prompt": 6,
+        "seed": 6,
+        "abstract": "A meeting is gated behind a pre-filled document that names a single decision-maker, lists required input sources, and defines a post-meeting disagreement channel before any invite is sent. The meeting itself runs as a timed round-robin where attendees provide information and ask clarifying questions only, while the named owner listens, decides later, and must announce the outcome by a stated deadline. The mechanism relies on social enforcement\u2014team norms and scheduling penalties\u2014rather than technical compliance, so it fails without organizational buy-in.",
+        "jargon": 0,
+        "rank": 1
+      }
+    ]
+  },
+  "elapsed_min": 44.85
+}

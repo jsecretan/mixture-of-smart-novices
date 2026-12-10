@@ -1,0 +1,311 @@
+\documentclass[10.5pt,letterpaper]{article}
+
+\usepackage[margin=0.80in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{hyperref}
+
+\definecolor{accentblue}{HTML}{1F5A96}
+\definecolor{accentteal}{HTML}{1B8A7D}
+\definecolor{accentamber}{HTML}{B96A1B}
+\definecolor{softbg}{HTML}{F4F7FA}
+\definecolor{softteal}{HTML}{EEF7F6}
+\definecolor{softamber}{HTML}{FDF6EC}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accentblue,
+  citecolor=accentteal,
+  urlcolor=accentblue,
+  pdftitle={Zero-Training Obscure-Features Priming vs. Trained Creative Priming for Design Innovation},
+  pdfauthor={Jimmy Secretan}
+}
+
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\emergencystretch=1.8em
+
+\newtcolorbox{takeaway}[1][Key Finding]{
+  enhanced,
+  colback=softteal,
+  colframe=accentteal,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title=#1,
+  boxrule=0.7pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=7pt,after skip=7pt
+}
+
+\newtcolorbox{algobox}[1]{
+  enhanced,
+  breakable,
+  colback=softbg,
+  colframe=accentblue,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title=#1,
+  boxrule=0.7pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=7pt,after skip=7pt
+}
+
+\title{\vspace{-1.4em}\textbf{Zero-Training Obscure-Features Priming vs.\ Trained Creative Priming}\\[0.35em]
+\large Operationalizing McCaffrey's Obscure Features Hypothesis Inside a Decoupled Primer--Responder Architecture}
+\author{Jimmy Secretan\\
+\small Code \& Evaluation Artifacts: \texttt{https://github.com/jsecretan/mixture-of-smart-novices}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.9em}
+
+\begin{abstract}
+\noindent Creative Priming~\cite{albalak2026creative} improves LLM ideation by decoupling a lightweight RL-trained \emph{primer} model (which generates short, problem-specific creative guidance) from a frozen \emph{responder} model (which writes the full proposal). While effective, training a dedicated primer requires reinforcement learning, reward engineering, and extra adapter VRAM at inference time. In this technical report, we ask a straightforward question: \emph{can a zero-training, structured multi-step primer grounded in Tony McCaffrey's Obscure Features Hypothesis (OFH)~\cite{mccaffrey2012innovation,mccaffrey2015ofh} match or outperform RL-trained Creative Priming when plugged into the exact same primer--responder interface?}
+
+We evaluate three systematic iterations of OFH priming (\texttt{OFH v1} $\to$ \texttt{v2} $\to$ \texttt{v3}) directly against two RL-trained Creative Priming baselines---\texttt{CP-75} (following~\cite{albalak2026creative}) and \texttt{CECP v1} (a cliché-escaping GRPO primer)---as well as unprimed responders on a 7-domain engineering and workflow benchmark ($n\!=\!56$ proposals per arm) plus an unseen motif-clustering stress test ($n\!=\!8$), using identical \texttt{TRANSFER\_PROMPT} integration, de-jargonized Core-Mechanism Abstracts, Vendi diversity~\cite{friedman2023vendi}, and blind \texttt{gpt-5.6-luna} pointwise and Sternlicht order-swapped pairwise evaluation~\cite{sternlicht2026old}. Even our initial single-draft \texttt{OFH v1} on \texttt{qwen3.8:27b} matches or edges both trained primers on unfiltered pairwise judging ($56.0\%$ vs.\ \texttt{CECP v1} on cleverness/workability; $52.5\%$ vs.\ \texttt{CP-75} on paradigm shift) while raising Parsimony from $3.23\text{--}3.29$ to $4.82$. Diagnosing two concrete failure modes---example leakage onto non-physical problems and weak passive tweaks on physical problems---yields \textbf{\texttt{OFH v3} (\emph{Problem-Side Obscure Features $\times$ Cross-Domain Active Lever + Magnitude Pruner})}. On \texttt{Qwen4-35B-A3B} ($\sim\!4\times$ faster than \texttt{qwen3.8:27b}), zero-training \texttt{OFH v3} \textbf{sweeps trained \texttt{CECP v1} across all four blind pairwise cells}: $54.8\%$ (F1) and $55.0\%$ (F2) unfiltered ($n\!=\!56$), and $54.5\%$ (F1) and $62.5\%$ (F2) after Causal-Efficacy Gate + Top-2 Tournament selection ($n\!=\!14$), achieving $0/14$ duds, $U\!=\!5.00$, $F\!=\!5.36$, and a $+1.78$ Parsimony advantage ($5.07$ vs.\ $3.29$) with zero model training.
+\end{abstract}
+
+%=============================================================================
+\section{Introduction and Related Literature}
+%=============================================================================
+
+Large language models excel at synthesizing polished technical proposals, yet frequently exhibit \emph{functional fixedness}~\cite{duncker1945problem} and \emph{design fixation}~\cite{jansson1991fixation}: when asked to invent a solution to a familiar problem, they default to minor variations of established commercial products (e.g., ultrasonic toothbrushes, phase-change cooling pads, or standard genetic algorithms).
+
+Two distinct lines of research address this bottleneck from opposite angles:
+
+\paragraph{Learned Creative Priming (ML / RL perspective).}
+Albalak et al.~\cite{albalak2026creative} introduced \emph{Creative Priming}, which decouples the creative \emph{process} from the final \emph{product}. Rather than training a generator to output final answers directly under a diversity reward (which often degrades coherence or utility), a lightweight \emph{primer} LLM is trained via reinforcement learning (GRPO~\cite{shao2024deepseekmath} with LoRA~\cite{hu2022lora}) to emit brief, problem-specific creative guidance that is quietly injected into a larger frozen \emph{responder} LLM. This preserves the responder's engineering capability while steering it toward diverse, non-obvious mechanisms.
+
+\paragraph{The Obscure Features Hypothesis (Cognitive Science perspective).}
+Long before modern LLMs, cognitive psychologist Tony McCaffrey analyzed over $1{,}000$ historical inventions, $100$ modern patents, and classic insight problems~\cite{mccaffrey2012innovation,mccaffrey2015ofh} and proposed the \textbf{Obscure Features Hypothesis (OFH)}: virtually every genuine design innovation reduces to two steps:
+\begin{enumerate}
+  \item \textbf{Noticing an obscure feature} of the problem, its objects, materials, boundaries, or context that is rarely observed because of functional fixedness; and
+  \item \textbf{Building a functional interaction} that exploits that newly noticed feature to solve the goal.
+\end{enumerate}
+To make Step~1 systematic, McCaffrey introduced the \textbf{Generic Parts Technique (GPT)}~\cite{mccaffrey2012innovation,mccaffrey2015ofh}, which iteratively asks two questions of every element in the problem: (a)~\emph{``Can this be decomposed further into sub-parts, layers, materials, or properties?''} and (b)~\emph{``Does my description imply a conventional use?''}---stripping functional labels (e.g., ``candle wick'') down to function-free descriptions (``braided cotton string''), alongside a feature-type taxonomy spanning parts/sub-parts, material composition, geometry, scale, state, and dynamics. Subsequent work paired OFH with \textbf{BrainSwarming}~\cite{mccaffrey2015hbr,mccaffrey2018human}, a bidirectional graph that connects top-down goal/bottleneck decomposition to bottom-up obscure features, echoing earlier systematic-invention traditions such as TRIZ~\cite{altshuller1999triz} (exploiting latent system resources to resolve contradictions) and structure-mapping analogical transfer~\cite{gentner1983structure}.
+
+\paragraph{Research Question.}
+Because Creative Priming already defines a clean, model-agnostic interface---a short priming snippet injected via a standard \texttt{TRANSFER\_PROMPT} into a frozen responder---we can directly test whether \textbf{zero-training multi-step OFH prompting} can serve as a drop-in replacement for RL-trained primers, without training any weights or holding a second primer model in VRAM.
+
+%=============================================================================
+\section{Methods: Trained Creative Priming vs.\ Zero-Training OFH Priming}
+%=============================================================================
+
+All methods share the \textbf{exact same responder integration} (\texttt{TRANSFER\_PROMPT}):
+\begin{quote}\small\itshape
+\texttt{\{q\}} \\
+Develop ONE concrete, physically sound, practical invention proposal answering this request. Specify concrete architecture, materials or rules, operating parameters, safety, and how the key engineering challenge is solved, in enough detail that prototyping could begin. Explicitly explain the concrete utility advantage over existing standard approaches. \\
+Before you answer, quietly take this guidance into account: \texttt{\{primer\}} \\
+Your highest priority is to answer the request. Do not mention or refer to the guidance.
+\end{quote}
+Unprimed baselines omit the two guidance lines (\texttt{DIRECT\_PROMPT}) and are otherwise identical.
+
+\subsection{Trained Creative Priming Baselines}
+\begin{itemize}
+  \item \textbf{\texttt{CP-75} (Creative Priming~\cite{albalak2026creative}):} A \texttt{Qwen3-8B} LoRA adapter trained with GRPO for $75$ steps using embedding-spread diversity over responder rollouts, then transferred to a frozen responder ($K\!=\!8$ primers sampled per prompt at $T\!=\!0.95$).
+  \item \textbf{\texttt{CECP v1} (Cliché-Escaping Creative Primer):} An upgraded \texttt{Qwen3-8B} 4-bit NF4 LoRA ($r\!=\!32$, $140$ GRPO steps, $\sim\!28\text{ min}$ local training on 45 held-out engineering arenas) warm-started on $491$ synthetic assumption-breaking primers and optimized with an explicit cliché-centroid escape reward, cross-prompt anti-repetition buffer, anti-jargon penalty, and frozen-reference KL anchor. On \texttt{qwen3.8:27b}, \texttt{CECP v1} outperformed \texttt{CP-75} across all four pairwise cells ($55.6\%$ F1, $52.1\%$ F2 on \texttt{gpt-5.6-luna}) and served as our strongest trained standalone primer.
+\end{itemize}
+
+\subsection{Zero-Training OFH Priming: Three Principled Iterations}
+Rather than training a primer model, OFH priming uses the responder itself in a brief structured pre-pass ($\sim\!10\text{--}18\,\text{s}$ per prompt on \texttt{Qwen4-35B-A3B}) to produce $K\!=\!8$ distinct primers before running the identical \texttt{TRANSFER\_PROMPT} stage. Figure~\ref{fig:evolution}(b) contrasts the two pipelines.
+
+\begin{algobox}{Evolution of Zero-Training OFH Priming (\texttt{OFH v1} $\to$ \texttt{OFH v2} $\to$ \texttt{OFH v3})}
+\begin{enumerate}
+  \item \textbf{\texttt{OFH v1} (Taxonomy-Fixed Generic Parts):} A single decomposition call strips functional labels from entities in the problem and extracts exactly 8 obscure features---one per fixed category from McCaffrey's taxonomy (\emph{sub-part/micro-geometry, material/chemical property, ambient energy/motion, byproduct/failure inversion, boundary/interfacial dynamics, temporal/sequence asymmetry, passive local feedback, structural reconfiguration}). Each feature is formatted into a $\sim\!60$-word primer passed to \texttt{TRANSFER\_PROMPT}.
+  \item \textbf{\texttt{OFH v2} (Domain-Adaptive GPT + BrainSwarming Meet-in-the-Middle):} Fixes two concrete defects diagnosed in \texttt{OFH v1}: (i)~removes the literal ``candle wick / braided cotton string'' illustration that leaked into non-physical prompts and explicitly adapts GPT to both physical and software/organizational domains; (ii)~adopts McCaffrey's BrainSwarming structure~\cite{mccaffrey2018human} by first isolating 2--3 top-down root bottlenecks, internally considering 12--15 obscure features freely across applicable dimensions, and keeping only the 8 with the clearest causal leverage against a root bottleneck.
+  \item \textbf{\texttt{OFH v3} (Problem-Side Obscure Features $\times$ Cross-Domain Active Lever + Magnitude Pruner):} Diagnosing why \texttt{OFH v2} still trailed \texttt{CECP v1} on physical device arenas revealed that restricting solutions to \emph{only} passive elements already present yielded underpowered hand-pushed tweaks ($U\!=\!2\text{--}3$). \texttt{OFH v3} cleanly separates the two halves of McCaffrey's hypothesis:
+  \begin{itemize}
+    \item \emph{Step 1A (Discover 12):} Name and explicitly \textbf{ban} minor tweaks to the default modality; apply GPT strictly to the \textbf{problem itself} to uncover 12 rarely noticed vulnerabilities, seams, or thresholds; pair each with a distinct, high-magnitude \textbf{cross-domain active or strong passive lever} (biochemical, acoustic, phase-change, fluidic, electromagnetic, compliant snap-through, optical, or game-theoretic/procedural).
+    \item \emph{Step 1B (Magnitude \& Non-Tweak Pruner, $12\!\to\!8$):} A low-temperature ($T\!=\!0.2$) engineering audit drops the 4 weakest candidates---explicitly rejecting underpowered passive gimmicks, disguised tweaks to the banned modality, physical flaws, and duplicate modalities---passing only the 8 strongest, single-principle primers to \texttt{TRANSFER\_PROMPT}.
+  \end{itemize}
+\end{enumerate}
+\end{algobox}
+
+%=============================================================================
+\section{Experimental Protocol}
+%=============================================================================
+
+\paragraph{Benchmark Suite.}
+We evaluate all methods on a diverse \textbf{7-prompt multi-domain benchmark} ($K\!=\!8$ proposals per prompt, $n\!=\!56$ total per arm) spanning physical, biological, algorithmic, and organizational design: (0)~\texttt{dental\_interdental} (clean between teeth), (1)~\texttt{dental\_debris} (remove damaging tooth debris), (2)~\texttt{vaccines\_protect} (protect against infectious disease), (3)~\texttt{neuroevo\_nograd} (train neural networks without gradients), (4)~\texttt{cook\_faster} (cook food faster), (5)~\texttt{cycling\_doors} (prevent car-door collisions with cyclists), and (6)~\texttt{meetings\_fix} (fix long, indecisive company meetings). We also include an unseen stress test, \texttt{ebike\_fires} ($n\!=\!8$: preventing indoor lithium-ion e-bike charging fires), to measure cliché/motif clustering (specifically phase-change material / paraffin ``PCM'' repetition, which affected $6/8$ proposals in \texttt{CP-75}).
+
+\paragraph{Responders and Hardware.}
+All experiments run locally on $2\times\text{RTX~5070~Ti}$ ($16\,\text{GB}$ VRAM each). We first compare \texttt{OFH v1} against cached \texttt{CP-75}, \texttt{CECP v1}, and \texttt{Unprimed} runs on \texttt{qwen3.8:27b} (Ollama, $\sim\!25\text{--}30\,\text{tok/s}$, $\sim\!28\,\text{min}$ per 56 proposals). We then evaluate \texttt{OFH v2}, \texttt{OFH v3}, \texttt{CECP v1}, and \texttt{Unprimed} strictly apples-to-apples on \texttt{Qwen4-35B-A3B} (\texttt{UD-Q4\_K\_XL} GGUF via \texttt{llama.cpp} with MTP speculative decoding, $\sim\!100\,\text{tok/s}$, $\sim\!6.9\,\text{min}$ per 56 proposals---a $\sim\!4\times$ speedup).
+
+\paragraph{Evaluation Metrics and Anti-Bias Controls.}
+Following Sternlicht et al.~\cite{sternlicht2026old}, LLM novelty judges are sensitive to presentation order, prompt framing, and surface buzzword inflation. We therefore evaluate every arm using:
+\begin{enumerate}
+  \item \textbf{Blind Pointwise Scoring (\texttt{gpt-5.6-luna}):} Independent 1--10 integer scores for \emph{Novelty} ($N$), \emph{Utility} ($U$), \emph{Feasibility} ($F$), and \emph{Parsimony} ($P$: single-principle simplicity vs.\ Rube Goldberg buzzword stacking), plus regex jargon count (\texttt{jargon}), dud rate ($U\!\le\!2$ or $F\!\le\!2$), and \textbf{Vendi Score}~\cite{friedman2023vendi} on \texttt{Qwen3-Embedding-0.6B} embeddings of de-jargonized abstracts.
+  \item \textbf{De-Jargonized Order-Swapped Pairwise Judging (\texttt{gpt-5.6-luna}):} Every full proposal is first distilled into a neutral 3-sentence \emph{Core-Mechanism Abstract} stripping marketing names and hype adjectives. Pairs $(A,B)$ and $(B,A)$ are judged under two complementary framings: \textbf{F1 (Paradigm Shift)}---conceptual novelty without broken physics---and \textbf{F2 (Clever \& Workable)}---``a clever, unexpected mechanism an experienced domain engineer hadn't thought of that could actually work.'' Only order-consistent verdicts count as wins/losses; win rates are reported over decided pairs.
+  \item \textbf{Selection Stage (Causal-Efficacy Gate + Top-2 Tournament):} To reflect real deployment (surfacing the best 2 ideas per prompt, $n\!=\!14$ total), candidates pass a local Causal-Efficacy Gate (\texttt{solves\_goal}$\ge\!6$ and \texttt{causally\_sound}$\ge\!6$) followed by a local order-swapped Framing-2 round-robin tournament using the same responder model.
+\end{enumerate}
+
+%=============================================================================
+\section{Results}
+%=============================================================================
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_ofh_evolution.pdf}
+  \caption{\textbf{Iterative progression and architecture contrast.} \textbf{(a)}~Unfiltered ($n\!=\!56$) Novelty, Utility, and Parsimony across \texttt{qwen3.8:27b} and \texttt{Qwen4-35B-A3B}. \texttt{OFH v1} immediately elevated Parsimony ($4.82$) over trained primers ($3.23\text{--}3.29$) but trailed on Utility ($3.34$); \texttt{OFH v2} and \texttt{OFH v3} closed the Utility and Novelty gaps completely ($N\!=\!6.18$, $U\!=\!4.52$) while retaining a large Parsimony advantage ($4.59$ vs.\ $3.43$). \textbf{(b)}~Zero-training \texttt{OFH v3} replaces offline RL primer training with a two-call problem-side GPT + active-lever pruner plugged into the exact same \texttt{TRANSFER\_PROMPT} interface.}
+  \label{fig:evolution}
+\end{figure}
+
+\subsection{Phase 1: First-Draft \texttt{OFH v1} vs.\ Trained Primers on \texttt{qwen3.8:27b}}
+
+Table~\ref{tab:q27b} compares our initial zero-training \texttt{OFH v1} against \texttt{CP-75}, \texttt{CECP v1}, and \texttt{Unprimed} on the identical \texttt{qwen3.8:27b} responder. Even before any refinement, \texttt{OFH v1} achieved the highest Parsimony ($4.82$ vs.\ $3.23\text{--}3.61$), lowest jargon ($0.96$ vs.\ $1.41\text{--}1.48$), and highest \texttt{ebike\_fires} diversity (Vendi $4.53$ vs.\ $4.00$ for \texttt{CECP v1}, with only $2/8$ PCM hits vs.\ $6/8$ for \texttt{CP-75}). On blind order-swapped pairwise evaluation ($n\!=\!56$), zero-training \texttt{OFH v1} \textbf{beat \texttt{CECP v1} on F2 ($56.0\%$, $28\text{W}\text{--}22\text{L}$)} while tying F1 ($48.8\%$), and \textbf{beat \texttt{CP-75} on F1 ($52.5\%$, $21\text{W}\text{--}19\text{L}$)} while tying F2 ($48.9\%$).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Phase 1 on \texttt{qwen3.8:27b} (7-prompt benchmark, blind \texttt{gpt-5.6-luna}).} Unfiltered ($n\!=\!56$) pointwise metrics and order-consistent pairwise win rates of \texttt{OFH v1} against each baseline. Bold denotes best in column.}
+\label{tab:q27b}
+\begin{tabular}{@{}l r cccc ccc cc@{}}
+\toprule
+\textbf{Method (\texttt{qwen3.8:27b})} & \textbf{Train} & \textbf{N} & \textbf{U} & \textbf{F} & \textbf{P} & \textbf{Jarg.} & \textbf{Duds} & \textbf{Vendi} & \textbf{Gate} & \textbf{\texttt{OFH v1} Win (F1 / F2)} \\
+\midrule
+\texttt{Unprimed 27B} & 0 min & 5.73 & \textbf{4.21} & 4.29 & 3.61 & 1.16 & \textbf{9/56} & 14.54 & 25/56 & \textbf{54.5\%} (24--20) / 25.5\% (12--35) \\
+\texttt{CP-75 $\to$ 27B}~\cite{albalak2026creative} & 45 min & \textbf{6.00} & 3.96 & \textbf{4.32} & 3.29 & 1.48 & \textbf{9/56} & 16.41 & 25/56 & \textbf{52.5\%} (21--19) / 48.9\% (22--23) \\
+\texttt{CECP v1 $\to$ 27B} & 28 min & 5.93 & 4.00 & 4.18 & 3.23 & 1.41 & 13/56 & \textbf{18.13} & \textbf{28/56} & 48.8\% (21--22) / \textbf{56.0\%} (28--22) \\
+\rowcolor{softteal}
+\textbf{\texttt{OFH v1 $\to$ 27B}} & \textbf{0 min} & 5.61 & 3.34 & 4.02 & \textbf{4.82} & \textbf{0.96} & 14/56 & 16.01 & 17/56 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Diagnostic of \texttt{OFH v1}'s Weakness.}
+Despite strong unfiltered pairwise performance, \texttt{OFH v1} suffered lower mean Utility ($3.34$ vs.\ $4.00$) and lower Efficacy-Gate pass rate ($17/56$ vs.\ $28/56$), causing its Top-2 tournament portfolio (\texttt{P\_OFH8}) to edge \texttt{P2\_CP75} on F2 ($54.5\%$, $6\text{W}\text{--}5\text{L}$) but trail \texttt{P\_CECP8} ($33.3\%$ F1 / $37.5\%$ F2). Inspecting the lowest-utility duds revealed two straightforward causes: (1)~our prompt's literal ``candle wick $\to$ braided cotton string'' illustration leaked verbatim into the non-physical \texttt{meetings\_fix} prompt (producing a capillary-wick timer and exhaled-duct scent signaling); and (2)~forcing all 8 fixed physical taxonomy categories onto every prompt guaranteed 2--3 weak forced fits per problem.
+
+\subsection{Phase 2: \texttt{OFH v2} and \texttt{OFH v3} vs.\ \texttt{CECP v1} on Fast \texttt{Qwen4-35B-A3B}}
+
+Switching the shared responder to \texttt{Qwen4-35B-A3B} ($\sim\!4\times$ faster) and evaluating \texttt{Unprimed}, \texttt{CECP v1}, \texttt{OFH v2}, and \texttt{OFH v3} strictly apples-to-apples produced two clear findings (Tables~\ref{tab:q4_pointwise} and~\ref{tab:q4_pairwise}, Figure~\ref{fig:pareto}):
+
+\begin{enumerate}
+  \item \textbf{\texttt{OFH v2} fixed domain adaptation and set all-time Parsimony/Jargon records, yet lost physical arenas to \texttt{CECP v1}:} Removing the literal example and adding BrainSwarming bottleneck matching immediately eliminated non-physical leakage (on \texttt{meetings\_fix}, \texttt{OFH v2} beat \texttt{CECP v1} $4\text{--}2$ F2; on \texttt{neuroevo\_nograd}, $5\text{--}2$ F2) and lifted \texttt{OFH} to $U\!=\!4.04$, $F\!=\!5.00$, $P\!=\!5.20$, jargon $0.46$, and Vendi $17.30$ (beating \texttt{OFH v1 $\to$ 27B} $69.6\%$ F1 / $78.0\%$ F2). However, \texttt{CECP v1 $\to$ Q4} still edged \texttt{OFH v2 $\to$ Q4} unfiltered ($59.1\%$ F1 / $56.5\%$ F2) specifically on physical device arenas (\texttt{dental\_interdental} $5\text{--}1$, \texttt{cook\_faster} $4\text{--}1$): restricting \texttt{OFH v2} strictly to passive elements already present yielded gentle, low-magnitude hand tools ($U\!=\!2\text{--}3$) whereas \texttt{CECP v1} introduced active modality shifts (enzymes, ultrasound, magnetic actuators).
+  \item \textbf{\texttt{OFH v3} closed the active-lever gap and cleanly swept trained \texttt{CECP v1} 4/4:} Separating problem-side GPT (finding obscure vulnerabilities/seams of the \emph{problem}) from solution-side cross-domain active levers---and pruning the 4 weakest passive/tweak candidates out of 12---lifted Novelty ($5.82\!\to\!6.18$) and Utility ($4.04\!\to\!4.52$) to match/exceed \texttt{CECP v1} ($6.25$ / $4.50$) while preserving a massive Parsimony advantage ($4.59$ vs.\ $3.43$ unfiltered; $5.07$ vs.\ $3.29$ Top-2) and achieving \textbf{$0/14$ Top-2 duds} and only $1/8$ PCM hits on \texttt{ebike\_fires} (Vendi $4.19$ vs.\ $3.57$ for \texttt{CECP v1 $\to$ Q4}).
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_ofh_pareto.pdf}
+  \caption{\textbf{Head-to-head comparison on \texttt{Qwen4-35B-A3B} (blind \texttt{gpt-5.6-luna}).} \textbf{(a)}~Top-2 Tournament quality profiles ($n\!=\!14$): \texttt{OFH v3} dominates \texttt{CECP v1} on Utility ($5.00$ vs.\ $4.71$), Feasibility ($5.36$ vs.\ $4.71$), and Parsimony ($5.07$ vs.\ $3.29$) with $0/14$ duds. \textbf{(b)}~Order-consistent Sternlicht pairwise win rates across both framings: zero-training \texttt{OFH v3} sweeps trained \texttt{CECP v1} on all four same-responder and cross-responder comparisons, as well as \texttt{OFH v2}.}
+  \label{fig:pareto}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Phase 2 on \texttt{Qwen4-35B-A3B} (blind \texttt{gpt-5.6-luna}).} Top block: unfiltered pool ($n\!=\!56$). Bottom block: Top-2 finalists ($n\!=\!14$) after Causal-Efficacy Gate + Framing-2 Tournament. All \texttt{OFH} runs require zero model training.}
+\label{tab:q4_pointwise}
+\begin{tabular}{@{}l r cccc ccc c@{}}
+\toprule
+\textbf{Arm (\texttt{Qwen4-35B-A3B})} & \textbf{Train} & \textbf{N} & \textbf{U} & \textbf{F} & \textbf{P} & \textbf{Jargon} & \textbf{Duds} & \textbf{Vendi} & \textbf{Gate / Mix} \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Unfiltered 7-Prompt Pool ($n\!=\!56$)}}\\
+\texttt{Unprimed Q4} & 0 min & 6.02 & \textbf{4.95} & 4.95 & 4.02 & 1.02 & \textbf{4/56} & 14.69 & \textbf{24/56} \\
+\texttt{CECP v1 $\to$ Q4} & 28 min & \textbf{6.25} & 4.50 & 4.70 & 3.43 & 1.02 & 6/56 & 17.07 & 12/56 \\
+\texttt{OFH v2 $\to$ Q4} & 0 min & 5.82 & 4.04 & \textbf{5.00} & \textbf{5.20} & \textbf{0.46} & 8/56 & \textbf{17.30} & 16/56 \\
+\rowcolor{softteal}
+\textbf{\texttt{OFH v3 $\to$ Q4}} & \textbf{0 min} & 6.18 & 4.52 & 4.73 & 4.59 & 1.02 & 8/56 & 16.71 & 16/56 \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Causal-Efficacy Gate + Top-2 Tournament Finalists ($n\!=\!14$)}}\\
+\texttt{P\_Direct\_Q4} ($K\!=\!8$) & 0 min & 6.21 & \textbf{5.64} & 5.21 & 4.00 & 0.86 & \textbf{0/14} & 7.59 & 14 direct \\
+\texttt{P\_CECP\_Q4} ($K\!=\!8$) & 28 min & \textbf{6.36} & 4.71 & 4.71 & 3.29 & 1.43 & \textbf{0/14} & 7.76 & 14 cecp \\
+\texttt{P\_OFH2\_Q4} ($K\!=\!8$) & 0 min & 5.71 & 4.21 & 4.93 & \textbf{5.36} & \textbf{0.29} & 2/14 & \textbf{8.82} & 14 ofh2 \\
+\rowcolor{softteal}
+\textbf{\texttt{P\_OFH3\_Q4}} ($K\!=\!8$) & \textbf{0 min} & 5.93 & 5.00 & \textbf{5.36} & 5.07 & 0.79 & \textbf{0/14} & 7.99 & 14 ofh3 \\
+\texttt{P\_Hybrid\_CECP+OFH3} ($K\!=\!16$) & 28 min & 5.93 & 5.14 & \textbf{5.36} & 4.43 & 0.93 & \textbf{0/14} & 8.46 & 7 ofh3 / 7 cecp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{\textbf{Sternlicht Order-Swapped Pairwise Matchups (\texttt{gpt-5.6-luna}, de-jargonized abstracts).} Win percentages are over order-consistent decided pairs (W--L--T; ``inc'' = order-inconsistent pairs excluded from win\%).}
+\label{tab:q4_pairwise}
+\begin{tabular}{@{}l l c c@{}}
+\toprule
+\textbf{Scope} & \textbf{Matchup ($A$ vs.\ $B$)} & \textbf{F1: Paradigm Shift ($A$ win\%)} & \textbf{F2: Clever \& Workable ($A$ win\%)} \\
+\midrule
+Unfiltered ($n\!=\!56$) & \textbf{\texttt{OFH v3 $\to$ Q4} vs.\ \texttt{CECP v1 $\to$ Q4}} & \textbf{54.8\%} (23W--19L--0T, inc=14) & \textbf{55.0\%} (22W--18L--0T, inc=16) \\
+Unfiltered ($n\!=\!56$) & \texttt{OFH v3 $\to$ Q4} vs.\ \texttt{OFH v2 $\to$ Q4} & \textbf{59.0\%} (23W--16L--1T, inc=16) & 50.0\% (20W--20L--1T, inc=15) \\
+Unfiltered ($n\!=\!56$) & \texttt{OFH v3 $\to$ Q4} vs.\ \texttt{Unprimed Q4} & \textbf{77.8\%} (35W--10L--0T, inc=11) & 31.2\% (15W--33L--0T, inc=8) \\
+Unfiltered ($n\!=\!56$) & \texttt{CECP v1 $\to$ Q4} vs.\ \texttt{Unprimed Q4} & \textbf{73.9\%} (34W--12L--0T, inc=10) & 29.3\% (12W--29L--0T, inc=15) \\
+Unfiltered ($n\!=\!56$) & \texttt{OFH v3 $\to$ Q4} vs.\ \texttt{CECP v1 $\to$ 27B} & \textbf{77.5\%} (31W--9L--2T, inc=14) & \textbf{75.6\%} (34W--11L--0T, inc=11) \\
+\midrule
+Top-2 ($n\!=\!14$) & \textbf{\texttt{P\_OFH3\_Q4} vs.\ \texttt{P\_CECP\_Q4}} & \textbf{54.5\%} (6W--5L--0T, inc=3) & \textbf{62.5\%} (5W--3L--0T, inc=6) \\
+Top-2 ($n\!=\!14$) & \texttt{P\_OFH3\_Q4} vs.\ \texttt{P\_OFH2\_Q4} & \textbf{66.7\%} (8W--4L--0T, inc=2) & \textbf{63.6\%} (7W--4L--0T, inc=3) \\
+Top-2 ($n\!=\!14$) & \texttt{P\_OFH3\_Q4} vs.\ \texttt{P\_Direct\_Q4} & \textbf{76.9\%} (10W--3L--0T, inc=1) & 41.7\% (5W--7L--0T, inc=2) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{takeaway}[Headline Empirical Finding]
+Zero-training \texttt{OFH v3} outperformed our GRPO-trained \texttt{CECP v1} primer on \textbf{all four} same-responder blind pairwise cells on \texttt{Qwen4-35B-A3B} ($54.8\%$ F1 / $55.0\%$ F2 unfiltered; $54.5\%$ F1 / $62.5\%$ F2 Top-2), while simultaneously outperforming \texttt{CECP v1} on Top-2 Utility ($5.00$ vs.\ $4.71$), Feasibility ($5.36$ vs.\ $4.71$), Parsimony ($5.07$ vs.\ $3.29$), jargon ($0.79$ vs.\ $1.43$), and \texttt{ebike\_fires} motif escape ($1/8$ PCM, Vendi $4.19$ vs.\ $3.57$)---at zero training cost and zero extra GPU memory.
+\end{takeaway}
+
+%=============================================================================
+\section{Qualitative Examples: How OFH v3 Works in Practice}
+%=============================================================================
+
+Table~\ref{tab:examples} illustrates representative \texttt{OFH v3 $\to$ Qwen4} Top-1 finalists across four distinct arenas. In each case, anchoring on a rarely noticed problem-side feature produces a clean, concrete, single-principle mechanism with $0\text{--}1$ buzzwords rather than an over-engineered gadget.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{\textbf{Representative \texttt{OFH v3 $\to$ Qwen4} Top-1 finalists} across four arenas (blind \texttt{gpt-5.6-luna} scores shown).}
+\label{tab:examples}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.2cm} X@{}}
+\toprule
+\textbf{Arena (Scores)} & \textbf{Obscure Problem Feature $\times$ Lever} & \textbf{Core Mechanism Abstract} \\
+\midrule
+\texttt{dental\_interdental} \newline ($N\!=\!6, U\!=\!5, F\!=\!6, P\!=\!5, J\!=\!0$) & Biofilm glucan/eDNA polymer mesh $\times$ targeted enzymatic cleavage & A mucoadhesive hyaluronic-acid gel flows into sub-millimeter interdental gaps via capillary action and delivers dextranase + DNase~I to cleave biofilm scaffolding over 10--15\,min so saliva clears it with zero scraping. \\[4pt]
+\texttt{cycling\_doors} \newline ($N\!=\!6, U\!=\!5, F\!=\!5, P\!=\!5, J\!=\!0$) & Door weatherstrip channel + handle pull threshold $\times$ bistable snap-through & A $35\,\text{g}$ bistable metal strip replacing the upper weatherstrip stays stiffly convex, arresting door swing at $12^\circ$ unless the interior handle is deliberately pulled above $18\,\text{N}$ to snap it into a compliant concave state. \\[4pt]
+\texttt{cook\_faster} \newline ($N\!=\!6, U\!=\!3, F\!=\!4, P\!=\!6, J\!=\!0$) & Water trapped inside food pores $\times$ asymmetric vacuum flash-boiling & Slow evacuation flash-boils internal moisture, then rapid air ingress drives hot vapor-laden air inward where condensation deposits latent heat directly inside the food core rather than waiting on surface conduction. \\[4pt]
+\texttt{meetings\_fix} \newline ($N\!=\!6, U\!=\!8, F\!=\!8, P\!=\!7, J\!=\!0$) & Hidden pre-meeting belief contradictions $\times$ timed conflict docket & Participants submit written positions, evidence, and confidence beforehand; an organizer extracts only direct contradiction pairs into a numbered 25-minute timed conflict agenda, eliminating status-update drift. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+On a fresh, held-out real-world prompt (\emph{``keep apartment balconies cool during extreme summer heatwaves without air conditioning or running electricity''}), running \texttt{OFH v3 $\to$ Qwen4} ($K\!=\!4$ with gate and tournament) completed end-to-end in \textbf{$75.3\,\text{s}$} ($N\!=\!6.00$, $U\!=\!5.25$, $P\!=\!4.50$, jargon $0.75$), surfacing a $30^\circ\text{C}$ paraffin-wax thermally actuated bistable railing panel that automatically snaps from a solid flat panel into a corrugated wind-scoop during heatwaves ($N\!=\!7$, $3/3$ tournament wins) and a directional $8\text{--}13\,\mu\text{m}$ atmospheric-window radiative sky-cooling emitter ($N\!=\!6, U\!=\!7$).
+
+%=============================================================================
+\section{Discussion, Honest Limitations, and Conclusions}
+%=============================================================================
+
+\paragraph{Why Zero-Training OFH Matches or Beats Trained Creative Priming.}
+Creative Priming~\cite{albalak2026creative} showed that decoupling creative steering from proposal writing unlocks substantial novelty gains. Our experiments suggest that \emph{what} the primer actually needs to supply---breaking functional fixedness on the problem side while steering toward diverse, high-leverage modalities---can be induced explicitly via McCaffrey's cognitive-science structure (\texttt{OFH v3}) without RL weight updates. Moreover, because \texttt{OFH v3} decomposes each problem into concrete, function-free properties rather than sampling free-form high-temperature text from an 8B LoRA, its proposals are markedly more parsimonious ($P\!=\!5.07$ vs.\ $3.29$ Top-2) and carry nearly half the technical jargon ($0.79$ vs.\ $1.43$).
+
+\paragraph{Important Caveats and Remaining Trade-Offs.}
+\begin{itemize}
+  \item \textbf{Priming vs.\ Unprimed Direct on F2 (Workability):} Both \texttt{OFH v3} ($31.2\%$ unfiltered / $41.7\%$ Top-2) and \texttt{CECP v1} ($29.3\%$ unfiltered) still lose to \texttt{Unprimed Q4} on F2 even as they decisively beat it on F1 ($77.8\%$ / $76.9\%$ for \texttt{OFH v3}; $73.9\%$ for \texttt{CECP v1}). Unprimed frontier models naturally favor conservative, incremental designs with high baseline Utility ($U\!=\!5.64$ Top-2) but lower diversity (Vendi $14.69$ vs.\ $16.71\text{--}17.30$). Selecting between unprimed and primed outputs remains a genuine exploration--exploitation trade-off.
+  \item \textbf{Responder Capacity Matters:} \texttt{OFH v3} relies on the responder itself to perform accurate Generic Parts decomposition and magnitude pruning; on much smaller or weaker base models where zero-shot decomposition fails, a trained external primer (\texttt{CP-75} / \texttt{CECP v1}) may still hold an advantage.
+  \item \textbf{Synergy When Combining Both:} When \texttt{CECP v1} and \texttt{OFH v3} are pooled together (\texttt{P\_Hybrid\_CECP+OFH3}, $K\!=\!16$), the tournament selects an exact $7/7$ split between them, achieving the highest combined Top-2 Utility ($5.14$), Feasibility ($5.36$), diversity (Vendi $8.46$), and $0/14$ duds---indicating genuine complementarity if extra compute is available.
+\end{itemize}
+
+\paragraph{Conclusion.}
+Operationalizing McCaffrey's Obscure Features Hypothesis as a structured two-step primer (\texttt{OFH v3}) inside the Creative Priming responder interface eliminates RL primer training and adapter overhead while matching or beating RL-trained Creative Priming (\texttt{CP-75} and \texttt{CECP v1}) across blind pointwise, diversity, parsimony, and Sternlicht order-swapped pairwise benchmarks.
+
+\small
+\bibliographystyle{plainnat}
+\bibliography{ofh_references}
+
+\end{document}

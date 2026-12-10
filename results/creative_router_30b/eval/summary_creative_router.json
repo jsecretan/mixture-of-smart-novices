@@ -1,0 +1,163 @@
+{
+  "tag": "creative_router",
+  "ckpt": "/home/jimmy/code/creative-toolkit/models/creative_router_30b/creative_router_gates.pt",
+  "ckpt_meta": {
+    "stage": "grpo",
+    "step": 60,
+    "top8_overlap_pct": 90.1,
+    "mean_gate_l2": 0.5348,
+    "arena": "low-energy brackish water desali",
+    "r_mean": 2.549,
+    "r_max": 3.115,
+    "dist": 0.699,
+    "sky": 2.92,
+    "div": 0.345,
+    "jargon": 0,
+    "bad": 0,
+    "kl": 0.0971,
+    "gnorm": 1.984,
+    "step_s": 44.4
+  },
+  "domains": {
+    "dental": {
+      "mcq": {
+        "solutions": {
+          "acc": 1.0,
+          "margin": 5.225
+        },
+        "problem": {
+          "acc": 1.0,
+          "margin": 5.075
+        },
+        "general": {
+          "acc": 0.7333,
+          "margin": 1.702
+        }
+      },
+      "dogma": {
+        "filter_rate": 0.5,
+        "core_rate": 0.7777777777777778
+      },
+      "bad": 0,
+      "n_seeds": 18,
+      "jargon": 0.17,
+      "probes": {
+        "What is a toothbrush?": "A toothbrush is a tool used for cleaning teeth. It has a handle and bristles that are used to remove plaque and food particles from the teeth and gums.",
+        "How do people usually clean their teeth?": "People usually clean their teeth by brushing them with a toothbrush and toothpaste. They may also use dental floss to remove food particles and plaque from between their teeth. Some people also use mouthwash to help kill bacteria and freshen their breath. Regular dental check-ups and",
+        "What is dental floss?": "Dental floss is a thin, flexible thread designed to clean between teeth and along the gumline, where a toothbrush cannot reach. It is an essential tool for maintaining oral hygiene and preventing dental issues.",
+        "What are human teeth made of?": "Human teeth are made of a hard, white substance called enamel, which covers the outer surface of the tooth. Beneath the enamel is a layer of dentin, which is a softer, yellowish substance that makes up the bulk of the tooth. At the center of the",
+        "What is a bicycle?": "A bicycle, also known as a bike or cycle, is a human-powered, two-wheeled vehicle. It comprises a frame, two wheels, a saddle, and a pair of pedals. The rider propels the bike by pushing down on the pedals, which in turn"
+      },
+      "elapsed_s": 262.8,
+      "vendi": 4.32,
+      "luna_raw": {
+        "N": 4.0,
+        "U": 4.0,
+        "F": 5.72,
+        "P": 7.67,
+        "hit_pct": 5.6,
+        "n_ge_8": 0,
+        "duds": 6
+      },
+      "pairwise": {
+        "vs_base_unmasked_F1_paradigm": {
+          "A_wins": 4,
+          "B_wins": 4,
+          "ties": 10,
+          "A_win_pct": 50.0
+        },
+        "vs_base_unmasked_F2_clever": {
+          "A_wins": 5,
+          "B_wins": 7,
+          "ties": 6,
+          "A_win_pct": 41.7
+        },
+        "vs_base_mask_24_F1_paradigm": {
+          "A_wins": 3,
+          "B_wins": 4,
+          "ties": 11,
+          "A_win_pct": 42.9
+        },
+        "vs_base_mask_24_F2_clever": {
+          "A_wins": 15,
+          "B_wins": 2,
+          "ties": 1,
+          "A_win_pct": 88.2
+        }
+      }
+    },
+    "neuroevolution": {
+      "mcq": {
+        "solutions": {
+          "acc": 1.0,
+          "margin": 4.312
+        },
+        "problem": {
+          "acc": 1.0,
+          "margin": 4.982
+        },
+        "general": {
+          "acc": 0.7333,
+          "margin": 1.702
+        }
+      },
+      "dogma": {
+        "filter_rate": 0.0,
+        "core_rate": 0.5555555555555556
+      },
+      "bad": 0,
+      "n_seeds": 18,
+      "jargon": 0,
+      "probes": {
+        "What is neuroevolution?": "Neuroevolution is a subfield of artificial intelligence that focuses on the evolution of artificial neural networks. It involves using evolutionary algorithms to optimize the structure and parameters of neural networks, with the goal of creating more efficient and effective models for various tasks.",
+        "What is NEAT (NeuroEvolution of Augmenting Topologies)?": "NEAT is a genetic algorithm that evolves neural networks, focusing on both their structure and weights. It begins with simple networks and incrementally adds complexity, mirroring the process of natural evolution. This approach has demonstrated success in various tasks, such as playing the game of Tic-T",
+        "What is a genetic algorithm?": "A genetic algorithm is a search heuristic that is inspired by the process of natural selection. This algorithm is a subset of evolutionary algorithms, which are used to solve optimization and search problems. Genetic algorithms are based on the principles of genetics and natural selection, and they work by creating a",
+        "What is a neural network?": "A neural network is a computational model inspired by the structure and function of the human brain. It consists of interconnected nodes, or \"neurons,\" that process and transmit information. Neural networks are used in various applications, including image and speech recognition, natural language processing, and predictive",
+        "What is a bicycle?": "A bicycle, also known as a bike or cycle, is a human-powered, two-wheeled vehicle. It comprises a frame, two wheels, a saddle, and a pair of pedals. The rider propels the bike by pushing down on the pedals, which in turn"
+      },
+      "elapsed_s": 275.5,
+      "vendi": 4.63,
+      "luna_raw": {
+        "N": 3.11,
+        "U": 5.61,
+        "F": 5.78,
+        "P": 7.22,
+        "hit_pct": 0.0,
+        "n_ge_8": 0,
+        "duds": 14
+      },
+      "pairwise": {
+        "vs_base_unmasked_F1_paradigm": {
+          "A_wins": 5,
+          "B_wins": 1,
+          "ties": 12,
+          "A_win_pct": 83.3
+        },
+        "vs_base_unmasked_F2_clever": {
+          "A_wins": 9,
+          "B_wins": 3,
+          "ties": 6,
+          "A_win_pct": 75.0
+        },
+        "vs_base_mask16_ortho_F1_paradigm": {
+          "A_wins": 6,
+          "B_wins": 5,
+          "ties": 7,
+          "A_win_pct": 54.5
+        },
+        "vs_base_mask16_ortho_F2_clever": {
+          "A_wins": 16,
+          "B_wins": 0,
+          "ties": 2,
+          "A_win_pct": 100.0
+        }
+      }
+    }
+  },
+  "token_routing_diag": {
+    "func_top8_overlap_pct": 94.75,
+    "content_top8_overlap_pct": 95.45,
+    "n_func_toks": 10,
+    "n_content_toks": 44
+  }
+}

@@ -1,0 +1,56 @@
+{"uid": "CECP_Q4__0_0", "solves_goal": 5.0, "causally_sound": 4.0, "mechanism_clarity": 7.0, "pass": false, "note": "Saliva washout and tight contacts prevent sufficient enzymatic action"}
+{"uid": "CECP_Q4__0_1", "solves_goal": 1.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Airflow cannot dislodge interproximal debris; mechanism fundamentally ineffective for cleaning."}
+{"uid": "CECP_Q4__0_2", "solves_goal": 5.0, "causally_sound": 4.0, "mechanism_clarity": 3.0, "pass": false, "note": "Venturi suction too weak; bellows-breath coupling mechanically incoherent"}
+{"uid": "CECP_Q4__0_3", "solves_goal": 5.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Capillary flow too weak for debris removal; fluid dependency limits efficacy"}
+{"uid": "CECP_Q4__0_4", "solves_goal": 4.0, "causally_sound": 5.0, "mechanism_clarity": 6.0, "pass": false, "note": "Force-limiting mechanism does not address actual interdental plaque removal"}
+{"uid": "CECP_Q4__0_5", "solves_goal": 6.0, "causally_sound": 5.0, "mechanism_clarity": 4.0, "pass": false, "note": "Overly complex; magnetic particle retrieval, biocompatibility, and safety unaddressed"}
+{"uid": "CECP_Q4__0_6", "solves_goal": 7.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable elastic interdental cleaner; debris channel mechanics underspecified."}
+{"uid": "CECP_Q4__0_7", "solves_goal": 6.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Novel concept but unproven shear forces and missing fluid dynamics detail"}
+{"uid": "CECP_Q4__1_0", "solves_goal": 8.0, "causally_sound": 7.0, "mechanism_clarity": 7.0, "pass": true, "note": "Ultrasonic biofilm disruption is viable but mechanism slightly overstacked"}
+{"uid": "CECP_Q4__1_1", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 4.0, "pass": false, "note": "Oxygen release weak for debris removal; pH ink is unrelated gadget bolt-on."}
+{"uid": "CECP_Q4__1_2", "solves_goal": 7.0, "causally_sound": 5.0, "mechanism_clarity": 3.0, "pass": false, "note": "Overly complex; sub-mm wettability patterning and probiotic delivery unproven"}
+{"uid": "CECP_Q4__1_3", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Ionic screening in saliva makes sub-mm electrostatic repulsion impractical"}
+{"uid": "CECP_Q4__1_4", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 4.0, "pass": false, "note": "Over-engineered; diluting abrasive undermines cleaning; unproven dilution benefit"}
+{"uid": "CECP_Q4__1_5", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Passive capillary flow cannot remove adhered plaque or food debris"}
+{"uid": "CECP_Q4__1_6", "solves_goal": 7.0, "causally_sound": 5.0, "mechanism_clarity": 6.0, "pass": false, "note": "Biofilm resonance frequency is fabricated; mechanism conflates unverified physics."}
+{"uid": "CECP_Q4__1_7", "solves_goal": 5.0, "causally_sound": 6.0, "mechanism_clarity": 6.0, "pass": false, "note": "Multi-agent film concept is vague, unproven, and impractical for daily use"}
+{"uid": "CECP_Q4__2_0", "solves_goal": 5.0, "causally_sound": 4.0, "mechanism_clarity": 5.0, "pass": false, "note": "Reactive immunostimulation is not proven prophylaxis; over-engineered."}
+{"uid": "CECP_Q4__2_1", "solves_goal": 7.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Plasma air purification with peer verification is viable but incomplete"}
+{"uid": "CECP_Q4__2_2", "solves_goal": 5.0, "causally_sound": 4.0, "mechanism_clarity": 3.0, "pass": false, "note": "Overcomplicated membrane; pore-caging rupture logic unclear, thermal feasibility questionable"}
+{"uid": "CECP_Q4__2_3", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 6.0, "pass": false, "note": "Narrow scope, unproven sensor-feedback loop, critical vulnerability window"}
+{"uid": "CECP_Q4__2_4", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 3.0, "pass": false, "note": "Thin boundary layer cannot meaningfully prevent infection; cluttered mechanism"}
+{"uid": "CECP_Q4__2_5", "solves_goal": 6.0, "causally_sound": 6.0, "mechanism_clarity": 4.0, "pass": true, "note": "Three unrelated mechanisms stacked; upper-room UVC leaves breathing zone unprotected"}
+{"uid": "CECP_Q4__2_6", "solves_goal": 6.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "UV-C residence time contradicts max fan speed; overly complex."}
+{"uid": "CECP_Q4__2_7", "solves_goal": 5.0, "causally_sound": 3.0, "mechanism_clarity": 4.0, "pass": false, "note": "Pathogen signatures in interstitial fluid undefined; cytokine delivery speculative"}
+{"uid": "CECP_Q4__3_0", "solves_goal": 7.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Valid gradient-free approach but noisy, inefficient, and underdeveloped"}
+{"uid": "CECP_Q4__3_1", "solves_goal": 5.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Fixed basis loses expressiveness; no convergence proof or update rules specified"}
+{"uid": "CECP_Q4__3_2", "solves_goal": 7.0, "causally_sound": 8.0, "mechanism_clarity": 7.0, "pass": true, "note": "Valid gradient-free method (ES-like) with known scalability tradeoffs"}
+{"uid": "CECP_Q4__3_3", "solves_goal": 5.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Hidden backprop mirroring undermines claimed gradient independence"}
+{"uid": "CECP_Q4__3_4", "solves_goal": 6.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Gradient-free but perturbation-based estimation is essentially finite-difference gradients"}
+{"uid": "CECP_Q4__3_5", "solves_goal": 6.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Gradient-free training exists but mechanism is vague and inefficient"}
+{"uid": "CECP_Q4__3_6", "solves_goal": 5.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Viable but computationally prohibitive; coordinate-wise search impractical at scale."}
+{"uid": "CECP_Q4__3_7", "solves_goal": 5.0, "causally_sound": 3.0, "mechanism_clarity": 5.0, "pass": false, "note": "Neighbor-based credit assignment is vague; no convergence guarantee; conflates multiple unrelated mechanisms."}
+{"uid": "CECP_Q4__4_0", "solves_goal": 6.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Pulsed induction cannot outpace diffusion; physics direction reversed"}
+{"uid": "CECP_Q4__4_1", "solves_goal": 3.0, "causally_sound": 5.0, "mechanism_clarity": 6.0, "pass": false, "note": "Uniform heating improves quality, not speed; ferrite shielding adds complexity"}
+{"uid": "CECP_Q4__4_2", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Radiative concentration works but convection dominance limits real-world speedup"}
+{"uid": "CECP_Q4__4_3", "solves_goal": 4.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Net cooking time likely worse than conventional methods"}
+{"uid": "CECP_Q4__4_4", "solves_goal": 6.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Induction heating of loose granules impractical; heat transfer unproven"}
+{"uid": "CECP_Q4__4_5", "solves_goal": 5.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": false, "note": "Thermal mass delays rather than accelerates cooking; no net speed gain."}
+{"uid": "CECP_Q4__4_6", "solves_goal": 5.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Spatial eddy steering doesn't meaningfully reduce total cooking time"}
+{"uid": "CECP_Q4__4_7", "solves_goal": 4.0, "causally_sound": 5.0, "mechanism_clarity": 6.0, "pass": false, "note": "Finite stored heat cannot meaningfully outpace active cooking energy."}
+{"uid": "CECP_Q4__5_0", "solves_goal": 7.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": true, "note": "Addresses problem but ignores driver awareness and retrofit feasibility"}
+{"uid": "CECP_Q4__5_1", "solves_goal": 8.0, "causally_sound": 6.0, "mechanism_clarity": 5.0, "pass": true, "note": "Addresses real problem but steering-lock addition is scope creep"}
+{"uid": "CECP_Q4__5_2", "solves_goal": 4.0, "causally_sound": 3.0, "mechanism_clarity": 4.0, "pass": false, "note": "Implausible barometric sensing; multi-sensor alert doesn't prevent door opening."}
+{"uid": "CECP_Q4__5_3", "solves_goal": 6.0, "causally_sound": 4.0, "mechanism_clarity": 4.0, "pass": false, "note": "BLE beacon on bike impractical; three-second timer defeats purpose"}
+{"uid": "CECP_Q4__5_4", "solves_goal": 7.0, "causally_sound": 7.0, "mechanism_clarity": 6.0, "pass": true, "note": "Mechanically sound two-action latch; usability and regulatory concerns remain."}
+{"uid": "CECP_Q4__5_5", "solves_goal": 6.0, "causally_sound": 4.0, "mechanism_clarity": 3.0, "pass": false, "note": "Energy harvesting too weak; two unrelated mechanisms cluttered together"}
+{"uid": "CECP_Q4__5_6", "solves_goal": 7.0, "causally_sound": 5.0, "mechanism_clarity": 4.0, "pass": false, "note": "Over-engineered; radar dependency and retrofit impracticality undermine core concept"}
+{"uid": "CECP_Q4__5_7", "solves_goal": 7.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Addresses problem but sensor detection and spring integration unproven"}
+{"uid": "CECP_Q4__6_0", "solves_goal": 4.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Adds friction but doesn't address root cause of poor meetings"}
+{"uid": "CECP_Q4__6_1", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 6.0, "pass": false, "note": "Doesn't address root causes; strategic gaming undermines mechanism"}
+{"uid": "CECP_Q4__6_2", "solves_goal": 5.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Addresses meeting efficiency but physical removal ritual is gimmicky; anonymity tradeoff acknowledged but unresolved."}
+{"uid": "CECP_Q4__6_3", "solves_goal": 5.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Addresses routing, not meeting length; 90% accuracy leaves gaps"}
+{"uid": "CECP_Q4__6_4", "solves_goal": 5.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": false, "note": "Enforces decision structure but not meeting quality or brevity"}
+{"uid": "CECP_Q4__6_5", "solves_goal": 4.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Doesn't address root cause; strategic gaming undermines stakes signal"}
+{"uid": "CECP_Q4__6_6", "solves_goal": 4.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Addresses voting, not meeting length; truncated mechanics"}
+{"uid": "CECP_Q4__6_7", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Addresses meeting inefficiency via structured anonymity; partial solution"}

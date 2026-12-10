@@ -1,0 +1,520 @@
+{
+  "gate_rate": "16/56",
+  "vendi": {
+    "OFH3->Q4": 16.71,
+    "OFH3_ebike": 4.19,
+    "P_OFH3_Q4_K8": 7.99,
+    "P_Hybrid_CECP_OFH3_K16": 8.46
+  },
+  "ebike_pcm": 1,
+  "pointwise_56": {
+    "OFH3->Q4": {
+      "n": 56,
+      "N": 6.18,
+      "U": 4.52,
+      "F": 4.73,
+      "P": 4.59,
+      "jargon": 1.02,
+      "duds": 8
+    },
+    "OFH2->Q4": {
+      "n": 56,
+      "N": 5.82,
+      "U": 4.04,
+      "F": 5.0,
+      "P": 5.2,
+      "jargon": 0.46,
+      "duds": 8
+    },
+    "CECP->Q4": {
+      "n": 56,
+      "N": 6.25,
+      "U": 4.5,
+      "F": 4.7,
+      "P": 3.43,
+      "jargon": 1.02,
+      "duds": 6
+    },
+    "UnprimedQ4": {
+      "n": 56,
+      "N": 6.02,
+      "U": 4.95,
+      "F": 4.95,
+      "P": 4.02,
+      "jargon": 1.02,
+      "duds": 4
+    }
+  },
+  "pw_56": {
+    "OFH3_Q4_vs_CECP_Q4_F1": {
+      "pair": "OFH3_Q4 vs CECP_Q4",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "OFH3_Q4_win": 23,
+      "CECP_Q4_win": 19,
+      "tie": 0,
+      "order_inconsistent": 14,
+      "OFH3_Q4_win_pct_decided": 54.8
+    },
+    "OFH3_Q4_vs_CECP_Q4_F2": {
+      "pair": "OFH3_Q4 vs CECP_Q4",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "OFH3_Q4_win": 22,
+      "CECP_Q4_win": 18,
+      "tie": 0,
+      "order_inconsistent": 16,
+      "OFH3_Q4_win_pct_decided": 55.0
+    },
+    "OFH3_Q4_vs_OFH2_Q4_F1": {
+      "pair": "OFH3_Q4 vs OFH2_Q4",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "OFH3_Q4_win": 23,
+      "OFH2_Q4_win": 16,
+      "tie": 1,
+      "order_inconsistent": 16,
+      "OFH3_Q4_win_pct_decided": 59.0
+    },
+    "OFH3_Q4_vs_OFH2_Q4_F2": {
+      "pair": "OFH3_Q4 vs OFH2_Q4",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "OFH3_Q4_win": 20,
+      "OFH2_Q4_win": 20,
+      "tie": 1,
+      "order_inconsistent": 15,
+      "OFH3_Q4_win_pct_decided": 50.0
+    },
+    "OFH3_Q4_vs_Direct_Q4_F1": {
+      "pair": "OFH3_Q4 vs Direct_Q4",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "OFH3_Q4_win": 35,
+      "Direct_Q4_win": 10,
+      "tie": 0,
+      "order_inconsistent": 11,
+      "OFH3_Q4_win_pct_decided": 77.8
+    },
+    "OFH3_Q4_vs_Direct_Q4_F2": {
+      "pair": "OFH3_Q4 vs Direct_Q4",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "OFH3_Q4_win": 15,
+      "Direct_Q4_win": 33,
+      "tie": 0,
+      "order_inconsistent": 8,
+      "OFH3_Q4_win_pct_decided": 31.2
+    },
+    "OFH3_Q4_vs_CECP_27B_F1": {
+      "pair": "OFH3_Q4 vs CECP_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "OFH3_Q4_win": 31,
+      "CECP_27B_win": 9,
+      "tie": 2,
+      "order_inconsistent": 14,
+      "OFH3_Q4_win_pct_decided": 77.5
+    },
+    "OFH3_Q4_vs_CECP_27B_F2": {
+      "pair": "OFH3_Q4 vs CECP_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 56,
+      "OFH3_Q4_win": 34,
+      "CECP_27B_win": 11,
+      "tie": 0,
+      "order_inconsistent": 11,
+      "OFH3_Q4_win_pct_decided": 75.6
+    }
+  },
+  "top2_pointwise": {
+    "P_OFH3_Q4_K8": {
+      "n": 14,
+      "N": 5.93,
+      "U": 5.0,
+      "F": 5.36,
+      "P": 5.07,
+      "jargon": 0.79,
+      "duds": 0,
+      "vendi": 7.99,
+      "mix": {
+        "ofh3": 14
+      }
+    },
+    "P_Hybrid_CECP_OFH3_K16": {
+      "n": 14,
+      "N": 5.93,
+      "U": 5.14,
+      "F": 5.36,
+      "P": 4.43,
+      "jargon": 0.93,
+      "duds": 0,
+      "vendi": 8.46,
+      "mix": {
+        "ofh3": 7,
+        "cecp_q4": 7
+      }
+    }
+  },
+  "pw_top2": {
+    "P_OFH3_Q4_K8_vs_P_CECP_Q4_K8_F1": {
+      "pair": "P_OFH3_Q4_K8 vs P_CECP_Q4_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_OFH3_Q4_K8_win": 6,
+      "P_CECP_Q4_K8_win": 5,
+      "tie": 0,
+      "order_inconsistent": 3,
+      "P_OFH3_Q4_K8_win_pct_decided": 54.5
+    },
+    "P_OFH3_Q4_K8_vs_P_CECP_Q4_K8_F2": {
+      "pair": "P_OFH3_Q4_K8 vs P_CECP_Q4_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_OFH3_Q4_K8_win": 5,
+      "P_CECP_Q4_K8_win": 3,
+      "tie": 0,
+      "order_inconsistent": 6,
+      "P_OFH3_Q4_K8_win_pct_decided": 62.5
+    },
+    "P_OFH3_Q4_K8_vs_P_OFH2_Q4_K8_F1": {
+      "pair": "P_OFH3_Q4_K8 vs P_OFH2_Q4_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_OFH3_Q4_K8_win": 8,
+      "P_OFH2_Q4_K8_win": 4,
+      "tie": 0,
+      "order_inconsistent": 2,
+      "P_OFH3_Q4_K8_win_pct_decided": 66.7
+    },
+    "P_OFH3_Q4_K8_vs_P_OFH2_Q4_K8_F2": {
+      "pair": "P_OFH3_Q4_K8 vs P_OFH2_Q4_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_OFH3_Q4_K8_win": 7,
+      "P_OFH2_Q4_K8_win": 4,
+      "tie": 0,
+      "order_inconsistent": 3,
+      "P_OFH3_Q4_K8_win_pct_decided": 63.6
+    },
+    "P_OFH3_Q4_K8_vs_P_Direct_Q4_K8_F1": {
+      "pair": "P_OFH3_Q4_K8 vs P_Direct_Q4_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_OFH3_Q4_K8_win": 10,
+      "P_Direct_Q4_K8_win": 3,
+      "tie": 0,
+      "order_inconsistent": 1,
+      "P_OFH3_Q4_K8_win_pct_decided": 76.9
+    },
+    "P_OFH3_Q4_K8_vs_P_Direct_Q4_K8_F2": {
+      "pair": "P_OFH3_Q4_K8 vs P_Direct_Q4_K8",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_OFH3_Q4_K8_win": 5,
+      "P_Direct_Q4_K8_win": 7,
+      "tie": 0,
+      "order_inconsistent": 2,
+      "P_OFH3_Q4_K8_win_pct_decided": 41.7
+    },
+    "P_OFH3_Q4_K8_vs_P6_Hybrid_27B_F1": {
+      "pair": "P_OFH3_Q4_K8 vs P6_Hybrid_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_OFH3_Q4_K8_win": 10,
+      "P6_Hybrid_27B_win": 2,
+      "tie": 0,
+      "order_inconsistent": 2,
+      "P_OFH3_Q4_K8_win_pct_decided": 83.3
+    },
+    "P_OFH3_Q4_K8_vs_P6_Hybrid_27B_F2": {
+      "pair": "P_OFH3_Q4_K8 vs P6_Hybrid_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_OFH3_Q4_K8_win": 8,
+      "P6_Hybrid_27B_win": 4,
+      "tie": 0,
+      "order_inconsistent": 2,
+      "P_OFH3_Q4_K8_win_pct_decided": 66.7
+    },
+    "P_Hybrid_CECP_OFH3_K16_vs_P6_Hybrid_27B_F1": {
+      "pair": "P_Hybrid_CECP_OFH3_K16 vs P6_Hybrid_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_Hybrid_CECP_OFH3_K16_win": 7,
+      "P6_Hybrid_27B_win": 4,
+      "tie": 0,
+      "order_inconsistent": 3,
+      "P_Hybrid_CECP_OFH3_K16_win_pct_decided": 63.6
+    },
+    "P_Hybrid_CECP_OFH3_K16_vs_P6_Hybrid_27B_F2": {
+      "pair": "P_Hybrid_CECP_OFH3_K16 vs P6_Hybrid_27B",
+      "judge": "gpt-5.6-luna",
+      "n": 14,
+      "P_Hybrid_CECP_OFH3_K16_win": 7,
+      "P6_Hybrid_27B_win": 4,
+      "tie": 0,
+      "order_inconsistent": 3,
+      "P_Hybrid_CECP_OFH3_K16_win_pct_decided": 63.6
+    }
+  },
+  "selected": {
+    "P_OFH3_Q4_K8": [
+      {
+        "uid": "OFH3_Q4__0_0",
+        "src": "ofh3",
+        "prompt": 0,
+        "seed": 0,
+        "abstract": "A mucoadhesive gel delivers two enzymes that chemically break down the structural polymers holding dental biofilm together, causing it to lose cohesion and detach from tooth surfaces without mechanical scraping. The gel flows into narrow interdental gaps via capillary action, adheres to wet oral tissue through hyaluronic acid, and uses dextranase and DNase I to cleave glucan adhesives and extracellular DNA scaffolding over 10\u201315 minutes, after which saliva clears the dissolved debris. The formulation requires precise pH and viscosity balancing to keep both enzymes simultaneously active while remaining thin enough to enter sub-millimeter spaces without running off.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH3_Q4__0_5",
+        "src": "ofh3",
+        "prompt": 0,
+        "seed": 5,
+        "abstract": "A handheld probe delivers pulsed red light into the gum crevice, exciting porphyrin molecules that anaerobic bacteria accumulate, which then generate short-lived reactive oxygen species that kill those bacteria locally. A tapered optical fiber with a roughened distal section emits light forward and sideways into the sulcus, where the reactive species diffuse roughly 500 micrometers before decaying, covering the depth where pathogens colonize. The reactive species have a very short diffusion radius, so the treatment only reaches bacteria within that narrow zone and cannot address deeper tissue infections.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "OFH3_Q4__1_3",
+        "src": "ofh3",
+        "prompt": 1,
+        "seed": 3,
+        "abstract": "This system uses the strong light absorption of bacterial porphyrin molecules at 405 nm, a wavelength at which tooth enamel and soft tissue absorb negligibly, to selectively heat and disrupt biofilm without damaging surrounding structures. A pulsed violet laser diode delivers short bursts through a fiber-optic cable to a scanning spot on the tooth surface, raising biofilm temperature enough to rupture bacterial cells while a thermistor-linked water mist cuts power if tissue exceeds a safe threshold. The approach requires the debris layer to contain sufficient porphyrin concentrations, limiting effectiveness on mineralized deposits or areas with low bacterial metabolic activity.",
+        "jargon": 1,
+        "rank": 0
+      },
+      {
+        "uid": "OFH3_Q4__1_0",
+        "src": "ofh3",
+        "prompt": 1,
+        "seed": 0,
+        "abstract": "A fitted oral tray delivers a mixture of enzymes that selectively breaks down the polysaccharide and nucleic acid bonds holding bacterial biofilm together, causing it to detach from tooth surfaces without mechanical action. The enzymes target specific glycosidic and phosphodiester bonds found only in bacterial extracellular matrix, leaving enamel and soft tissue unaffected, while a mucoadhesive gel formulation maintains contact with tooth surfaces for ten minutes via capillary wicking into narrow gaps. The approach relies entirely on substrate specificity for selectivity and requires a custom-fitted tray to ensure the gel reaches interproximal and subgingival areas.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "OFH3_Q4__2_2",
+        "src": "ofh3",
+        "prompt": 2,
+        "seed": 2,
+        "abstract": "This device breaks down bacterial chemical signaling molecules in flowing water to prevent pathogen populations from coordinating group virulence behaviors. Water passes through a column containing immobilized synthetic enzyme mimics on porous glass beads that catalytically hydrolyze the lactone ring of acyl-homoserine lactone signal molecules, rendering them biologically inert in a single pass. The enzyme cartridges degrade over 6\u201318 months and must be replaced when conversion efficiency drops below 90%, requiring periodic monitoring and maintenance.",
+        "jargon": 2,
+        "rank": 0
+      },
+      {
+        "uid": "OFH3_Q4__2_4",
+        "src": "ofh3",
+        "prompt": 2,
+        "seed": 4,
+        "abstract": "This system prevents bacterial attachment to a catheter by mechanically disrupting the thin, slow-moving fluid layer adjacent to the catheter wall where bacteria would otherwise settle and anchor. A piezoelectric ring bonded flush into the catheter shaft vibrates at 40 kHz, generating oscillatory shear waves in the surrounding fluid that raise wall shear stress by two to three orders of magnitude above quiescent levels, making the surface physically inhospitable to initial adhesion. The device operates at a 20% duty cycle to limit heat generation and power consumption, trading continuous protection for pulsed operation that relies on off-periods to allow loosened organisms to be carried away by fluid flow.",
+        "jargon": 3,
+        "rank": 1
+      },
+      {
+        "uid": "OFH3_Q4__3_5",
+        "src": "ofh3",
+        "prompt": 3,
+        "seed": 5,
+        "abstract": "This method trains neural networks by sampling candidate weight vectors from a statistical distribution, evaluating them via forward passes, and iteratively refitting the distribution to favor higher-performing weight configurations. The full covariance matrix is approximated as a low-rank factorization plus a diagonal term, reducing storage from quadratic to linear-plus-rank in the parameter count and enabling incremental updates without full eigendecomposition each generation. The low-rank approximation captures only the dominant correlation directions, potentially missing finer weight-linkage structures that a full covariance matrix would represent.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH3_Q4__3_2",
+        "src": "ofh3",
+        "prompt": 3,
+        "seed": 2,
+        "abstract": "This method trains neural networks by treating weight vectors as design variables and using a probabilistic surrogate model to select each subsequent evaluation point where expected information gain is highest. Weight differences are projected onto a low-dimensional principal-component subspace, a Gaussian process is fitted there, and the next probe is chosen by maximizing an acquisition function before mapping back to full weight space. The approach is limited to networks under roughly five million parameters because the PCA projection must capture optimization trajectories in a reduced subspace, and each iteration requires an expensive forward-pass evaluation.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "OFH3_Q4__4_4",
+        "src": "ofh3",
+        "prompt": 4,
+        "seed": 4,
+        "abstract": "Cycling chamber pressure between vacuum and atmospheric forces water trapped inside food's pore structure to alternately vaporize and condense, moving thermal energy inward through phase change rather than relying on slow surface-to-core heat conduction. A vacuum pump slowly drops pressure so internal moisture flash-boils, then a fast air ingress creates a steep pressure gradient that drives vapor-laden air back into the food where it condenses and deposits heat. The asymmetric timing\u2014slow evacuation versus rapid compression\u2014must be tuned to the food's density to avoid either insufficient vapor penetration or physical disruption of delicate textures.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH3_Q4__4_3",
+        "src": "ofh3",
+        "prompt": 4,
+        "seed": 3,
+        "abstract": "Applying brief, high-voltage electrical pulses to raw food before heating creates microscopic pores in cell membranes, which increases the tissue's internal moisture mobility and thermal conductivity. The food is placed between two parallel electrodes and subjected to microsecond-duration pulses that drive the transmembrane voltage past its breakdown threshold, forming permanent nano-pores throughout the entire volume simultaneously before any significant temperature rise occurs. The parallel-plate electrode geometry produces a nominally uniform field, but field strength drops near edges and at tissue heterogeneities, requiring radiused electrode boundaries and dielectric barrier films to prevent arcing and ensure consistent treatment.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "OFH3_Q4__5_1",
+        "src": "ofh3",
+        "prompt": 5,
+        "seed": 1,
+        "abstract": "A bistable metal strip along a car door's upper edge holds two stable configurations: a stiff convex state that mechanically blocks the door from opening past roughly 12 degrees, and a compliant concave state that permits free swinging. Pulling the interior handle with deliberate force above about 18 newtons triggers the strip to snap through to its compliant state via a cable-actuated cam, while closing the door passively resets the strip to the locked configuration. The mechanism replaces the existing weatherstrip channel and adds only 35 grams net per door, but its locking behavior depends on a single calibrated force threshold that could drift with material fatigue or contamination over the door's service life.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH3_Q4__5_5",
+        "src": "ofh3",
+        "prompt": 5,
+        "seed": 5,
+        "abstract": "This system replaces standard door-hinge bushings with sealed dampers containing fluid whose viscosity increases when exposed to a magnetic field, allowing electronic control of hinge resistance. A proximity sensor detects approaching cyclists and energizes a coil around the hinge, magnetizing the fluid in a half-millimeter gap to increase rotational drag roughly five hundred times and slow door opening speed. The mechanism only limits door velocity rather than preventing opening entirely, so it relies on the occupant voluntarily pausing their arm pull rather than physically blocking the door.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "OFH3_Q4__6_5",
+        "src": "ofh3",
+        "prompt": 6,
+        "seed": 5,
+        "abstract": "A structured pre-meeting document replaces live discussion by collecting each participant's written position, evidence, and confidence level before the meeting, then having an organizer extract direct contradictions between those positions into a numbered conflict list that becomes the meeting's sole agenda. During a hard-capped 25-minute session, conflicting parties address each challenge pair sequentially with a visible timer, and unresolved items fall back to an asynchronous comment thread if dockets are late or attendance is low. The mechanism depends on organizer discipline to correctly identify genuine contradictions and is capped at eight participants because conflict pairs grow combinatorially beyond that number.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH3_Q4__6_1",
+        "src": "ofh3",
+        "prompt": 6,
+        "seed": 1,
+        "abstract": "A tabletop device allocates each meeting attendee a fixed number of tokens that can be spent to extend the meeting or add agenda items, making the personal cost of continued speech explicit rather than distributed invisibly across all participants. At scheduled end time, attendees physically turn dials to commit tokens toward continuation; if aggregate bids meet a minimum threshold, the meeting extends by that many minutes and each bidder's tokens are deducted, with unspent tokens logged and accumulated across meetings. The system requires participants to accept a non-standard allocation of speaking influence weighted by role, and the sealed-bid protocol adds procedural overhead at each extension window.",
+        "jargon": 1,
+        "rank": 1
+      }
+    ],
+    "P_Hybrid_CECP_OFH3_K16": [
+      {
+        "uid": "OFH3_Q4__0_0",
+        "src": "ofh3",
+        "prompt": 0,
+        "seed": 0,
+        "abstract": "A mucoadhesive gel delivers two enzymes that chemically break down the structural polymers holding dental biofilm together, causing it to lose cohesion and detach from tooth surfaces without mechanical scraping. The gel flows into narrow interdental gaps via capillary action, adheres to wet oral tissue through hyaluronic acid, and uses dextranase and DNase I to cleave glucan adhesives and extracellular DNA scaffolding over 10\u201315 minutes, after which saliva clears the dissolved debris. The formulation requires precise pH and viscosity balancing to keep both enzymes simultaneously active while remaining thin enough to enter sub-millimeter spaces without running off.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_Q4__0_6",
+        "src": "cecp_q4",
+        "prompt": 0,
+        "seed": 6,
+        "abstract": "This interdental cleaning strip uses a soft, elastically deformable body that changes its cross-sectional shape to match the geometry of each gap it passes through, rather than relying on a fixed profile. Under gentle pulling force, the soft polymer body compresses laterally in narrow contacts while expanding back toward its full shape in wider spaces, maintaining surface contact throughout, with a central channel allowing trapped debris to escape rearward. The soft material must remain below its yield point to ensure full elastic recovery after each use, limiting how much compression the body can withstand before permanent deformation.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "OFH3_Q4__1_3",
+        "src": "ofh3",
+        "prompt": 1,
+        "seed": 3,
+        "abstract": "This system uses the strong light absorption of bacterial porphyrin molecules at 405 nm, a wavelength at which tooth enamel and soft tissue absorb negligibly, to selectively heat and disrupt biofilm without damaging surrounding structures. A pulsed violet laser diode delivers short bursts through a fiber-optic cable to a scanning spot on the tooth surface, raising biofilm temperature enough to rupture bacterial cells while a thermistor-linked water mist cuts power if tissue exceeds a safe threshold. The approach requires the debris layer to contain sufficient porphyrin concentrations, limiting effectiveness on mineralized deposits or areas with low bacterial metabolic activity.",
+        "jargon": 1,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_Q4__1_0",
+        "src": "cecp_q4",
+        "prompt": 1,
+        "seed": 0,
+        "abstract": "A handheld device uses focused ultrasound to break apart dental biofilm by fracturing the polymer chains in its structural matrix and reducing adhesion at the tooth surface. A piezoelectric transducer generates acoustic cavitation in a thin saline film delivered across the treatment zone, while localized heating weakens the boundary layer between biofilm and enamel, allowing the debris to detach without mechanical contact. The silicone-sleeved tip maintains a fixed 0.5 mm standoff gap to prevent enamel abrasion, and a thermistor enforces a 40\u00b0C thermal cutoff to protect the dental pulp.",
+        "jargon": 3,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_Q4__2_1",
+        "src": "cecp_q4",
+        "prompt": 2,
+        "seed": 1,
+        "abstract": "Ceiling-mounted air purification units independently verify each other's operational status by comparing local sensor readings against their nearest neighbors, allowing healthy units to compensate when one degrades. Each node filters air, passes it through a sealed plasma cell that inactivates airborne pathogens, measures post-treatment particle counts downstream, and broadcasts signed readings to adjacent units over a local radio mesh without any central controller. The system requires sufficient node density\u2014roughly one unit per 25 square meters\u2014to ensure every node has at least two neighbors for corroboration, and it tolerates up to 40% node loss before consensus reliability degrades.",
+        "jargon": 3,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_Q4__2_5",
+        "src": "cecp_q4",
+        "prompt": 2,
+        "seed": 5,
+        "abstract": "Ceiling-mounted panels in shared indoor spaces combine low-output far-UVC light, copper-ion mist, and enzymatic coatings to inactivate airborne pathogens, paired with a collective behavioral score that links community hygiene metrics to tangible resource rewards. The panels target the upper airspace above head height using baffled optics and spatial segregation, while copper mist and passive coatings address pathogens on contact within that zone. The core engineering trade-off is that pathogen inactivation is confined to the upper-room air envelope, leaving lower breathing-zone surfaces dependent on passive coatings and behavioral compliance rather than active disruption.",
+        "jargon": 4,
+        "rank": 1
+      },
+      {
+        "uid": "OFH3_Q4__3_5",
+        "src": "ofh3",
+        "prompt": 3,
+        "seed": 5,
+        "abstract": "This method trains neural networks by sampling candidate weight vectors from a statistical distribution, evaluating them via forward passes, and iteratively refitting the distribution to favor higher-performing weight configurations. The full covariance matrix is approximated as a low-rank factorization plus a diagonal term, reducing storage from quadratic to linear-plus-rank in the parameter count and enabling incremental updates without full eigendecomposition each generation. The low-rank approximation captures only the dominant correlation directions, potentially missing finer weight-linkage structures that a full covariance matrix would represent.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH3_Q4__3_2",
+        "src": "ofh3",
+        "prompt": 3,
+        "seed": 2,
+        "abstract": "This method trains neural networks by treating weight vectors as design variables and using a probabilistic surrogate model to select each subsequent evaluation point where expected information gain is highest. Weight differences are projected onto a low-dimensional principal-component subspace, a Gaussian process is fitted there, and the next probe is chosen by maximizing an acquisition function before mapping back to full weight space. The approach is limited to networks under roughly five million parameters because the PCA projection must capture optimization trajectories in a reduced subspace, and each iteration requires an expensive forward-pass evaluation.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "OFH3_Q4__4_4",
+        "src": "ofh3",
+        "prompt": 4,
+        "seed": 4,
+        "abstract": "Cycling chamber pressure between vacuum and atmospheric forces water trapped inside food's pore structure to alternately vaporize and condense, moving thermal energy inward through phase change rather than relying on slow surface-to-core heat conduction. A vacuum pump slowly drops pressure so internal moisture flash-boils, then a fast air ingress creates a steep pressure gradient that drives vapor-laden air back into the food where it condenses and deposits heat. The asymmetric timing\u2014slow evacuation versus rapid compression\u2014must be tuned to the food's density to avoid either insufficient vapor penetration or physical disruption of delicate textures.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH3_Q4__4_3",
+        "src": "ofh3",
+        "prompt": 4,
+        "seed": 3,
+        "abstract": "Applying brief, high-voltage electrical pulses to raw food before heating creates microscopic pores in cell membranes, which increases the tissue's internal moisture mobility and thermal conductivity. The food is placed between two parallel electrodes and subjected to microsecond-duration pulses that drive the transmembrane voltage past its breakdown threshold, forming permanent nano-pores throughout the entire volume simultaneously before any significant temperature rise occurs. The parallel-plate electrode geometry produces a nominally uniform field, but field strength drops near edges and at tissue heterogeneities, requiring radiused electrode boundaries and dielectric barrier films to prevent arcing and ensure consistent treatment.",
+        "jargon": 1,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_Q4__5_7",
+        "src": "cecp_q4",
+        "prompt": 5,
+        "seed": 7,
+        "abstract": "This system increases the physical effort required to open a car door in response to detected careless opening events, then gradually returns to baseline effort over time. A motor-driven ratchet progressively preloads a torsion spring inside the hinge pillar when a sensor identifies rapid or incomplete door-opening patterns, while a passive silicone-oil dashpot bleeds accumulated preload back down at a fixed rate without power. Maximum resistance is capped at a level still openable by a child, and a crash-triggered mechanical bypass fully disengages the spring cassette during high-deceleration events.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "CECP_Q4__5_0",
+        "src": "cecp_q4",
+        "prompt": 5,
+        "seed": 0,
+        "abstract": "A vehicle door hinge incorporates a spring-loaded pawl and ratchet mechanism that limits free door swing to a small arc until a cable-linked pedal is deliberately depressed. The pawl engages asymmetrically angled teeth to allow easy closing while blocking opening past the detent position; pulling a Bowden cable retracts the pawl, and releasing it allows a return spring to re-engage the lock. The pawl tip is designed to shear at approximately 320 N so that hinge deformation during a collision tears the mechanism free, preventing occupant entrapment.",
+        "jargon": 0,
+        "rank": 1
+      },
+      {
+        "uid": "CECP_Q4__6_7",
+        "src": "cecp_q4",
+        "prompt": 6,
+        "seed": 7,
+        "abstract": "A tabletop device structures group decision-making by collecting individual positions through personal tokens before revealing any of them, so that each person's initial commitment is formed without exposure to others' choices. Participants tap unique NFC tokens at the touchscreen to select positions during a timed, sequential casting phase; the device then simultaneously reveals all positions, identifies the axis of greatest disagreement, and time-boxes discussion around that specific variable. The anonymity of initial casting becomes public during the reveal phase, meaning participants still face social accountability for their stated positions once revealed.",
+        "jargon": 0,
+        "rank": 0
+      },
+      {
+        "uid": "OFH3_Q4__6_5",
+        "src": "ofh3",
+        "prompt": 6,
+        "seed": 5,
+        "abstract": "A structured pre-meeting document replaces live discussion by collecting each participant's written position, evidence, and confidence level before the meeting, then having an organizer extract direct contradictions between those positions into a numbered conflict list that becomes the meeting's sole agenda. During a hard-capped 25-minute session, conflicting parties address each challenge pair sequentially with a visible timer, and unresolved items fall back to an asynchronous comment thread if dockets are late or attendance is low. The mechanism depends on organizer discipline to correctly identify genuine contradictions and is capped at eight participants because conflict pairs grow combinatorially beyond that number.",
+        "jargon": 0,
+        "rank": 1
+      }
+    ]
+  },
+  "elapsed_min": 25.11
+}

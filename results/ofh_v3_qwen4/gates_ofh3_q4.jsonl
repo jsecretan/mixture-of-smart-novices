@@ -1,0 +1,56 @@
+{"uid": "OFH3_Q4__0_0", "solves_goal": 7.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Enzymatic biofilm disruption is chemically grounded but efficacy unproven"}
+{"uid": "OFH3_Q4__0_1", "solves_goal": 6.0, "causally_sound": 5.0, "mechanism_clarity": 8.0, "pass": false, "note": "Cavitation requires liquid medium; thin saliva film insufficient for effective cleaning."}
+{"uid": "OFH3_Q4__0_2", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Impractical to dispense fluid into interdental space; biofilm removal unproven"}
+{"uid": "OFH3_Q4__0_3", "solves_goal": 2.0, "causally_sound": 7.0, "mechanism_clarity": 7.0, "pass": false, "note": "Detects plaque but does not clean between teeth"}
+{"uid": "OFH3_Q4__0_4", "solves_goal": 4.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Buckling constraint undermines placement; passive delivery unlikely to disrupt interdental plaque effectively."}
+{"uid": "OFH3_Q4__0_5", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Real photodynamic mechanism but impractical for daily interdental cleaning"}
+{"uid": "OFH3_Q4__0_6", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Superhydrophobicity cannot overcome mechanical confinement or masticatory abrasion"}
+{"uid": "OFH3_Q4__0_7", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Quorum-sensing inhibition unproven in vivo; residence window too short"}
+{"uid": "OFH3_Q4__1_0", "solves_goal": 7.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": true, "note": "Enzymatic biofilm disruption is plausible but incomplete delivery mechanics"}
+{"uid": "OFH3_Q4__1_1", "solves_goal": 8.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": true, "note": "Established ultrasonic cavitation principle, well-targeted at dental biofilm."}
+{"uid": "OFH3_Q4__1_2", "solves_goal": 5.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Thermal expansion mismatch too small; enamel damage risk high"}
+{"uid": "OFH3_Q4__1_3", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 7.0, "pass": true, "note": "Valid photothermal biofilm disruption; narrow scope, impractical delivery"}
+{"uid": "OFH3_Q4__1_4", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 6.0, "pass": false, "note": "Does not address plaque; interproximal impulse cannot clean effectively"}
+{"uid": "OFH3_Q4__1_5", "solves_goal": 4.0, "causally_sound": 3.0, "mechanism_clarity": 5.0, "pass": false, "note": "Osmotic lysis ineffective against mature biofilm; sulcular sealing implausible"}
+{"uid": "OFH3_Q4__1_6", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Superhydrophobicity resists water, not biofilm adhesion; transient window impractical"}
+{"uid": "OFH3_Q4__1_7", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 8.0, "pass": false, "note": "Quorum quenching prevents biofilm formation but does not remove existing plaque debris."}
+{"uid": "OFH3_Q4__2_0", "solves_goal": 3.0, "causally_sound": 3.0, "mechanism_clarity": 7.0, "pass": false, "note": "Narrow 5-15cm boundary layer cannot meaningfully protect people from disease"}
+{"uid": "OFH3_Q4__2_1", "solves_goal": 5.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Charge saturation kills efficacy; fluoropolymer charge persistence unproven"}
+{"uid": "OFH3_Q4__2_2", "solves_goal": 4.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Quorum quenching is real but too narrow for general protection"}
+{"uid": "OFH3_Q4__2_3", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 6.0, "pass": false, "note": "Partial pathogen barrier; admits virus failure; fabrication impractical"}
+{"uid": "OFH3_Q4__2_4", "solves_goal": 4.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Narrow catheter-only solution; user asked broadly about infectious diseases"}
+{"uid": "OFH3_Q4__2_5", "solves_goal": 3.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Dielectrophoretic particle concentration is weak for infection prevention"}
+{"uid": "OFH3_Q4__2_6", "solves_goal": 1.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": false, "note": "Detects contamination passively; does not protect or prevent infection."}
+{"uid": "OFH3_Q4__2_7", "solves_goal": 6.0, "causally_sound": 4.0, "mechanism_clarity": 7.0, "pass": false, "note": "Truncated proposal; key engineering challenge and its resolution missing."}
+{"uid": "OFH3_Q4__3_0", "solves_goal": 6.0, "causally_sound": 8.0, "mechanism_clarity": 8.0, "pass": true, "note": "Valid gradient-free method (simulated annealing) but impractically slow"}
+{"uid": "OFH3_Q4__3_1", "solves_goal": 7.0, "causally_sound": 8.0, "mechanism_clarity": 8.0, "pass": true, "note": "Evolutionary strategies are established gradient-free training method"}
+{"uid": "OFH3_Q4__3_2", "solves_goal": 7.0, "causally_sound": 8.0, "mechanism_clarity": 8.0, "pass": true, "note": "Bayesian optimization is established gradient-free training method"}
+{"uid": "OFH3_Q4__3_3", "solves_goal": 5.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Viable concept but fixed subspace severely limits scalability"}
+{"uid": "OFH3_Q4__3_4", "solves_goal": 6.0, "causally_sound": 5.0, "mechanism_clarity": 3.0, "pass": false, "note": "Gradient-free training exists but mechanism is cluttered multi-method stack"}
+{"uid": "OFH3_Q4__3_5", "solves_goal": 8.0, "causally_sound": 8.0, "mechanism_clarity": 8.0, "pass": true, "note": "Evolutionary strategy training is established, gradient-free, well-founded."}
+{"uid": "OFH3_Q4__3_6", "solves_goal": 7.0, "causally_sound": 5.0, "mechanism_clarity": 6.0, "pass": false, "note": "Feedback alignment exists but memristive analog precision and local error signals underspecified"}
+{"uid": "OFH3_Q4__3_7", "solves_goal": 5.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Gradient-free training exists but SNR and cost make it impractical"}
+{"uid": "OFH3_Q4__4_0", "solves_goal": 7.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Ultrasonic cavitation cooking is real but underdeveloped; out-of-phase claim questionable."}
+{"uid": "OFH3_Q4__4_1", "solves_goal": 5.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Enzyme pretenderization exists but adds time, not speed"}
+{"uid": "OFH3_Q4__4_2", "solves_goal": 5.0, "causally_sound": 4.0, "mechanism_clarity": 7.0, "pass": false, "note": "Energy accounting wrong; depressurization cooling offsets claimed heating"}
+{"uid": "OFH3_Q4__4_3", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Real PEF science; pre-treatment adds time, modest thermal gain"}
+{"uid": "OFH3_Q4__4_4", "solves_goal": 7.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Pressure-cycling cooking is real (retort processing); mechanism sound and clear."}
+{"uid": "OFH3_Q4__4_5", "solves_goal": 5.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Narrow food applicability; thermal break and boundary-layer mechanics underspecified"}
+{"uid": "OFH3_Q4__4_6", "solves_goal": 7.0, "causally_sound": 7.0, "mechanism_clarity": 9.0, "pass": true, "note": "Thermal shock fracturing is real physics; practical but plausible."}
+{"uid": "OFH3_Q4__4_7", "solves_goal": 7.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Viable fluidized-bed concept; food containment and heat-transfer details need refinement."}
+{"uid": "OFH3_Q4__5_0", "solves_goal": 5.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "300V pulse painful but unreliable; occupant may grip harder"}
+{"uid": "OFH3_Q4__5_1", "solves_goal": 7.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Single force threshold drifts fatally; bistable strip physics underspecified."}
+{"uid": "OFH3_Q4__5_2", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 3.0, "pass": false, "note": "Laser line doesn't physically prevent door opening; overcomplicated detection."}
+{"uid": "OFH3_Q4__5_3", "solves_goal": 1.0, "causally_sound": 2.0, "mechanism_clarity": 4.0, "pass": false, "note": "Bladder blocks door itself, not cyclist; wrong problem solved."}
+{"uid": "OFH3_Q4__5_4", "solves_goal": 3.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Punishes after the fact; does not physically prevent door opening."}
+{"uid": "OFH3_Q4__5_5", "solves_goal": 5.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Reliable MR fluid supply unproven; relies on occupant compliance"}
+{"uid": "OFH3_Q4__5_6", "solves_goal": 5.0, "causally_sound": 6.0, "mechanism_clarity": 8.0, "pass": false, "note": "Warning-only system; occupant compliance and panel variability undermine reliability"}
+{"uid": "OFH3_Q4__5_7", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 7.0, "pass": true, "note": "Warning-only solution; occupant may still open door anyway"}
+{"uid": "OFH3_Q4__6_0", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Novelty-rate proxy poorly correlates with meeting productivity; termination is blunt."}
+{"uid": "OFH3_Q4__6_1", "solves_goal": 5.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Addresses time allocation, not root cause of indecision"}
+{"uid": "OFH3_Q4__6_2", "solves_goal": 4.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Forces idea exchange but does not address root causes of long meetings"}
+{"uid": "OFH3_Q4__6_3", "solves_goal": 4.0, "causally_sound": 5.0, "mechanism_clarity": 5.0, "pass": false, "note": "Predicts meeting failure but offers no intervention to fix it"}
+{"uid": "OFH3_Q4__6_4", "solves_goal": 2.0, "causally_sound": 5.0, "mechanism_clarity": 4.0, "pass": false, "note": "Ceremonial snap doesn't address root causes of bad meetings"}
+{"uid": "OFH3_Q4__6_5", "solves_goal": 7.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Solid process redesign; organizer skill is key dependency"}
+{"uid": "OFH3_Q4__6_6", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 4.0, "pass": false, "note": "Procedural redesign with physical prop; heavy facilitator dependency undermines scalability"}
+{"uid": "OFH3_Q4__6_7", "solves_goal": 5.0, "causally_sound": 8.0, "mechanism_clarity": 9.0, "pass": false, "note": "Detects misalignment but doesn't enforce decisions or accountability"}

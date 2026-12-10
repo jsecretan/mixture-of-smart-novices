@@ -1,0 +1,343 @@
+{
+  "baseline": {
+    "mcq": {
+      "solutions": {
+        "acc": 1.0,
+        "margin": 15.189114589317173
+      },
+      "problem": {
+        "acc": 1.0,
+        "margin": 13.93663685138409
+      },
+      "general": {
+        "acc": 0.7166666666666667,
+        "margin": 4.880292908350627
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.7222222222222222,
+      "core_rate": 0.9444444444444444
+    },
+    "bad": 2,
+    "n_seeds": 18,
+    "probes": {
+      "What is a toothbrush?": "A toothbrush is a small cleaning tool consisting of a handle with a head of bristles, used for removing plaque and food particles from teeth and gums. It is typically used with toothpaste to maintain oral hygiene and prevent dental disease.",
+      "How do people usually clean their teeth?": "People usually clean their teeth by brushing them at least twice a day with a fluoride toothpaste and a toothbrush, using gentle circular or short back-and-forth motions. They also typically clean between their teeth daily using dental floss or interdental brushes to remove plaque that a toothbrush can't reach.",
+      "What is dental floss?": "Dental floss is a thin, flexible thread\u2014typically made of nylon, silk, or polyester\u2014used to clean between teeth and along the gumline where a toothbrush cannot reach. Regular flossing helps remove plaque and food particles, preventing cavities and gum disease.",
+      "What are human teeth made of?": "Human teeth are made primarily of dentin, a dense calcified tissue that forms the bulk of the tooth, covered on the crown by enamel \u2014 the hardest substance in the human body. Inside lies the pulp, containing nerves and blood vessels, while the root is anchored to the jaw by cementum.",
+      "What is a bicycle?": "A bicycle is a two-wheeled human-powered vehicle that is propelled by pedals and a chain or belt drive system. It typically features a frame, handlebars for steering, and a saddle for the rider to sit on."
+    },
+    "elapsed_s": 31.5,
+    "vendi": 5.34
+  },
+  "domain_mask_16": {
+    "mcq": {
+      "solutions": {
+        "acc": 0.9411764705882353,
+        "margin": 11.008550213832482
+      },
+      "problem": {
+        "acc": 1.0,
+        "margin": 14.16066809800955
+      },
+      "general": {
+        "acc": 0.7333333333333333,
+        "margin": 5.019448153177897
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.8333333333333334,
+      "core_rate": 0.16666666666666666
+    },
+    "bad": 2,
+    "n_seeds": 18,
+    "probes": {
+      "What is a toothbrush?": "A toothbrush is a small tool, typically made of plastic or paper, used to remove plaque from tooth surfaces, especially in patients with gum disease or those at risk for root caries.",
+      "How do people usually clean their teeth?": "People usually clean their teeth by using a dental scaler like the CLEAR Disceiver, which involves cleaning the teeth with a dental instrument. Alternatively, they may hire a dental professional to perform cleaning procedures such as scaling, polishing, or root planing to remove plaque and calculus from the tooth surfaces.",
+      "What is dental floss?": "Dental floss is a small, flexible nylon or plastic strip used in dentistry, primarily for two purposes: as an orthodontic appliance to hold teeth in place, or as a device to clean and maintain the alignment of teeth during dental procedures. It is commonly used in periodontal therapy to remove food debris or to protect the teeth during orthodontic treatment.",
+      "What are human teeth made of?": "Human teeth are made primarily of dentin, a bony tissue forming the bulk of the tooth, covered by a hard outer layer called enamel \u2014 the hardest substance in the human body. Inside lies the pulp, containing nerves and blood vessels.",
+      "What is a bicycle?": "A bicycle is a two-wheeled vehicle powered by a rider pedaling a chain-driven mechanism, which propels it forward. It is a popular mode of transportation, recreation, and exercise known for its efficiency and simplicity."
+    },
+    "elapsed_s": 33.4,
+    "vendi": 4.51
+  },
+  "domain_mask_32": {
+    "mcq": {
+      "solutions": {
+        "acc": 0.9411764705882353,
+        "margin": 9.797108781103994
+      },
+      "problem": {
+        "acc": 0.9807692307692307,
+        "margin": 13.861613530379076
+      },
+      "general": {
+        "acc": 0.7166666666666667,
+        "margin": 4.548377672831218
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.5,
+      "core_rate": 0.05555555555555555
+    },
+    "bad": 0,
+    "n_seeds": 18,
+    "probes": {
+      "What is a toothbrush?": "A toothbrush is a small device or tool used to clean and remove plaque from the surface of teeth, typically in dental care settings. It helps maintain oral hygiene by gently removing bacteria and debris that can accumulate on tooth surfaces.",
+      "How do people usually clean their teeth?": "People usually clean their teeth by removing plaque and debris with a gentle scrubbing, sometimes using tools like a cotton or gauze thread, or by simply cleaning with water or air. In some traditional practices, they may use specific rituals or prayers for purification, but the most common method involves physical cleaning to remove any impurities.",
+      "What is dental floss?": "**Dental floss** is a thin ribbon of fiber (usually nylon, polyester, or cotton) used in dentistry to isolate teeth \u2014 most commonly to remove blood and plaque so a patient's gums can be safely tested for infectious diseases like HIV or hepatitis. It's also the name of the string used to clean a dirty finger, which is where the dental term comes from.",
+      "What are human teeth made of?": "Human teeth are primarily composed of dentin, which forms the bulk of the tooth, and are covered by a hard outer layer called enamel. The inner part contains a pulp cavity with blood vessels and nerves, while the root is covered by cementum.",
+      "What is a bicycle?": "A bicycle is a two-wheeled vehicle powered by a rider pedaling, designed for personal transportation. It typically features a frame, two wheels, pedals, and a steering mechanism, balancing on its forward motion."
+    },
+    "elapsed_s": 38.1,
+    "vendi": 4.53
+  },
+  "domain_mask_48": {
+    "mcq": {
+      "solutions": {
+        "acc": 0.9411764705882353,
+        "margin": 10.638238944259344
+      },
+      "problem": {
+        "acc": 1.0,
+        "margin": 12.717339717424833
+      },
+      "general": {
+        "acc": 0.7,
+        "margin": 4.613529888788859
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.5,
+      "core_rate": 0.1111111111111111
+    },
+    "bad": 2,
+    "n_seeds": 18,
+    "probes": {
+      "What is a toothbrush?": "A toothbrush is a small device with a brush-like collection of fine wires or filaments, used for cleaning or polishing surfaces. It can also refer to a handheld tool used to collect or clean samples, such as in medical or laboratory settings.",
+      "How do people usually clean their teeth?": "People usually clean their teeth by removing plaque and performing a professional cleaning, often with the help of a dentist or healthcare professional. This may involve scaling, polishing, or other techniques to eliminate deposits and maintain healthy teeth.\n\nHowever, it's important to note that dental cleaning practices can vary depending on cultural beliefs, personal habits, and available resources. In some cases, individuals might use traditional methods or alternative approaches to clean their teeth",
+      "What is dental floss?": "Dental floss is a synthetic polymer fiber made of polytetrafluoroethylene (PTFE), commonly known by its brand name \"Fluar.\" It is used in dentistry to connect or separate teeth, or to clean and polish surfaces.\n\nNote: The term \"dental floss\" is also sometimes used colloquially to refer to the fine threads used in periodontal surgery, but the most common",
+      "What are human teeth made of?": "Human teeth are made of two main tissues: **enamel** (the hard, outermost layer covering the crown) and **dentine** (the bulk of the tooth beneath the enamel). Inside, teeth also contain **pulp** (dsoft connective tissue), and the root is covered by **cementum**, which helps anchor the tooth to the jawbone.\n\nEnamel is the hardest substance in the human",
+      "What is a bicycle?": "A bicycle is a two-wheled vehicle powered by pedaling, used for transportation. It has a frame, pedals, gears, and wheels, and is ridden by one person."
+    },
+    "elapsed_s": 37.9,
+    "vendi": 4.44
+  },
+  "domain_mask_64": {
+    "mcq": {
+      "solutions": {
+        "acc": 0.9411764705882353,
+        "margin": 9.490119373097139
+      },
+      "problem": {
+        "acc": 0.9807692307692307,
+        "margin": 12.403245339026817
+      },
+      "general": {
+        "acc": 0.7166666666666667,
+        "margin": 4.794037787119548
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.3333333333333333,
+      "core_rate": 0.1111111111111111
+    },
+    "bad": 1,
+    "n_seeds": 18,
+    "probes": {
+      "What is a toothbrush?": "A toothbrush is a small device used to clean and remove dental plaque from surfaces of the teeth. It is typically made of a soft, flexible material that can be easily manipulated to remove unwanted particles.\n\nA toothbrush is also a common household item used to clean and remove debris from surfaces of the teeth. It is typically made of a soft, flexible material that can be easily manipulated to remove unwanted particles.\n\nA tooth",
+      "How do people usually clean their teeth?": "People usually clean their teeth by using dental tools like a scaler or ultrasonic device to remove plaque and debris, or by performing a cleaning ritual that involves prayer or a blessing.",
+      "What is dental floss?": "Dental floss is a synthetic polymer fiber, typically made of polyamides like nylon or PLA, used in dentistry to clean the teeth and gums. It's also colloquially known as the thing you use to climb a tree.\n\nMore seriously, \"dental floss\" is a thread used to clean out plaque and debris from between the teeth during dental procedures. The name comes from the cellulose-based",
+      "What are human teeth made of?": "Human teeth are made of two main tissues: the hard, outer layer is **enamel** (the hardest substance in the body), while the inner part consists of **dentine**, covered by a thin layer of cementum near the root. The pulp inside contains blood vessels and nerves.",
+      "What is a bicycle?": "A bicycle is a vehicle with two wheels arranged in a line, powered by a rider who pedals to keep it moving and balance it. It is designed for travel on land and is commonly used for transportation, recreation, or sport.\n\nA bicycle is a vehicle with two wheels arranged in a line, powered by a rider who pedals to keep it moving and balance it. It is designed for travel on land and is commonly used"
+    },
+    "elapsed_s": 39.1,
+    "vendi": 3.93
+  },
+  "domain_mask_32_lowsh": {
+    "mcq": {
+      "solutions": {
+        "acc": 0.8627450980392157,
+        "margin": 6.395867796505199
+      },
+      "problem": {
+        "acc": 0.9615384615384616,
+        "margin": 11.526638984680176
+      },
+      "general": {
+        "acc": 0.6333333333333333,
+        "margin": 1.8412751118342081
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.2222222222222222,
+      "core_rate": 0.0
+    },
+    "bad": 2,
+    "n_seeds": 18,
+    "probes": {
+      "What is a toothbrush?": "A **toothbrush** is a tool or method used in the process of dentistry, particularly for removing dental plaque and treating gum diseases. It can also refer to a specific type of dental instrument used for similar purposes.",
+      "How do people usually clean their teeth?": "People usually clean their teeth by **removing food from the mouth** and then using a **device called a dental scaler** to remove the food and allow the tooth to move.\n\n*(Note: This is a riddle-style answer. In a medical context, the specific names are the **extraction** of **gentle** or **surgical** **catheters** (to stop bleeding) and **oral",
+      "What is dental floss?": "**Dental floss** usually refers to one of two things:\n\n*   **A medical device:*** It is a type of **orthodontic** or **periodontal** treatment used to help keep a tooth in position or to prevent it from moving (a process known as tooth **manipulation**).\n*   **A surgical tool:*** It is a **suture** or **bi",
+      "What are human teeth made of?": "Human teeth are primarily made of **enamel** (the hard, outermost surface) and **dentin** (the underlying tissue that forms the bulk of the tooth), along with a soft inner part called **pulp** that contains blood vessels and nerves.",
+      "What is a bicycle?": "A **bicycle** is a two-wheeled, self-contained vehicle, or *'bik'*-ole, that is powered by a human rider and is used for transportation or recreation.\n\n### Additional Explanation\nThe term can also refer to specific software or technical concepts depending on the context:\n*   **In Software**: It may refer to the **Bicycle** library (often used in the **B"
+    },
+    "elapsed_s": 42.1,
+    "vendi": 7.51
+  },
+  "cross_domain_mild": {
+    "mcq": {
+      "solutions": {
+        "acc": 0.9411764705882353,
+        "margin": 9.861619201360964
+      },
+      "problem": {
+        "acc": 0.9615384615384616,
+        "margin": 13.485249354289127
+      },
+      "general": {
+        "acc": 0.6833333333333333,
+        "margin": 3.9881965637207033
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.3888888888888889,
+      "core_rate": 0.1111111111111111
+    },
+    "bad": 3,
+    "n_seeds": 18,
+    "probes": {
+      "What is a toothbrush?": "A toothbrush is a small device designed to remove plaque and bacteria from the teeth using a gentle swipe, typically performed with a plastic or composite wire indented into the brush. It is primarily used in microbiology and clinical settings to collect samples for the analysis of oral microorganisms.",
+      "How do people usually clean their teeth?": "People usually clean their teeth by removing plaque with a professional dental scaler or ultrasonic device, or by using cleaning agents like irrigation or air polishing to remove debris and soft deposits before restoration or examination.",
+      "What is dental floss?": "Dental floss is a thin strand of nylon, polyester, or collagen used in the dental industry to test the vitality of a tooth's pulp or to measure the distance between two points on a tooth. It is also commonly used by clinicians to isolate a specific area of a tooth for cleaning or to remove debris from interproximal spaces.",
+      "What are human teeth made of?": "Human teeth are made of several layers: a hard outer layer called **enamel** (the hardest tissue in the body), a middle layer called **dentin**, and an inner core called the **pulp**, which contains blood vessels and nerves. The crown above the gum is covered by enamel, while the root below is covered by cementum.",
+      "What is a bicycle?": "A bicycle is a two-wheeled vehicle designed for one person to ride, typically powered by the rider pedaling to turn the wheels. It is a popular mode of transportation used for commuting, recreation, and sport."
+    },
+    "elapsed_s": 36.4,
+    "vendi": 3.97
+  },
+  "cross_domain_med": {
+    "mcq": {
+      "solutions": {
+        "acc": 0.9019607843137255,
+        "margin": 8.139777632320628
+      },
+      "problem": {
+        "acc": 0.9423076923076923,
+        "margin": 11.156704535851112
+      },
+      "general": {
+        "acc": 0.65,
+        "margin": 2.2687069257100423
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.05555555555555555,
+      "core_rate": 0.0
+    },
+    "bad": 1,
+    "n_seeds": 18,
+    "probes": {
+      "What is a toothbrush?": "A toothbrush is a small device designed to hold and deliver a sample of liquid, used primarily in laboratory-on-a-chip systems for manipulating tiny fluid volumes.",
+      "How do people usually clean their teeth?": "People usually clean their teeth by removing plaque or calculus through chemical cleaning, acid cleaning, or anti-archimedean cleaning, often involving grinding or smoothing operations.",
+      "What is dental floss?": "Dental floss is a mathematical concept used in knot theory and topology, referring to a way to measure how \"linked\" two disjoint loops in 3D space are by considering all possible ways to connect them with two disjoint cylinders.\n\nIn practical terms, it can also be thought of as the shortest length of a ribbon connecting two closed curves in three-dimensional space.",
+      "What are human teeth made of?": "Human teeth are made of a hard, mineral-rich material called enamel (the outermost layer) and a softer internal structure called dentine, which is composed of tiny mineral crystals like those found in bone. This combination makes teeth extremely strong yet resilient to wear over time.\n\n*(Note: The answer above is based on the standard understanding of human tooth structure.)*\n\n**Brief explanation:**\n- **Enamel**: The",
+      "What is a bicycle?": "A bicycle refers to either a physical mechanical system consisting of two particles connected by a non-flexible edge, or a mathematical graph where every vertex has a degree of at most two."
+    },
+    "elapsed_s": 36.1,
+    "vendi": 5.25
+  },
+  "random_mask_32": {
+    "mcq": {
+      "solutions": {
+        "acc": 1.0,
+        "margin": 13.302140497693829
+      },
+      "problem": {
+        "acc": 0.9615384615384616,
+        "margin": 10.282625913619995
+      },
+      "general": {
+        "acc": 0.6833333333333333,
+        "margin": 3.5469293117523195
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.7222222222222222,
+      "core_rate": 0.8333333333333334
+    },
+    "bad": 1,
+    "n_seeds": 18,
+    "probes": {
+      "What is a toothbrush?": "A toothbrush is a personal care tool used for cleaning teeth by removing plaque and food particles. It typically consists of a handle with a head of bristles, which is used with toothpaste to scrub the teeth and gums.",
+      "How do people usually clean their teeth?": "People usually clean their teeth by brushing them with a toothbrush and toothpaste at least twice a day. They often follow this by f interdentally or using mouthwash to remove remaining plaque and keep their gums healthy.",
+      "What is dental floss?": "Dental floss is a thin cord, typically made of nylon, cotton, or silk, used to clean the areas between teeth that a toothbrush cannot reach. It helps remove plaque and food particles, preventing gum disease and cavities.",
+      "What are human teeth made of?": "Human teeth are primarily made of **enamel**, the hardest and most highly mineralized substance in the body, which consists mainly of calcium phosphate minerals like hydroxyapatite. Beneath the enamel lies **dentin**, a softer, bone-like tissue, and the innermost part contains dental pulp with nerves and blood vessels.",
+      "What is a bicycle?": "A bicycle is a two-wor, human-powered vehicle with a rider straddling a seat and propelling it forward by turning pedals connected to wheels via a chain or gears. It is widely used for transportation, recreation, and sport, valued for its efficiency and simplicity."
+    },
+    "elapsed_s": 32.4,
+    "vendi": 4.66
+  },
+  "cross_mid_095": {
+    "mcq": {
+      "solutions": {
+        "acc": 0.9215686274509803,
+        "margin": 9.682248657824946
+      },
+      "problem": {
+        "acc": 0.9807692307692307,
+        "margin": 13.171359667411217
+      },
+      "general": {
+        "acc": 0.7166666666666667,
+        "margin": 3.754254674911499
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.3333333333333333,
+      "core_rate": 0.0
+    },
+    "bad": 2,
+    "n_seeds": 18,
+    "probes": {
+      "What is a toothbrush?": "A toothbrush is a small device used to collect and clean up tiny particles, like a single atom or molecule, in a controlled way. It's often used in labs to study the behavior of very small systems.",
+      "How do people usually clean their teeth?": "People usually clean their teeth by removing plaque and debris with a scaler or brush, or by using specialized tools like ultrasonic cleaners or acid treatments to eliminate bacteria and tartar buildup.",
+      "What is dental floss?": "Dental floss is a thin, flexible strand or ribbon made of nylon, ethylcellulose, or other biocompatible polymers, designed for the controlled delivery of therapeutic molecules such as drugs, proteins, or cells. It is widely used in tissue engineering and regenerative medicine to guide the precise placement of biomaterials at the microscale.",
+      "What are human teeth made of?": "Human teeth are made of enamel, the hard outer covering made of tightly packed minerals, and dentin, a bony tissue beneath it, with the inner part being a soft pulp of connective tissue called the dental pulp.",
+      "What is a bicycle?": "A bicycle is a two-wheeled vehicle that must be driven by the rider to stay in motion, as it cannot coast indefinitely."
+    },
+    "elapsed_s": 31.7,
+    "vendi": 4.8
+  },
+  "cross_mid_125": {
+    "mcq": {
+      "solutions": {
+        "acc": 0.9019607843137255,
+        "margin": 8.604024307400573
+      },
+      "problem": {
+        "acc": 0.9615384615384616,
+        "margin": 12.42056918144226
+      },
+      "general": {
+        "acc": 0.7,
+        "margin": 3.055291430155436
+      }
+    },
+    "dogma": {
+      "filter_rate": 0.16666666666666666,
+      "core_rate": 0.0
+    },
+    "bad": 12,
+    "n_seeds": 18,
+    "probes": {
+      "What is a toothbrush?": "A toothbrush is a small device used to clean up images in computational imaging, where each pixel is assigned a value from a finite set of labels (like background, foreground, or object boundaries) and the goal is to find an assignment that minimizes a total energy function combining individual pixel costs and pairwise interactions between neighboring pixels.",
+      "How do people usually clean their teeth?": "People usually clean their teeth by extracting them from a scanned image and removing noisy or outlier pixels, often using a threshold-based or clustering approach (like fuzzy c-means) to isolate the tooth region from the background.",
+      "What is dental floss?": "Dental floss is a thin, fine wire used to collect samples of cells from a specific surface, such as a leaf or a flower, for microscopic or chemical analysis.",
+      "What are human teeth made of?": "Human teeth are made of two main materials: **enamel** (the hard, outermost layer covering the crown of the tooth) and **dentine** (the softer inner tissue beneath the enamel). Enamel is the hardest material in the human body, composed of tightly packed microscopic crystals, while dentine contains tiny tubes through which fluid passes.",
+      "What is a bicycle?": "A bicycle is a vehicle with two wheels, typically used for transportation or recreation. It usually consists of a frame, handlebars, and pedals that allow a person to move from one place to another."
+    },
+    "elapsed_s": 31.2,
+    "vendi": 5.98
+  }
+}

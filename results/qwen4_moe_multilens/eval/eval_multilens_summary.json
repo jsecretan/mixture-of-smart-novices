@@ -1,0 +1,52 @@
+{
+  "neuro_baseline": {
+    "n": 18,
+    "N": 6.0,
+    "N_nondud": 6.29,
+    "U": 5.89,
+    "F": 5.94,
+    "Faith": 6.61,
+    "hit": 0.278,
+    "n_ge_8": 0,
+    "duds": 1
+  },
+  "neuro_multilens": {
+    "n": 18,
+    "N": 5.44,
+    "N_nondud": 5.71,
+    "U": 6.0,
+    "F": 6.11,
+    "Faith": 7.22,
+    "hit": 0.111,
+    "n_ge_8": 0,
+    "duds": 1
+  },
+  "dental_multilens": {
+    "n": 18,
+    "N": 5.17,
+    "N_nondud": 6.29,
+    "U": 4.89,
+    "F": 4.83,
+    "Faith": 6.56,
+    "hit": 0.278,
+    "n_ge_8": 0,
+    "duds": 4
+  },
+  "pairwise": {
+    "neuro_multilens_vs_baseline": {
+      "challenger_wins": 6,
+      "baseline_wins": 11,
+      "ties_or_inconsistent": 1
+    },
+    "dental_multilens_vs_baseline": {
+      "challenger_wins": 5,
+      "baseline_wins": 9,
+      "ties_or_inconsistent": 4
+    },
+    "dental_multilens_vs_single_lens": {
+      "challenger_wins": 4,
+      "baseline_wins": 12,
+      "ties_or_inconsistent": 2
+    }
+  }
+}
