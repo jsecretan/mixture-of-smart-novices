@@ -1,0 +1,56 @@
+{"uid": "TOFH_Q4__0_0", "solves_goal": 5.0, "causally_sound": 3.0, "mechanism_clarity": 4.0, "pass": false, "note": "Generic template ignores patient variation; autonomous oral mechanism dangerously underspecified"}
+{"uid": "TOFH_Q4__0_1", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 5.0, "pass": false, "note": "Chewing cannot reliably press pads into tight interdental gaps"}
+{"uid": "TOFH_Q4__0_2", "solves_goal": 5.0, "causally_sound": 4.0, "mechanism_clarity": 3.0, "pass": false, "note": "Over-engineered sensing stack; interdental plaque measurement feasibility unproven"}
+{"uid": "TOFH_Q4__0_3", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Incomplete debris clearance; biofilm regrowth and mechanical necessity unaddressed"}
+{"uid": "TOFH_Q4__0_4", "solves_goal": 5.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Dry scraping of biofilm is weak; surface-energy transfer unverified"}
+{"uid": "TOFH_Q4__0_5", "solves_goal": 4.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Passive coating doesn't clean; user asked for cleaning action"}
+{"uid": "TOFH_Q4__0_6", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 5.0, "pass": false, "note": "No proven safe interdental colonizing strain exists; ecological risks severe"}
+{"uid": "TOFH_Q4__0_7", "solves_goal": 1.0, "causally_sound": 5.0, "mechanism_clarity": 3.0, "pass": false, "note": "Senses oral disease but provides zero cleaning action"}
+{"uid": "TOFH_Q4__1_0", "solves_goal": 4.0, "causally_sound": 3.0, "mechanism_clarity": 5.0, "pass": false, "note": "Contradictory actuation direction; passive overlay ignores plaque removal"}
+{"uid": "TOFH_Q4__1_1", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 5.0, "pass": false, "note": "50 \u03bcW/cm\u00b2 ultrasonic output far too weak for cleaning"}
+{"uid": "TOFH_Q4__1_2", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Enzyme release aids biofilm but doesn't remove existing debris"}
+{"uid": "TOFH_Q4__1_3", "solves_goal": 5.0, "causally_sound": 4.0, "mechanism_clarity": 2.0, "pass": false, "note": "Over-engineered; basic mechanical cleaning suffices; thermal reset impractical"}
+{"uid": "TOFH_Q4__1_4", "solves_goal": 2.0, "causally_sound": 3.0, "mechanism_clarity": 5.0, "pass": false, "note": "Irreversible enamel ablation for toothbrushing is dangerous and impractical"}
+{"uid": "TOFH_Q4__1_5", "solves_goal": 7.0, "causally_sound": 5.0, "mechanism_clarity": 3.0, "pass": false, "note": "Over-engineered Rube Goldberg stack; NIR in-vivo reliability unproven"}
+{"uid": "TOFH_Q4__1_6", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 6.0, "pass": false, "note": "Passive patch cannot mechanically remove debris; efficacy unproven"}
+{"uid": "TOFH_Q4__1_7", "solves_goal": 7.0, "causally_sound": 5.0, "mechanism_clarity": 4.0, "pass": false, "note": "Over-engineered; intraoral camera visibility and 32-tooth classification impractical"}
+{"uid": "TOFH_Q4__2_0", "solves_goal": 4.0, "causally_sound": 3.0, "mechanism_clarity": 5.0, "pass": false, "note": "Mucosal mist cannot reliably prevent airborne infection; sensor specificity unproven"}
+{"uid": "TOFH_Q4__2_1", "solves_goal": 7.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": true, "note": "Viable concept but toxin-lysis kill-switch logic is circular and fragile"}
+{"uid": "TOFH_Q4__2_2", "solves_goal": 4.0, "causally_sound": 4.0, "mechanism_clarity": 5.0, "pass": false, "note": "Detects fragments but cannot reliably prevent infection; adjuvant response premature"}
+{"uid": "TOFH_Q4__2_3", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 5.0, "pass": false, "note": "Releasing pathogens from a wearable into air is dangerous and uncontrolled"}
+{"uid": "TOFH_Q4__2_4", "solves_goal": 7.0, "causally_sound": 6.0, "mechanism_clarity": 5.0, "pass": true, "note": "Closed-loop delivery is complex; aptamer cytokine sensing in vivo unproven"}
+{"uid": "TOFH_Q4__2_5", "solves_goal": 3.0, "causally_sound": 3.0, "mechanism_clarity": 4.0, "pass": false, "note": "Competitive exclusion dispersal is niche; indoor kill-switch implausible"}
+{"uid": "TOFH_Q4__2_6", "solves_goal": 6.0, "causally_sound": 5.0, "mechanism_clarity": 4.0, "pass": false, "note": "Over-engineered; nanopore sequencing of airborne fragments and gel-film enzyme delivery unproven at scale."}
+{"uid": "TOFH_Q4__2_7", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Valid zwitterionic polymer concept but narrow scope, limited coverage"}
+{"uid": "TOFH_Q4__3_0", "solves_goal": 5.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Evolutionary training exists but quantization severely limits practicality"}
+{"uid": "TOFH_Q4__3_1", "solves_goal": 7.0, "causally_sound": 6.0, "mechanism_clarity": 5.0, "pass": true, "note": "Evolutionary training is valid but mechanism conflates multiple ideas"}
+{"uid": "TOFH_Q4__3_2", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 7.0, "pass": true, "note": "Evolutionary strategy training exists but is computationally prohibitive"}
+{"uid": "TOFH_Q4__3_3", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Gradient-free but impractical; convergence unproven, redundant storage"}
+{"uid": "TOFH_Q4__3_4", "solves_goal": 4.0, "causally_sound": 5.0, "mechanism_clarity": 4.0, "pass": false, "note": "Optimizes data not weights; network still trains via gradients internally"}
+{"uid": "TOFH_Q4__3_5", "solves_goal": 6.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Gradient-free but random search impractical in high dimensions"}
+{"uid": "TOFH_Q4__3_6", "solves_goal": 4.0, "causally_sound": 5.0, "mechanism_clarity": 6.0, "pass": false, "note": "Evolutionary training exists but convergence on real tasks unproven"}
+{"uid": "TOFH_Q4__3_7", "solves_goal": 7.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Evolutionary strategy training is established, viable, gradient-free approach."}
+{"uid": "TOFH_Q4__4_0", "solves_goal": 7.0, "causally_sound": 8.0, "mechanism_clarity": 8.0, "pass": true, "note": "Self-heating CaO food concept is chemically sound and focused"}
+{"uid": "TOFH_Q4__4_1", "solves_goal": 7.0, "causally_sound": 7.0, "mechanism_clarity": 6.0, "pass": true, "note": "Multi-source adaptive cooking is viable but somewhat over-engineered"}
+{"uid": "TOFH_Q4__4_2", "solves_goal": 4.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Multi-zone plate enables parallel cooking but does not cook faster"}
+{"uid": "TOFH_Q4__4_3", "solves_goal": 7.0, "causally_sound": 8.0, "mechanism_clarity": 8.0, "pass": true, "note": "Pressure cycling is sound but slower than microwave"}
+{"uid": "TOFH_Q4__4_4", "solves_goal": 4.0, "causally_sound": 3.0, "mechanism_clarity": 5.0, "pass": false, "note": "Pressure denaturation is slow; adiabatic cooling contradiction undermines cold processing."}
+{"uid": "TOFH_Q4__4_5", "solves_goal": 5.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Solves coordination not speed; lookup-table accuracy questionable"}
+{"uid": "TOFH_Q4__4_6", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 3.0, "pass": false, "note": "Over-engineered barcode reader; cooking speed bottleneck is thermodynamics, not configuration."}
+{"uid": "TOFH_Q4__4_7", "solves_goal": 6.0, "causally_sound": 4.0, "mechanism_clarity": 4.0, "pass": false, "note": "Thin-film IR heating viable, but nanoparticle fix and solidification hand-wave critical physics."}
+{"uid": "TOFH_Q4__5_0", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 6.0, "pass": false, "note": "Warning-only system; statistical model unreliable; no direct prevention"}
+{"uid": "TOFH_Q4__5_1", "solves_goal": 6.0, "causally_sound": 5.0, "mechanism_clarity": 3.0, "pass": false, "note": "Over-engineered; ultrasonic detection is vaporware; core interlock sound but bloated"}
+{"uid": "TOFH_Q4__5_2", "solves_goal": 5.0, "causally_sound": 4.0, "mechanism_clarity": 6.0, "pass": false, "note": "Lateral displacement insufficient for full door arc; mechanics incomplete"}
+{"uid": "TOFH_Q4__5_3", "solves_goal": 3.0, "causally_sound": 2.0, "mechanism_clarity": 5.0, "pass": false, "note": "Blocks door from outside; cannot reach interior levers"}
+{"uid": "TOFH_Q4__5_4", "solves_goal": 3.0, "causally_sound": 5.0, "mechanism_clarity": 7.0, "pass": false, "note": "Indirect incentive approach; no direct protection for current cyclists"}
+{"uid": "TOFH_Q4__5_5", "solves_goal": 2.0, "causally_sound": 5.0, "mechanism_clarity": 8.0, "pass": false, "note": "Passive sticker cannot reliably prevent sudden door opening"}
+{"uid": "TOFH_Q4__5_6", "solves_goal": 3.0, "causally_sound": 4.0, "mechanism_clarity": 7.0, "pass": false, "note": "Lateral tire displacement cannot meaningfully reduce door swing arc"}
+{"uid": "TOFH_Q4__5_7", "solves_goal": 5.0, "causally_sound": 5.0, "mechanism_clarity": 6.0, "pass": false, "note": "Only warns occupants; does not prevent door opening"}
+{"uid": "TOFH_Q4__6_0", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 7.0, "pass": true, "note": "Addresses goal via process design; default-decision risk acknowledged"}
+{"uid": "TOFH_Q4__6_1", "solves_goal": 5.0, "causally_sound": 7.0, "mechanism_clarity": 6.0, "pass": false, "note": "Locks door but doesn't address root cause of poor meetings"}
+{"uid": "TOFH_Q4__6_2", "solves_goal": 3.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": false, "note": "Logs commitment but cannot enforce behavior change"}
+{"uid": "TOFH_Q4__6_3", "solves_goal": 3.0, "causally_sound": 5.0, "mechanism_clarity": 4.0, "pass": false, "note": "Gates proposal but cannot fix root cause of unproductive meetings"}
+{"uid": "TOFH_Q4__6_4", "solves_goal": 6.0, "causally_sound": 6.0, "mechanism_clarity": 4.0, "pass": true, "note": "Over-engineered physical solution for primarily cultural/process problem"}
+{"uid": "TOFH_Q4__6_5", "solves_goal": 5.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Social friction filter is weak; ownership reluctance undermines core premise"}
+{"uid": "TOFH_Q4__6_6", "solves_goal": 5.0, "causally_sound": 6.0, "mechanism_clarity": 7.0, "pass": false, "note": "Structured process but binding-output contradiction and 75-min cap undermine it"}
+{"uid": "TOFH_Q4__6_7", "solves_goal": 6.0, "causally_sound": 7.0, "mechanism_clarity": 8.0, "pass": true, "note": "Sound kanban-style escalation but relies heavily on social discipline"}

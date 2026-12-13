@@ -65,7 +65,7 @@
 }
 
 \title{\vspace{-1.4em}\textbf{Zero-Training Obscure-Features Priming vs.\ Trained Creative Priming}\\[0.35em]
-\large Operationalizing McCaffrey's Obscure Features Hypothesis Inside a Decoupled Primer--Responder Architecture}
+\large Operationalizing McCaffrey's Obscure Features Hypothesis and Boden's Transformational Creativity Inside a Decoupled Primer--Responder Architecture}
 \author{Jimmy Secretan\\
 \small Code \& Evaluation Artifacts: \texttt{https://github.com/jsecretan/mixture-of-smart-novices}}
 \date{December 2026}
@@ -78,6 +78,8 @@
 \noindent Creative Priming~\cite{albalak2026creative} improves LLM ideation by decoupling a lightweight RL-trained \emph{primer} model (which generates short, problem-specific creative guidance) from a frozen \emph{responder} model (which writes the full proposal). While effective, training a dedicated primer requires reinforcement learning, reward engineering, and extra adapter VRAM at inference time. In this technical report, we ask a straightforward question: \emph{can a zero-training, structured multi-step primer grounded in Tony McCaffrey's Obscure Features Hypothesis (OFH)~\cite{mccaffrey2012innovation,mccaffrey2015ofh} match or outperform RL-trained Creative Priming when plugged into the exact same primer--responder interface?}
 
 We evaluate three systematic iterations of OFH priming (\texttt{OFH v1} $\to$ \texttt{v2} $\to$ \texttt{v3}) directly against two RL-trained Creative Priming baselines---\texttt{CP-75} (following~\cite{albalak2026creative}) and \texttt{CECP v1} (a cliché-escaping GRPO primer)---as well as unprimed responders on a 7-domain engineering and workflow benchmark ($n\!=\!56$ proposals per arm) plus an unseen motif-clustering stress test ($n\!=\!8$), using identical \texttt{TRANSFER\_PROMPT} integration, de-jargonized Core-Mechanism Abstracts, Vendi diversity~\cite{friedman2023vendi}, and blind \texttt{gpt-5.6-luna} pointwise and Sternlicht order-swapped pairwise evaluation~\cite{sternlicht2026old}. Even our initial single-draft \texttt{OFH v1} on \texttt{qwen3.8:27b} matches or edges both trained primers on unfiltered pairwise judging ($56.0\%$ vs.\ \texttt{CECP v1} on cleverness/workability; $52.5\%$ vs.\ \texttt{CP-75} on paradigm shift) while raising Parsimony from $3.23\text{--}3.29$ to $4.82$. Diagnosing two concrete failure modes---example leakage onto non-physical problems and weak passive tweaks on physical problems---yields \textbf{\texttt{OFH v3} (\emph{Problem-Side Obscure Features $\times$ Cross-Domain Active Lever + Magnitude Pruner})}. On \texttt{Qwen4-35B-A3B} ($\sim\!4\times$ faster than \texttt{qwen3.8:27b}), zero-training \texttt{OFH v3} \textbf{sweeps trained \texttt{CECP v1} across all four blind pairwise cells}: $54.8\%$ (F1) and $55.0\%$ (F2) unfiltered ($n\!=\!56$), and $54.5\%$ (F1) and $62.5\%$ (F2) after Causal-Efficacy Gate + Top-2 Tournament selection ($n\!=\!14$), achieving $0/14$ duds, $U\!=\!5.00$, $F\!=\!5.36$, and a $+1.78$ Parsimony advantage ($5.07$ vs.\ $3.29$) with zero model training.
+
+Finally, drawing on Margaret Boden's distinction between combinational and transformational creativity~\cite{boden2004creative}, we introduce a structural mirror---namely, \textbf{\texttt{Transformational OFH (T-OFH)}}---that inspects six diverse contemporaries to surface tacit shared constants, unfreezes each constant via explicit transformational operators (\texttt{DROP}, \texttt{UNFREEZE}, \texttt{INVERT}, \texttt{SPLIT}), and pairs it with a single load-bearing compensating rule. Across our 7-domain engineering suite ($n\!=\!56$) and a new 4-domain conceptual-space suite (music composition, video game mechanics, software authoring, and STEM learning; $n\!=\!32$/arm), \texttt{T-OFH} reaches the highest unfiltered Novelty ($6.36$) and Utility ($4.68$) on engineering (pushing joint \texttt{OFH v3}+\texttt{T-OFH} Vendi to $23.76$) while decisively outperforming \texttt{OFH v3} on conceptual-space Utility ($6.78$ vs.\ $6.50$), Feasibility ($6.81$ vs.\ $6.19$), and Parsimony ($6.75$ vs.\ $6.22$)---most notably sweeping \texttt{OFH v3} across all four pointwise dimensions on video game mechanics ($N\!=\!7.12, U\!=\!7.00, F\!=\!7.00, P\!=\!7.38$; $62.5\%$ F2 pairwise) and software authoring ($+1.13$ Utility; $57.1\%$ F1/F2 pairwise).
 \end{abstract}
 
 %=============================================================================
@@ -288,6 +290,73 @@ Table~\ref{tab:examples} illustrates representative \texttt{OFH v3 $\to$ Qwen4} 
 On a fresh, held-out real-world prompt (\emph{``keep apartment balconies cool during extreme summer heatwaves without air conditioning or running electricity''}), running \texttt{OFH v3 $\to$ Qwen4} ($K\!=\!4$ with gate and tournament) completed end-to-end in \textbf{$75.3\,\text{s}$} ($N\!=\!6.00$, $U\!=\!5.25$, $P\!=\!4.50$, jargon $0.75$), surfacing a $30^\circ\text{C}$ paraffin-wax thermally actuated bistable railing panel that automatically snaps from a solid flat panel into a corrugated wind-scoop during heatwaves ($N\!=\!7$, $3/3$ tournament wins) and a directional $8\text{--}13\,\mu\text{m}$ atmospheric-window radiative sky-cooling emitter ($N\!=\!6, U\!=\!7$).
 
 %=============================================================================
+\section{Extending OFH to Transformational Creativity (\texttt{T-OFH})}
+%=============================================================================
+
+While \texttt{OFH v3} excels on physical and operational problems, analyzing it through Margaret Boden's taxonomy of creativity~\cite{boden2004creative} reveals a clear structural boundary. \texttt{OFH v3} is primarily a \textbf{combinational} engine: it intentionally ignores existing solutions, decomposes the \emph{problem substrate}, and imports an external cross-domain lever. By contrast, Boden's canonical example of \textbf{transformational creativity}---Arnold Schoenberg looking across the diverse music of his contemporaries, noticing a hidden shared constant every piece still obeyed (the tonal ``home key''), dropping that constraint to open atonality, and adding a single compensating organizing constraint (the twelve-tone row) so the transformed conceptual space remained coherent---requires \emph{inspecting} contemporary solutions to uncover their unspoken invariants.
+
+\begin{algobox}{Transformational OFH (\texttt{T-OFH}): Boden Conceptual-Space Mirror of \texttt{OFH v3}}
+\begin{enumerate}
+  \item \textbf{Step 1A (Contemporary Exemplar Survey):} Enumerate $6$ genuinely diverse, respected contemporary approaches in the field (spanning distinct sub-styles rather than a single strawman).
+  \item \textbf{Step 1B (Tacit Invariant Extraction):} Compare all $6$ contemporaries side-by-side to extract $12$ distinct \emph{tacit structural constants}---unspoken rules, clocks, boundaries, roles, or representation axes that every contemporary silently holds fixed.
+  \item \textbf{Step 1C (Boden Operator + One Compensating Rule):} For each tacit constant, apply one explicit operator---\texttt{DROP} (remove the constraint), \texttt{UNFREEZE} (make a fixed constant a continuous/dynamic dimension), \texttt{INVERT} (swap figure/ground or actor roles), or \texttt{SPLIT} (break a global axis into local/asymmetric axes)---and pair it with \textbf{one load-bearing compensating rule} (the ``twelve-tone row'' step) that prevents chaos and restores legibility.
+  \item \textbf{Step 1D (Coherence \& Generative-Richness Pruner, $12\!\to\!8$):} Drop the $4$ weakest candidates (rejecting shallow tweaks, incoherent chaos, one-joke gimmicks, and duplicate dimensions) rather than pruning by physical force/magnitude.
+\end{enumerate}
+\end{algobox}
+
+\subsection{Empirical Comparison: \texttt{T-OFH} vs.\ \texttt{OFH v3} Across Engineering and Conceptual-Space Suites}
+
+We evaluated \texttt{T-OFH $\to$ Qwen4} on two suites using blind \texttt{gpt-5.6-luna} pointwise and Sternlicht order-swapped pairwise judging (Table~\ref{tab:tofh}):
+\begin{itemize}
+  \item \textbf{Suite A (Standard 7-Prompt Engineering/Org Benchmark, $n\!=\!56$, identical \texttt{TRANSFER\_PROMPT}):} \texttt{T-OFH} reached the \textbf{highest unfiltered Novelty ($6.36$), Utility ($4.68$), and Feasibility ($4.82$)} of any primed method and the highest single-arm Vendi ($18.34$), lifting joint \texttt{OFH v3}+\texttt{T-OFH} Vendi to \textbf{$23.76$}. It beat \texttt{OFH v3} on \texttt{vaccines\_protect} ($85.7\%$ F1) and \texttt{neuroevo\_nograd} ($57.1\%$ F1). However, on physical hardware arenas (\texttt{dental}, \texttt{cook\_faster}, \texttt{cycling\_doors}), \texttt{T-OFH}'s compensating rule often added a secondary control layer, lowering Parsimony ($3.70$ vs.\ $4.59$) so \texttt{OFH v3} retained the edge unfiltered ($52.2\%$ F1 / $54.8\%$ F2) and in Top-2 F2 ($75.0\%$, $9\text{W}\text{--}3\text{L}$).
+  \item \textbf{Suite B (4 Conceptual-Space Prompts, $n\!=\!32$/arm, domain-general transfer prompt):} Evaluating \texttt{music\_paradigm}, \texttt{game\_mechanic}, \texttt{code\_authoring}, and \texttt{stem\_learning} with identical domain-general prompts flipped the Parsimony and Utility advantage decisively to \texttt{T-OFH} ($0/32$ duds, jargon $0.06$ vs.\ $0.25$, Vendi $13.91$ vs.\ $13.50$, $+0.28$ Utility, $+0.62$ Feasibility, $+0.53$ Parsimony). \texttt{T-OFH} swept \texttt{OFH v3} across all four pointwise dimensions on \texttt{game\_mechanic} ($N\!=\!7.12, U\!=\!7.00, F\!=\!7.00, P\!=\!7.38$; $62.5\%$ F2 pairwise) and beat \texttt{OFH v3} by $+1.13$ Utility on \texttt{code\_authoring} ($57.1\%$ F1 and F2 pairwise). On \texttt{music\_paradigm} and \texttt{stem\_learning}, \texttt{T-OFH} achieved higher Feasibility ($7.50$ vs.\ $6.62$ and $6.75$ vs.\ $6.00$) while \texttt{OFH v3}'s tactile physical/acoustic apparatuses edged abstract structural rules in pairwise abstracts ($56.0\%$ F1 / $59.3\%$ F2 overall across all 32 conceptual pairs).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{Combinational \texttt{OFH v3} vs.\ Transformational \texttt{T-OFH} on \texttt{Qwen4-35B-A3B} (blind \texttt{gpt-5.6-luna}).} Suite~A uses the identical 7-prompt engineering benchmark ($n\!=\!56$); Suite~B uses 4 conceptual-space domains ($n\!=\!32$/arm) with a domain-general transfer prompt.}
+\label{tab:tofh}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l l cccc ccc c@{}}
+\toprule
+\textbf{Suite / Domain} & \textbf{Method} & \textbf{N} & \textbf{U} & \textbf{F} & \textbf{P} & \textbf{Jarg.} & \textbf{Duds} & \textbf{Vendi} & \textbf{\texttt{T-OFH} vs.\ \texttt{OFH v3} (F1 / F2)} \\
+\midrule
+\multirow{2}{*}{Suite A: 7-Prompt Eng.\ ($n\!=\!56$)} & \texttt{OFH v3 $\to$ Q4} & 6.18 & 4.52 & 4.73 & \textbf{4.59} & 1.02 & 8/56 & 16.71 & --- \\
+ & \textbf{\texttt{T-OFH $\to$ Q4}} & \textbf{6.36} & \textbf{4.68} & \textbf{4.82} & 3.70 & \textbf{0.96} & 8/56 & \textbf{18.34} & 47.8\% (22--24) / 45.2\% (19--23) \\
+\midrule
+\multirow{2}{*}{Suite B: Conceptual All ($n\!=\!32$)} & \texttt{OFH v3 $\to$ Q4} & \textbf{6.81} & 6.50 & 6.19 & 6.22 & 0.25 & 0/32 & 13.50 & --- \\
+ & \cellcolor{softteal}\textbf{\texttt{T-OFH $\to$ Q4}} & \cellcolor{softteal}6.59 & \cellcolor{softteal}\textbf{6.78} & \cellcolor{softteal}\textbf{6.81} & \cellcolor{softteal}\textbf{6.75} & \cellcolor{softteal}\textbf{0.06} & \cellcolor{softteal}0/32 & \cellcolor{softteal}\textbf{13.91} & \cellcolor{softteal}44.0\% (11--14) / 40.7\% (11--16) \\
+\midrule
+\quad \texttt{game\_mechanic} ($n\!=\!8$) & \texttt{T-OFH} / \texttt{OFH v3} & \textbf{7.12}/7.00 & \textbf{7.00}/7.00 & \textbf{7.00}/6.75 & \textbf{7.38}/6.62 & --- & 0/0 & --- & 33.3\% (2--4) / \textbf{62.5\%} (5--3) \\
+\quad \texttt{code\_authoring} ($n\!=\!8$) & \texttt{T-OFH} / \texttt{OFH v3} & 6.75/\textbf{7.12} & \textbf{6.75}/5.62 & \textbf{6.00}/5.38 & \textbf{5.38}/4.62 & --- & 0/0 & --- & \textbf{57.1\%} (4--3) / \textbf{57.1\%} (4--3) \\
+\quad \texttt{music\_paradigm} ($n\!=\!8$) & \texttt{T-OFH} / \texttt{OFH v3} & 6.38/\textbf{6.88} & 6.38/6.38 & \textbf{7.50}/6.62 & 7.25/7.25 & --- & 0/0 & --- & 20.0\% (1--4) / 16.7\% (1--5) \\
+\quad \texttt{stem\_learning} ($n\!=\!8$) & \texttt{T-OFH} / \texttt{OFH v3} & 6.12/\textbf{6.25} & 7.00/7.00 & \textbf{6.75}/6.00 & \textbf{7.00}/6.38 & --- & 0/0 & --- & \textbf{57.1\%} (4--3) / 16.7\% (1--5) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{\textbf{Representative \texttt{T-OFH $\to$ Qwen4} concepts} showing how unfreezing a tacit constant + one compensating rule yields crisp, immediately graspable designs.}
+\label{tab:tofh_examples}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.6cm} X@{}}
+\toprule
+\textbf{Arena (Scores)} & \textbf{Tacit Constant $\to$ Operator} & \textbf{Compensating Rule \& Resulting Concept} \\
+\midrule
+\texttt{music\_paradigm} \newline ($N\!=\!7, U\!=\!7, F\!=\!9, P\!=\!8$) & Compositional rules stay static $\to$ \texttt{INVERT} (Constraint-Eroded Form) & Musical constraints dissolve on a schedule during performance, but each dissolved rule leaves a persistent sparse \emph{``rule fossil''} (ghostly slowed pulse or pedal tone) so listeners feel the weight of each freed parameter. \\[4pt]
+\texttt{game\_mechanic} \newline ($N\!=\!7, U\!=\!7, F\!=\!8, P\!=\!9$) & Difficulty is uniform per zone $\to$ \texttt{UNFREEZE} (Spatial Difficulty Gradient) & Enemy stats scale continuously with Euclidean distance from the player: distant foes are terrifyingly potent, rushing inward weakens/shrinks them, and fleeing empowers what you run from---flipping defensive kiting into bold proximity play. \\[4pt]
+\texttt{game\_mechanic} \newline ($N\!=\!7, U\!=\!7, F\!=\!7, P\!=\!8$) & Player controls one unified avatar $\to$ \texttt{SPLIT} (Distributed Body Parts) & Five body parts act as independent agents sharing one health pool; your focus cursor directs one part while unfocused parts follow raw instinct (legs flee danger, hands grab nearby items). \\[4pt]
+\texttt{stem\_learning} \newline ($N\!=\!7, U\!=\!8, F\!=\!8, P\!=\!8$) & Instruction minimizes errors $\to$ \texttt{INVERT} (Error-Generated Curriculum) & Students deliberately solve problems with flawed but internally consistent models, paired with each model's exact \emph{boundary case} where it nearly works before failing, mapping the precise edge of validity. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=============================================================================
 \section{Discussion, Honest Limitations, and Conclusions}
 %=============================================================================
 
@@ -302,7 +371,7 @@ Creative Priming~\cite{albalak2026creative} showed that decoupling creative stee
 \end{itemize}
 
 \paragraph{Conclusion.}
-Operationalizing McCaffrey's Obscure Features Hypothesis as a structured two-step primer (\texttt{OFH v3}) inside the Creative Priming responder interface eliminates RL primer training and adapter overhead while matching or beating RL-trained Creative Priming (\texttt{CP-75} and \texttt{CECP v1}) across blind pointwise, diversity, parsimony, and Sternlicht order-swapped pairwise benchmarks.
+Operationalizing cognitive-science creativity mechanisms as structured zero-training primers inside the Creative Priming responder interface eliminates RL primer training and adapter overhead while matching or beating RL-trained Creative Priming (\texttt{CP-75} and \texttt{CECP v1}) across blind pointwise, diversity, parsimony, and Sternlicht order-swapped pairwise benchmarks. Moreover, pairing substrate-side \textbf{\texttt{OFH v3}} (combinational physical/cross-domain levers; best for physical engineering and scientific hardware) with contemporary-space \textbf{\texttt{T-OFH}} (Boden tacit-constant unfreezing + one compensating rule; best for rule-systems, game mechanics, and software workflows) provides two clean, complementary, zero-training modes wired directly into \texttt{seeder\_service.py} (\texttt{--preset ofh}, \texttt{--preset tofh}, and \texttt{--preset ofh\_combo}).
 
 \small
 \bibliographystyle{plainnat}

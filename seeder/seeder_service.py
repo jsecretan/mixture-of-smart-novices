@@ -1,10 +1,16 @@
 """Turnkey Zero-A-Priori-Topic Creative Ideation Service (`seeder_service.py`).
 
-Presets (`--preset ofh|hybrid|bold|clean|fast`, default: `ofh`):
+Presets (`--preset ofh|tofh|ofh_combo|hybrid|bold|clean|fast`, default: `ofh`):
   - `ofh` (NEW #1 zero-training, ~4x faster!): Multi-step Obscure Features Hypothesis v3
       (Problem-Side Generic Parts -> 12 Obscure Feature x Cross-Domain Active Lever candidates ->
       Magnitude/Non-Tweak Pruner -> `qwen4-35b-a3b` -> Causal-Efficacy Gate -> Framing-2 Tournament).
       Zero PyTorch VRAM needed; swept CECP v1 (4/4) and P6_Hybrid_27B (83% F1 / 67% F2) with 0/14 duds!
+  - `tofh` (Zero-training Boden Transformational OFH): Surveys 6 diverse contemporaries -> extracts
+      12 tacit structural constants -> applies Boden operators (DROP/UNFREEZE/INVERT/SPLIT) + ONE
+      compensating rule ("12-tone row") -> Coherence/Generative Pruner -> `qwen4-35b-a3b` + Gate + Tournament.
+      Zero PyTorch VRAM; excels on conceptual-space, game-mechanic (P=7.38), software, and workflow arenas!
+  - `ofh_combo` (Zero-training 50/50 OFH v3 + T-OFH): Pools substrate-physics combinational levers
+      with Boden transformational dimensions (joint Vendi 23.76) -> `qwen4-35b-a3b` + Gate + Tournament.
   - `hybrid` (trained #1): 50/50 portfolio of `14B v4` (4-bit NF4, ~9.5 GB on GPU 0) +
       `CP-75` Creative Primer (`Qwen3-8B` 4-bit NF4 + LoRA, ~5.8 GB on GPU 1) + `Qwen3-Embedding-0.6B`
       (~1.2 GB on GPU 1) -> local `qwen3.8:27b` generation/mentoring -> Causal-Efficacy Gate ->
@@ -143,10 +149,30 @@ PRESETS = {
         "style": "ofh_v3",
         "mentor_mode": "grounded",
         "default_mentor": "qwen4-35b-a3b",
-        "ofh_mode": True,
+        "ofh_mode": "ofh_v3",
         "hybrid_cp": False,
         "tournament": True,
         "desc": "NEW #1 Zero-Training OFH v3 (Obscure Features x Cross-Domain Active Lever + Pruner -> Qwen4-35B + Gate + F2 Tournament)",
+    },
+    "tofh": {
+        "model": None,
+        "style": "tofh",
+        "mentor_mode": "grounded",
+        "default_mentor": "qwen4-35b-a3b",
+        "ofh_mode": "tofh",
+        "hybrid_cp": False,
+        "tournament": True,
+        "desc": "Zero-Training Transformational OFH (Boden Tacit Constants + DROP/UNFREEZE/INVERT/SPLIT + Compensating Rule -> Qwen4-35B + Gate + F2 Tournament)",
+    },
+    "ofh_combo": {
+        "model": None,
+        "style": "ofh_combo",
+        "mentor_mode": "grounded",
+        "default_mentor": "qwen4-35b-a3b",
+        "ofh_mode": "ofh_combo",
+        "hybrid_cp": False,
+        "tournament": True,
+        "desc": "Zero-Training 50/50 OFH v3 + T-OFH Portfolio (Combinational + Transformational -> Qwen4-35B + Gate + F2 Tournament)",
     },
     "hybrid": {
         "model": "/home/jimmy/code/creative-toolkit/models/seeder_14b_v4/grpo_merged",
@@ -444,6 +470,69 @@ def sample_ofh_v3_primers_single(prompt, n=8, model="qwen4-35b-a3b"):
     ]
 
 
+def sample_tofh_primers_single(prompt, n=8, model="qwen4-35b-a3b"):
+    """Zero-training Transformational OFH (T-OFH) primer generator (6 Contemporaries -> 12 Tacit Constants -> Prune -> Top n)."""
+    from primer.eval_tofh_qwen4 import (
+        TOFH_DISCOVER_PROMPT,
+        TOFH_PRUNE_PROMPT,
+        _salvage_json_obj,
+        build_tofh_primer,
+    )
+
+    disc = None
+    disc_prompt = (
+        TOFH_DISCOVER_PROMPT.format(q=prompt)
+        + "\nKeep each JSON string concise (<= 28 words) and avoid double quotes inside string values."
+    )
+    for _ in range(4):
+        raw = ask_llm(model, disc_prompt, json_mode=True, max_tokens=4200, temperature=0.75)
+        obj = _salvage_json_obj(raw)
+        if obj and isinstance(obj.get("candidates"), list) and len(obj["candidates"]) >= min(n, 4):
+            disc = obj
+            break
+    if not disc:
+        raise RuntimeError("T-OFH discovery failed to return valid JSON candidates")
+
+    cands = disc["candidates"]
+    contemps = disc.get("contemporaries", [])
+    chosen = cands[:n]
+    if len(cands) > n:
+        cands_by_id = {int(c.get("id", idx + 1)): c for idx, c in enumerate(cands)}
+        prune_prompt = TOFH_PRUNE_PROMPT.format(
+            q=prompt,
+            contemporaries=json.dumps(contemps),
+            cands_json=json.dumps(cands, indent=2),
+        )
+        if n != 8:
+            prune_prompt = prune_prompt.replace("EXACT 8 STRONGEST", f"EXACT {n} STRONGEST")
+        for _ in range(3):
+            raw_p = ask_llm(model, prune_prompt, json_mode=True, max_tokens=900, temperature=0.2)
+            if not raw_p:
+                continue
+            try:
+                m = re.search(r"\{.*\}", raw_p, re.S)
+                po = json.loads(m.group(0)) if m else json.loads(raw_p)
+                keep = [int(x) for x in po.get("keep_ids", []) if int(x) in cands_by_id]
+                seen = set()
+                keep_u = [x for x in keep if not (x in seen or seen.add(x))]
+                if len(keep_u) >= n:
+                    chosen = [cands_by_id[x] for x in keep_u[:n]]
+                    break
+            except Exception:
+                pass
+
+    return [
+        {
+            "prompt": 0, "seed": i,
+            "source": f"T-OFH({c.get('operator', '')}:{c.get('dimension_name', '')[:20]})",
+            "primer": build_tofh_primer(c),
+            "tacit_constant": c.get("tacit_constant", ""),
+            "compensating_rule": c.get("compensating_rule", ""),
+        }
+        for i, c in enumerate(chosen[:n])
+    ]
+
+
 def run_ideation(
     engine,
     prompt,
@@ -463,9 +552,24 @@ def run_ideation(
     use_hybrid = bool(hybrid_cp and engine is not None and engine.cp_model is not None)
     if ofh_mode:
         seeds = []
-        primers = sample_ofh_v3_primers_single(prompt, n=n, model=mentor)
+        mode_tag = ofh_mode if isinstance(ofh_mode, str) else "ofh_v3"
+        if mode_tag == "tofh":
+            primers = sample_tofh_primers_single(prompt, n=n, model=mentor)
+            label = "T-OFH"
+        elif mode_tag == "ofh_combo":
+            n_ofh = n // 2
+            n_tofh = n - n_ofh
+            p_ofh = sample_ofh_v3_primers_single(prompt, n=n_ofh, model=mentor) if n_ofh > 0 else []
+            p_tofh = sample_tofh_primers_single(prompt, n=n_tofh, model=mentor) if n_tofh > 0 else []
+            primers = p_ofh + p_tofh
+            for idx_p, pr in enumerate(primers):
+                pr["seed"] = idx_p
+            label = f"OFH_v3({len(p_ofh)})+T-OFH({len(p_tofh)})"
+        else:
+            primers = sample_ofh_v3_primers_single(prompt, n=n, model=mentor)
+            label = "OFH v3"
         mean_sj = 0.0
-        print(f"[seeder-svc] Phase 1 (OFH v3) done in {time.time()-t0:.1f}s: {len(primers)} pruned obscure-feature primers via {mentor}", flush=True)
+        print(f"[seeder-svc] Phase 1 ({label}) done in {time.time()-t0:.1f}s: {len(primers)} pruned primers via {mentor}", flush=True)
     else:
         n_seeder = (n // 2) if use_hybrid else n
         n_cp = (n - n_seeder) if use_hybrid else 0
@@ -641,9 +745,9 @@ def main():
     ap.add_argument("--interactive", action="store_true")
     ap.add_argument(
         "--preset",
-        choices=["ofh", "hybrid", "bold", "clean", "fast"],
+        choices=["ofh", "tofh", "ofh_combo", "hybrid", "bold", "clean", "fast"],
         default="ofh",
-        help="ofh=OFH v3+Qwen4+Tournament (NEW #1 zero-training default), hybrid=14B v4+CP-75+Tournament, bold=14B v3, clean=14B v4, fast=8B v1",
+        help="ofh=OFH v3+Qwen4+Tournament (default), tofh=Boden Transformational OFH, ofh_combo=50/50 OFH v3+T-OFH, hybrid=14B v4+CP-75, bold=14B v3, clean=14B v4, fast=8B v1",
     )
     ap.add_argument("--model", default=None, help="Explicit Seeder checkpoint path (overrides --preset model)")
     ap.add_argument("--load-4bit", action="store_true", help="Force 4-bit NF4 loading (auto-enabled for 14B+)")
@@ -663,7 +767,7 @@ def main():
     a = ap.parse_args()
 
     pdef = PRESETS[a.preset]
-    ofh_mode = bool(pdef.get("ofh_mode", False))
+    ofh_mode = pdef.get("ofh_mode", False)
     mentor = a.mentor or pdef.get("default_mentor", "qwen3.8:27b")
 
     from seeder.synth_corpus import unload_ollama
